@@ -1,28 +1,6 @@
-import { fees, subjects } from "@/data/content";
+import { fees } from "@/data/content";
 import Icon from "./Icon";
 import SectionHead from "./SectionHead";
-
-export function Marquee() {
-  const words = ["Learn", "Innovate", "Transform"];
-  return (
-    <section className="marquee-wrap" aria-label="Subjects we teach">
-      <div className="marquee">
-        <div className="marquee-track">
-          {[...subjects, ...subjects].map((s, i) => (
-            <span key={i} aria-hidden={i >= subjects.length || undefined}>
-              {s}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="marquee marquee-rev" aria-hidden="true">
-        <div className="marquee-track">
-          {Array.from({ length: 6 }).flatMap((_, r) => words.map((w) => <span key={`${r}-${w}`}>{w}</span>))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const pct = (n: number) => `${((n / fees.topUp) * 100).toFixed(1)}%`;
 

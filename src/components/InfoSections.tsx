@@ -1,32 +1,6 @@
-import { admissionSteps, amenities, audiences, events, facilities, quality } from "@/data/content";
-import Icon from "./Icon";
+import { admissionSteps, amenities, events, facilities, quality } from "@/data/content";
+import Icon, { type IconName } from "./Icon";
 import SectionHead from "./SectionHead";
-
-export function Audience() {
-  return (
-    <section className="section section-soft" id="who">
-      <div className="site-wrap">
-        <SectionHead
-          kicker="Who DITI is for"
-          title={
-            <>
-              Built for ambitious students <span className="u-line">and their families</span>
-            </>
-          }
-        />
-        <div className="who-row">
-          {audiences.map((a, i) => (
-            <article key={a.title} className="who" data-anim="fade-up" data-delay={String(i * 80)}>
-              <span className="who-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Campus() {
   const pins = [
@@ -134,6 +108,8 @@ export function Quality() {
   );
 }
 
+const eventIcons: IconName[] = ["users", "terminal", "monitor", "building"];
+
 export function Admissions() {
   return (
     <section className="section" id="admissions">
@@ -162,13 +138,35 @@ export function Admissions() {
         </ol>
 
         <div className="events">
-          <h3 data-anim="fade-up">Ways to meet us</h3>
+          <div className="events-head" data-anim="fade-up">
+            <div>
+              <p className="kicker">What&apos;s on</p>
+              <h3>Ways to meet us</h3>
+            </div>
+            <a href="#apply" className="btn btn-navy">
+              Register your interest <Icon name="arrow" />
+            </a>
+          </div>
           <div className="event-grid">
             {events.map((e, i) => (
-              <article key={e.title} className="event spotlight" data-anim="fade-up" data-delay={String(i * 80)}>
-                <span className="ev-type">{e.type}</span>
-                <h4>{e.title}</h4>
-                <p>{e.text}</p>
+              <article key={e.title} className={`event tone-${i % 4}`} data-anim="fade-up" data-delay={String(i * 80)}>
+                <div className="ev-art" aria-hidden="true">
+                  <span className="ev-shape" />
+                  <span className="ev-icon">
+                    <Icon name={eventIcons[i % eventIcons.length]} />
+                  </span>
+                </div>
+                <div className="ev-body">
+                  <div className="ev-meta">
+                    <span className="ev-type">{e.type}</span>
+                    <span className="ev-when">Dates announced soon</span>
+                  </div>
+                  <h4>{e.title}</h4>
+                  <p>{e.text}</p>
+                  <a href="#apply" className="ev-link">
+                    Get notified <Icon name="arrow" />
+                  </a>
+                </div>
               </article>
             ))}
           </div>

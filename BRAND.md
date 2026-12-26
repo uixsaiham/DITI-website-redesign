@@ -4,7 +4,7 @@ Every section of the site uses the same small set of colours, type sizes, spacin
 
 All values are tokens in `src/app/globals.css` (`:root`). **Use the token. Never type a new hex value or font size in a section.**
 
-> The hero (background and left-side content) is client-approved and locked. It keeps its own values and is excluded from changes made through this system.
+> Visual direction (since 26 Dec 2026): led by SOAS and Stanford: elegant serif headings, gold editorial blocks, generous space, calm cards. Ideas also come from Ravensbourne (brand shapes), Hull (italic accent words) and Kaplan (accordion + visual).
 
 ## 1. Colour: each colour has one job
 
@@ -25,7 +25,9 @@ All values are tokens in `src/app/globals.css` (`:root`). **Use the token. Never
 
 ## 2. Typography
 
-- **Sora** (`--font-head`) for headings, labels, numbers and buttons. **Inter** (`--font-body`) for reading text. **JetBrains Mono** (`--font-mono`) only for small technical labels (menu group titles, code).
+- **Canela Deck** (`--font-title`) for every title: h1–h4 (including the hero headline), the mission statement, mega-menu titles and the cookie banner title. It is a licensed Commercial Type web font: the files go in `public/fonts/` as `CanelaDeck-Regular-Web`, `CanelaDeck-Medium-Web` and `CanelaDeck-Bold-Web` (`.woff2`, optionally `.woff`). Until they are added, titles use **Newsreader** (Google Fonts serif, with italics).
+- Titles are light: h1/h2 weight 400, h3/h4 weight 500. A heading may set **one phrase in italic** as its accent (`.u-line` or `<em>`): blue on light backgrounds, gold on navy. No gradients or marker underlines in titles.
+- **Sora** (`--font-head`) for labels, numbers and buttons. **Inter** (`--font-body`) for reading text. **JetBrains Mono** (`--font-mono`) only for small technical labels (menu group titles, code).
 - One scale for every section:
   - Section label (`.kicker`): `--label`, uppercase, wide tracking, with the short rule before it
   - Section heading (`h2`): `--h2`
@@ -53,12 +55,19 @@ Use `<SectionHead kicker title text light? />` from `src/components/SectionHead.
 - Vertical padding: `--section-y` (110px desktop, 84px under 1000px). Gap between the section header and its content: `--head-gap`.
 - Section backgrounds follow the sequence **white → soft → navy**. Two neighbouring sections never share a background.
 
-Current order: About (white) · Mission (soft) · Pathway (navy) · Programmes (white) · Fees (soft) · Experience (white) · Who it's for (soft) · Campus (white) · Quality (navy) · Admissions (white) · FAQ (soft) · Apply (navy) · Footer (navy-deep).
+Current order: Hero (navy, gold block) · Find your programme (navy-deep) · About (white) · Mission (soft) · Pathway (navy) · Programmes (white) · Fees (soft) · Experience (white) · Who it's for (soft) · Campus (white) · Quality (navy) · Admissions (white) · FAQ (soft) · Apply (navy) · Footer (navy-deep).
 
 ## 5. Components
 
 - **Buttons:** `.btn-gold` (primary action), `.btn-navy` (secondary on light), `.btn-glass` (secondary on navy). Hover changes colour only: buttons never move or animate.
 - **Cards:** white with rounded corners (`--radius`), a thin `--line` border and a soft shadow. Icon tiles are rounded squares in a soft tint with a blue icon.
+- **Editorial colour block** (inspired by SOAS): a large gold panel with navy text. Used for the hero message and the mission block only. Text on gold is always navy, and the primary button inside a gold block is `.btn-navy`.
+- **Find your programme band** (SOAS "Our courses"): centred serif title, a white pill search with live results, outlined subject pills, and a "Why choose DITI?" row of gold serif figures.
+- **Picture-style card headers:** programme and event cards open with a coloured header (navy, gold, blue-soft or navy-2) carrying brand shapes and an icon, standing in for photography until real photos exist.
+- **Navigation:** plain text links (no pill container); the open item is underlined.
+- **Brand shapes:** circles, rings and dot grids in gold, blue or white at low opacity, used as decoration inside navy, gold or soft panels (mission, "Who it's for" panel, event cards). They never sit behind body text.
+- **Accordion + stage** (inspired by Kaplan): a list on the left; a navy panel on the right redraws for the open item. Used for "Who it's for".
+- **Event cards** (inspired by SOAS "What's on" and Ravensbourne): a coloured art header with brand shapes and an icon, then type pill, date line, title and a text link. Show real dates only once confirmed; until then "Dates announced soon".
 - **Logo:** always top-left in the header and in the footer, on a white rounded tile so it stays visible on navy.
 
 ## 6. Voice

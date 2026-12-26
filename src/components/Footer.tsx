@@ -1,5 +1,6 @@
 import { site } from "@/data/content";
 import { Brand } from "./Header";
+import { CookieSettingsButton } from "./CookieConsent";
 
 const columns = [
   {
@@ -59,6 +60,7 @@ export default function Footer() {
           © {new Date().getFullYear()} DITI – {site.fullName}. All rights reserved.
         </p>
         <p>UK top-up degree awards are subject to partner university approval.</p>
+        <CookieSettingsButton />
       </div>
     </footer>
   );

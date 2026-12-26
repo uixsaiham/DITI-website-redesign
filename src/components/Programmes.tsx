@@ -112,12 +112,13 @@ export default function Programmes() {
           {visible.map((p, i) => (
             <article
               key={`${filter}-${picked.join(".")}-${p.title}`}
-              className={`prog spotlight is-showing ${matchLabel(p.title) === "Top match" ? "is-top" : ""}`}
+              className={`prog spotlight is-showing cat-${p.cat} ${matchLabel(p.title) === "Top match" ? "is-top" : ""}`}
               data-tilt
               data-tilt-max="6"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="prog-top">
+                <span className="prog-art" aria-hidden="true" />
                 <span className="prog-icon">
                   <Icon name={p.icon} />
                 </span>

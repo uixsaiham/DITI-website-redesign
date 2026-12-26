@@ -3,18 +3,18 @@ import { FlightPath, Rotator } from "./HeroWidgets";
 import HeroCanvas from "./HeroCanvas";
 
 /**
- * APPROVED DESIGN (locked 24 Dec 2026): the hero background (aurora, grid, HeroCanvas)
- * and the left-side content (.hero-copy) are signed off by the client.
- * Do not change them without an explicit request. The right-side visual (FlightPath) is not locked.
+ * Hero (SOAS / Stanford-led redesign, 26 Dec 2026).
+ * The dark animated backdrop (aurora, grid, HeroCanvas) stands in for full-bleed photography;
+ * the message sits in a gold editorial block, with the Dhaka → UK flight path on the right.
  */
-const titleWords: { text: string; grad?: boolean; br?: boolean }[] = [
-  { text: "UK", grad: true },
-  { text: "Bachelor's", grad: true },
-  { text: "Degree", grad: true, br: true },
+const titleWords: { text: string; em?: boolean; br?: boolean }[] = [
+  { text: "UK" },
+  { text: "Bachelor's" },
+  { text: "Degree", br: true },
   { text: "in" },
   { text: "just" },
-  { text: "3" },
-  { text: "years." },
+  { text: "3", em: true },
+  { text: "years.", em: true },
 ];
 
 export default function Hero() {
@@ -29,7 +29,8 @@ export default function Hero() {
       <HeroCanvas />
 
       <div className="site-wrap hero-layout">
-        <div className="hero-copy">
+        <div className="hero-block">
+          <span className="hb-ring" aria-hidden="true" />
           <p className="eyebrow" data-anim="fade-up">
             <span className="pulse-dot" /> Now recruiting for our launch intake
           </p>
@@ -38,7 +39,7 @@ export default function Hero() {
             {titleWords.map((w, i) => (
               <span key={i}>
                 <span className="word">
-                  <span className={w.grad ? "grad" : undefined} style={{ transitionDelay: `${120 + i * 80}ms` }}>
+                  <span className={w.em ? "hero-em" : undefined} style={{ transitionDelay: `${120 + i * 80}ms` }}>
                     {w.text}
                   </span>
                 </span>
@@ -56,11 +57,11 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions" data-anim="fade-up" data-delay="500">
-            <a href="#apply" className="btn btn-gold btn-lg">
+            <a href="#apply" className="btn btn-navy btn-lg">
               <span>Book a free consultation</span>
               <Icon name="arrow" />
             </a>
-            <a href="#pathway" className="btn btn-glass btn-lg">
+            <a href="#pathway" className="hero-link">
               <span className="play">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
@@ -69,27 +70,6 @@ export default function Hero() {
               <span>How the 3-year pathway works</span>
             </a>
           </div>
-
-          <ul className="hero-stats" data-anim="fade-up" data-delay="600">
-            <li>
-              <strong>
-                £<span data-count="3000" data-format="comma">3,000</span>
-              </strong>
-              <span>per year in Dhaka</span>
-            </li>
-            <li>
-              <strong>
-                <span data-count="3">3</span> yrs
-              </strong>
-              <span>to a UK Bachelor&apos;s</span>
-            </li>
-            <li>
-              <strong>
-                <span data-count="8">8</span>
-              </strong>
-              <span>technology study areas</span>
-            </li>
-          </ul>
         </div>
 
         <div className="hero-visual" data-anim="zoom" data-delay="300">
@@ -98,10 +78,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <a href="#about" className="scroll-cue" aria-label="Scroll to content">
-        <span />
-      </a>
     </section>
   );
 }

@@ -147,54 +147,72 @@ export default function Header() {
 
                     <div className="mega" id={`mega-${m.id}`} role="region" aria-labelledby={`trigger-${m.id}`}>
                       <div className="mega-inner">
-                        <div className="mega-card">
-                          <div className="mega-intro">
+                        <div className="mega-sheet site-wrap">
+                          <aside className="mega-rail">
                             <span className="mega-eyebrow">{m.intro.eyebrow}</span>
                             <p className="mega-title">{m.intro.title}</p>
                             <p className="mega-text">{m.intro.text}</p>
+                            <p className="mega-rail-label">Quick links</p>
+                            <ul className="mega-quick">
+                              {m.quick.map((l) => (
+                                <li key={l.label}>
+                                  <a href={l.href} onClick={() => go(l)} tabIndex={open ? 0 : -1}>
+                                    <span>{l.label}</span>
+                                    <Icon name="arrow" />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
                             <a href={m.intro.href} className="mega-more" onClick={() => go({})} tabIndex={open ? 0 : -1}>
                               {m.intro.cta} <Icon name="arrow" />
                             </a>
-                          </div>
+                          </aside>
 
-                          <div className="mega-groups">
-                            {m.groups.map((g) => (
-                              <div className="mega-group" key={g.title}>
-                                <p className="mega-group-title">{g.title}</p>
-                                <ul>
-                                  {g.links.map((l) => (
-                                    <li key={l.label}>
-                                      <a href={l.href} className="mega-link" onClick={() => go(l)} tabIndex={open ? 0 : -1}>
-                                        {l.icon && (
-                                          <span className="mega-ico">
-                                            <Icon name={l.icon} />
-                                          </span>
-                                        )}
-                                        <span className="mega-link-text">
-                                          <strong>{l.label}</strong>
-                                          {l.desc && <small>{l.desc}</small>}
-                                        </span>
-                                      </a>
-                                    </li>
-                                  ))}
-                                </ul>
+                          <div className="mega-cols">
+                            {m.columns.map((col, ci) => (
+                              <div className="mega-col" key={ci}>
+                                {col.map((g) => (
+                                  <div className="mega-group" key={g.title}>
+                                    <p className="mega-group-title">{g.title}</p>
+                                    <ul>
+                                      {g.links.map((l) => (
+                                        <li key={l.label}>
+                                          <a href={l.href} className="mega-link" onClick={() => go(l)} tabIndex={open ? 0 : -1}>
+                                            <span className="mega-link-label">
+                                              {l.label}
+                                              {l.badge && <span className="mega-badge">{l.badge}</span>}
+                                            </span>
+                                            {l.desc && <small>{l.desc}</small>}
+                                          </a>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
                               </div>
                             ))}
                           </div>
+                        </div>
 
-                          <a
-                            href={m.feature.href}
-                            className={`mega-feature tone-${m.feature.tone}`}
-                            onClick={() => go({})}
-                            tabIndex={open ? 0 : -1}
-                          >
-                            <span className="mf-kicker">{m.feature.kicker}</span>
-                            <span className="mf-stat">{m.feature.stat}</span>
-                            <span className="mf-text">{m.feature.text}</span>
-                            <span className="mf-cta">
-                              {m.feature.cta} <Icon name="arrow" />
-                            </span>
-                          </a>
+                        <div className="mega-strip">
+                          <div className="site-wrap mega-strip-inner">
+                            <a href={m.feature.href} className="mega-feature" onClick={() => go({})} tabIndex={open ? 0 : -1}>
+                              <span className="mf-kicker">{m.feature.kicker}</span>
+                              <span className="mf-stat">{m.feature.stat}</span>
+                              <span className="mf-text">{m.feature.text}</span>
+                              <span className="mf-cta">
+                                {m.feature.cta} <Icon name="arrow" />
+                              </span>
+                            </a>
+                            <div className="mega-contact">
+                              <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} tabIndex={open ? 0 : -1}>
+                                <Icon name="phone" /> {site.contact.phone}
+                              </a>
+                              <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1}>
+                                <Icon name="mail" /> {site.contact.email}
+                              </a>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -258,10 +276,11 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
   const listRef = useRef<HTMLUListElement>(null);
 
   const index = useMemo<Hit[]>(() => {
+    const seen = new Set<string>(programmes.map((p) => p.title));
     const pages: Hit[] = menu.flatMap((m) =>
-      m.groups.flatMap((g) =>
-        g.links.map((l) => ({ label: l.label, desc: l.desc ?? m.label, href: l.href, kind: m.label, filter: l.filter }))
-      )
+      [...m.quick, ...m.columns.flat().flatMap((g) => g.links)]
+        .filter((l) => !seen.has(l.label) && !!seen.add(l.label))
+        .map((l) => ({ label: l.label, desc: l.desc ?? m.label, href: l.href, kind: m.label, filter: l.filter }))
     );
     const progs: Hit[] = programmes.map((p) => ({ label: p.title, desc: p.award, href: "#programmes", kind: "Programme", filter: p.cat }));
     const qs: Hit[] = faqs.map((f) => ({ label: f.q, desc: "Frequently asked question", href: "#faq", kind: "FAQ" }));

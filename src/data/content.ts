@@ -32,25 +32,29 @@ export const nav = [
 
 /* ---------- Mega menu ----------
  * Structure inspired by large UK university sites (top-level sections, each opening
- * grouped link columns), with DITI's own visual treatment.
+ * several columns of headed link groups), with DITI's own visual treatment.
  * `sections` lists the page section ids that light up the top-level item while scrolling.
+ * `quick` fills the navy rail on the left of each panel; `columns` are the link columns.
  * `filter` on a link preselects that category in the Programmes grid.
  */
 export type MenuLink = {
   label: string;
-  desc?: string;
   href: string;
-  icon?: IconName;
+  desc?: string;
+  badge?: string;
   filter?: "all" | ProgrammeCategory;
 };
+
+export type MenuGroup = { title: string; links: MenuLink[] };
 
 export type MenuItem = {
   id: string;
   label: string;
   sections: string[];
   intro: { eyebrow: string; title: string; text: string; href: string; cta: string };
-  groups: { title: string; links: MenuLink[] }[];
-  feature: { kicker: string; stat: string; text: string; href: string; cta: string; tone: "gold" | "blue" };
+  quick: MenuLink[];
+  columns: MenuGroup[][];
+  feature: { kicker: string; stat: string; text: string; href: string; cta: string };
 };
 
 export const menu: MenuItem[] = [
@@ -61,27 +65,62 @@ export const menu: MenuItem[] = [
     intro: {
       eyebrow: "Study at DITI",
       title: "A UK Bachelor's, starting in Dhaka.",
-      text: "Two years of technology study at DITI, then a UK top-up year, in the UK or in Bangladesh.",
+      text: "Two years of technology study at DITI, then a UK top-up year in the UK or in Bangladesh.",
       href: "#pathway",
       cta: "How the pathway works",
     },
-    groups: [
-      {
-        title: "Your pathway",
-        links: [
-          { label: "The 2+1 pathway", desc: "Year 1 → Year 2 → UK top-up", href: "#pathway", icon: "cap" },
-          { label: "Choose your route", desc: "Three ways to finish your degree", href: "#routes", icon: "route" },
-          { label: "Why DITI", desc: "Affordable, tech-first, UK-aligned", href: "#about", icon: "star" },
-        ],
-      },
-      {
-        title: "Learning",
-        links: [
-          { label: "Hands-on experience", desc: "Live projects and real tools", href: "#experience", icon: "terminal" },
-          { label: "Who it's for", desc: "School leavers, families, professionals", href: "#who", icon: "users" },
-          { label: "Quality & standards", desc: "How we keep UK-level quality", href: "#quality", icon: "medal" },
-        ],
-      },
+    quick: [
+      { label: "Getting started at DITI", href: "#about" },
+      { label: "The 2+1 pathway", href: "#pathway" },
+      { label: "Open days & events", href: "#admissions" },
+      { label: "Fees & payment plans", href: "#fees" },
+    ],
+    columns: [
+      [
+        {
+          title: "Your pathway",
+          links: [
+            { label: "Year 1 at DITI (Level 4)", desc: "Build your foundations in Dhaka", href: "#pathway" },
+            { label: "Year 2 at DITI (Level 5)", desc: "Specialise in your subject", href: "#pathway" },
+            { label: "UK top-up year", desc: "Subject to partner university approval", href: "#pathway" },
+            { label: "Choose your route", desc: "Three ways to finish your degree", href: "#routes", badge: "3 routes" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Why DITI",
+          links: [
+            { label: "Affordable UK pathway", desc: "£3,000 a year at DITI", href: "#about" },
+            { label: "Technology-first teaching", desc: "Computing, cyber, AI and data", href: "#about" },
+            { label: "Quality & standards", desc: "How we keep UK-level quality", href: "#quality" },
+          ],
+        },
+        {
+          title: "Who it's for",
+          links: [
+            { label: "School leavers", desc: "HSC, A-Level and diploma students", href: "#who" },
+            { label: "Parents & families", desc: "Transparent fees, strong support", href: "#who" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Learning experience",
+          links: [
+            { label: "Hands-on projects", desc: "Live projects and real tools", href: "#experience" },
+            { label: "Industry-ready skills", desc: "Learn what employers use", href: "#experience" },
+            { label: "Student support", desc: "Advisors from enquiry to graduation", href: "#experience" },
+          ],
+        },
+        {
+          title: "Experience DITI",
+          links: [
+            { label: "Campus & facilities", desc: "Planned for central Dhaka", href: "#campus" },
+            { label: "Events & webinars", desc: "Meet us before you apply", href: "#admissions" },
+          ],
+        },
+      ],
     ],
     feature: {
       kicker: "Fastest route",
@@ -89,7 +128,6 @@ export const menu: MenuItem[] = [
       text: "From your first class in Dhaka to a UK Bachelor's award.",
       href: "#routes",
       cta: "Compare routes",
-      tone: "blue",
     },
   },
   {
@@ -103,23 +141,52 @@ export const menu: MenuItem[] = [
       href: "#programmes",
       cta: "See all programmes",
     },
-    groups: [
-      {
-        title: "By subject area",
-        links: [
-          { label: "Core technology", desc: "Computing, cyber security, software, games", href: "#programmes", icon: "cpu", filter: "tech" },
-          { label: "AI & data", desc: "Artificial Intelligence & Data Science", href: "#programmes", icon: "database", filter: "data" },
-          { label: "Business & digital", desc: "Digital marketing, business information systems", href: "#programmes", icon: "briefcase", filter: "business" },
-          { label: "Foundation", desc: "Your first step into Level 4", href: "#programmes", icon: "book", filter: "foundation" },
-        ],
-      },
-      {
-        title: "Helpful tools",
-        links: [
-          { label: "Programme Finder", desc: "Pick your interests, get a match", href: "#programmes", icon: "compass", filter: "all" },
-          { label: "UK top-up degrees", desc: "Where each programme leads", href: "#programmes", icon: "file" },
-        ],
-      },
+    quick: [
+      { label: "All programmes", href: "#programmes", filter: "all" },
+      { label: "Programme Finder", href: "#programmes", filter: "all" },
+      { label: "Entry requirements", href: "#admissions" },
+      { label: "Talk to an advisor", href: "#apply" },
+    ],
+    columns: [
+      [
+        {
+          title: "Core technology",
+          links: [
+            { label: "Computing & Information Technology", href: "#programmes", filter: "tech" },
+            { label: "Cyber Security", href: "#programmes", filter: "tech", badge: "Popular" },
+            { label: "Software Engineering", href: "#programmes", filter: "tech" },
+            { label: "Games & Interactive Technology", href: "#programmes", filter: "tech" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "AI & data",
+          links: [{ label: "Artificial Intelligence & Data Science", href: "#programmes", filter: "data", badge: "New" }],
+        },
+        {
+          title: "Business & digital",
+          links: [
+            { label: "Digital Marketing & Business Technology", href: "#programmes", filter: "business" },
+            { label: "Business Information Systems", href: "#programmes", filter: "business" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Start here",
+          links: [
+            { label: "Foundation in Technology & Innovation", desc: "Your first step into Level 4", href: "#programmes", filter: "foundation" },
+          ],
+        },
+        {
+          title: "Where it leads",
+          links: [
+            { label: "UK top-up degrees", desc: "Subject to partner university approval", href: "#routes" },
+            { label: "Careers in tech", desc: "Skills employers look for", href: "#experience" },
+          ],
+        },
+      ],
     ],
     feature: {
       kicker: "Not sure yet?",
@@ -127,7 +194,6 @@ export const menu: MenuItem[] = [
       text: "Tell us what you enjoy and we'll suggest the best-fit programme.",
       href: "#programmes",
       cta: "Try the finder",
-      tone: "gold",
     },
   },
   {
@@ -141,21 +207,45 @@ export const menu: MenuItem[] = [
       href: "#fees",
       cta: "View fee breakdown",
     },
-    groups: [
-      {
-        title: "Fees",
-        links: [
-          { label: "Tuition fees", desc: "£3,000 per year at DITI", href: "#fees", icon: "dollar" },
-          { label: "UK top-up year", desc: "£4,950, subject to partner approval", href: "#fees", icon: "cap" },
-        ],
-      },
-      {
-        title: "Paying",
-        links: [
-          { label: "4-instalment plan", desc: "Start from £1,500 before enrolment", href: "#fees", icon: "card" },
-          { label: "Fee questions", desc: "Answers in our FAQ", href: "#faq", icon: "help" },
-        ],
-      },
+    quick: [
+      { label: "Fee breakdown", href: "#fees" },
+      { label: "Instalment plan", href: "#fees" },
+      { label: "Fee FAQs", href: "#faq" },
+      { label: "Ask about fees", href: "#apply" },
+    ],
+    columns: [
+      [
+        {
+          title: "Tuition fees",
+          links: [
+            { label: "Year 1 at DITI", desc: "£3,000", href: "#fees" },
+            { label: "Year 2 at DITI", desc: "£3,000", href: "#fees" },
+            { label: "UK top-up year", desc: "£4,950, subject to partner approval", href: "#fees" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Paying your fees",
+          links: [
+            { label: "4-instalment plan", desc: "Spread the cost across the year", href: "#fees" },
+            { label: "First payment", desc: "From £1,500 before enrolment", href: "#fees" },
+          ],
+        },
+        {
+          title: "Planning",
+          links: [{ label: "Compare study routes", desc: "Costs for each way to finish", href: "#routes" }],
+        },
+      ],
+      [
+        {
+          title: "Help & support",
+          links: [
+            { label: "Frequently asked questions", desc: "Fees, entry, pathway and more", href: "#faq" },
+            { label: "Speak to an advisor", desc: "Free one-to-one consultation", href: "#apply" },
+          ],
+        },
+      ],
     ],
     feature: {
       kicker: "Full 3-year pathway",
@@ -163,7 +253,6 @@ export const menu: MenuItem[] = [
       text: "Years 1 & 2 at DITI plus the UK top-up year.",
       href: "#fees",
       cta: "Plan your payments",
-      tone: "gold",
     },
   },
   {
@@ -177,21 +266,43 @@ export const menu: MenuItem[] = [
       href: "#campus",
       cta: "Explore the campus",
     },
-    groups: [
-      {
-        title: "Campus",
-        links: [
-          { label: "Location", desc: "Planned: Banani, Mohakhali or Gulshan-1", href: "#campus", icon: "pin" },
-          { label: "Facilities", desc: "Computer labs, classrooms, digital library", href: "#campus", icon: "building" },
-        ],
-      },
-      {
-        title: "Student life",
-        links: [
-          { label: "Learning experience", desc: "How you'll learn at DITI", href: "#experience", icon: "monitor" },
-          { label: "Events & open days", desc: "Meet us before you apply", href: "#admissions", icon: "calendar" },
-        ],
-      },
+    quick: [
+      { label: "Campus location", href: "#campus" },
+      { label: "Open days & events", href: "#admissions" },
+      { label: "Learning experience", href: "#experience" },
+      { label: "Contact us", href: "#apply" },
+    ],
+    columns: [
+      [
+        {
+          title: "Our campus",
+          links: [
+            { label: "Location", desc: "Planned: Banani, Mohakhali or Gulshan-1", href: "#campus" },
+            { label: "Computer labs", desc: "Planned modern teaching labs", href: "#campus" },
+            { label: "Classrooms & library", desc: "Planned digital library access", href: "#campus" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Student life",
+          links: [
+            { label: "How you'll learn", desc: "Practical, project-based learning", href: "#experience" },
+            { label: "Projects & workshops", desc: "Build a portfolio as you study", href: "#experience" },
+            { label: "Support for students", desc: "Advisors throughout your studies", href: "#experience" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Visit us",
+          links: [
+            { label: "Parent evenings", href: "#admissions" },
+            { label: "Free tech workshops", href: "#admissions", badge: "Free" },
+            { label: "UK progression webinars", href: "#admissions" },
+          ],
+        },
+      ],
     ],
     feature: {
       kicker: "Meet us",
@@ -199,7 +310,6 @@ export const menu: MenuItem[] = [
       text: "Parent evenings, free tech workshops and UK progression webinars.",
       href: "#admissions",
       cta: "See events",
-      tone: "blue",
     },
   },
   {
@@ -213,21 +323,42 @@ export const menu: MenuItem[] = [
       href: "#admissions",
       cta: "See the steps",
     },
-    groups: [
-      {
-        title: "Apply",
-        links: [
-          { label: "How to apply", desc: "Enquire → apply → enrol", href: "#admissions", icon: "file" },
-          { label: "Enquire now", desc: "Talk to an admissions advisor", href: "#apply", icon: "send" },
-        ],
-      },
-      {
-        title: "Support",
-        links: [
-          { label: "FAQs", desc: "Pathway, fees, entry and more", href: "#faq", icon: "help" },
-          { label: "Contact us", desc: "Phone, email and campus address", href: "#apply", icon: "phone" },
-        ],
-      },
+    quick: [
+      { label: "How to apply", href: "#admissions" },
+      { label: "Enquire now", href: "#apply" },
+      { label: "FAQs", href: "#faq" },
+      { label: "Contact admissions", href: "#apply" },
+    ],
+    columns: [
+      [
+        {
+          title: "Applying",
+          links: [
+            { label: "Application steps", desc: "Enquire → apply → enrol", href: "#admissions" },
+            { label: "Entry requirements", desc: "HSC, A-Level and equivalents", href: "#admissions" },
+            { label: "Launch intake", desc: "Now recruiting", href: "#apply", badge: "Open" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Support",
+          links: [
+            { label: "Free consultation", desc: "One-to-one with an advisor", href: "#apply" },
+            { label: "Parents & guardians", desc: "What families need to know", href: "#who" },
+            { label: "Frequently asked questions", desc: "Pathway, fees, entry and more", href: "#faq" },
+          ],
+        },
+      ],
+      [
+        {
+          title: "Contact",
+          links: [
+            { label: "Enquiry form", desc: "Send us your questions", href: "#apply" },
+            { label: "Phone & email", desc: "Talk to admissions", href: "#apply" },
+          ],
+        },
+      ],
     ],
     feature: {
       kicker: "Launch intake",
@@ -235,7 +366,6 @@ export const menu: MenuItem[] = [
       text: "Start with a free one-to-one consultation with an admissions advisor.",
       href: "#apply",
       cta: "Start your enquiry",
-      tone: "gold",
     },
   },
 ];

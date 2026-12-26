@@ -42,22 +42,33 @@ export default function Statement() {
 
   return (
     <section className="statement" aria-label="Our mission">
-      <div className="site-wrap">
-        <p className="kicker">Our mission</p>
-        <p ref={ref} className="statement-text">
-          {MISSION.split(" ").map((w, i) => (
-            <span key={i} className={`sw ${HIGHLIGHT.has(w) ? "hl" : ""}`}>
-              {w}{" "}
-            </span>
-          ))}
-        </p>
-        <div className="statement-foot">
+      <div className="site-wrap statement-grid">
+        <div className="statement-block">
+          <span className="st-ring" aria-hidden="true" />
+          <span className="st-dots" aria-hidden="true" />
+          <p className="kicker kicker-ink">Our mission</p>
+          <p ref={ref} className="statement-text">
+            {MISSION.split(" ").map((w, i) => (
+              <span key={i} className={`sw ${HIGHLIGHT.has(w) ? "hl" : ""}`}>
+                {w}{" "}
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <aside className="statement-side" data-anim="fade-up">
+          <span className="st-half" aria-hidden="true" />
           <span className="statement-label">Our vision</span>
-          <p>
+          <p className="st-vision">
             To become a leading international technology education institute in Bangladesh, connecting students to UK higher
             education, digital careers, innovation and global employability.
           </p>
-        </div>
+          <p className="st-motto">
+            <span>Learn</span>
+            <span>Innovate</span>
+            <span>Transform</span>
+          </p>
+        </aside>
       </div>
     </section>
   );

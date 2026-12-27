@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { programmes, site, type MenuItem, type MenuLink } from "@/data/content";
 import Icon from "./Icon";
 import Pixels from "./Pixels";
@@ -51,6 +51,8 @@ const linkPhoto: Record<string, string> = {
   "#faq": "/images/faq-welcome.jpg",
 };
 
+type Photo = { id: number; src: string; ready: boolean };
+
 function preview(l: MenuLink) {
   const prog = programmes.find((p) => p.title === l.label);
   return {
@@ -66,18 +68,32 @@ function preview(l: MenuLink) {
  */
 export default function MegaPanel({ item: m, open, go }: { item: MenuItem; open: boolean; go: (l: Pick<MenuLink, "filter">) => void }) {
   const [link, setLink] = useState<MenuLink | null>(null);
-  // [previous, current]: the previous photo stays underneath while the new one fades in
-  const [photos, setPhotos] = useState([panelPhoto[m.id]]);
+  // Photo layers, oldest first: each new photo wipes in over the ones below, which are then dropped
+  const [photos, setPhotos] = useState<Photo[]>([{ id: 0, src: panelPhoto[m.id], ready: true }]);
+  const nextId = useRef(1);
 
   const show = (l: MenuLink | null) => {
     setLink(l);
     const next = l ? preview(l).photo : panelPhoto[m.id];
-    setPhotos((p) => (p[p.length - 1] === next ? p : [p[p.length - 1], next]));
+    const id = nextId.current++;
+    setPhotos((p) => (p[p.length - 1].src === next ? p : [...p, { id, src: next, ready: false }]));
   };
+  /** The photo has loaded: start its wipe (or simply show it when motion is reduced) */
+  const reveal = (id: number) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) settle(id);
+    else setPhotos((p) => p.map((x) => (x.id === id ? { ...x, ready: true } : x)));
+  };
+  /** The photo now covers the stage: drop everything beneath it */
+  const settle = (id: number) =>
+    setPhotos((p) => {
+      const i = p.findIndex((x) => x.id === id);
+      return i < 0 ? p : [{ ...p[i], ready: true }, ...p.slice(i + 1)];
+    });
+
   useEffect(() => {
     if (open) return;
     setLink(null);
-    setPhotos([panelPhoto[m.id]]);
+    setPhotos([{ id: 0, src: panelPhoto[m.id], ready: true }]);
   }, [open, m.id]);
 
   const now = link ? preview(link) : m.intro;
@@ -89,12 +105,20 @@ export default function MegaPanel({ item: m, open, go }: { item: MenuItem; open:
       <div className="mega-inner">
         <div className="mega-sheet">
           <div className="mega-stage">
-            {photos.map((src, i) => (
-              <Image key={src} src={src} alt="" fill sizes="(max-width: 1000px) 100vw, 520px" data-on={(i > 0 && i === photos.length - 1) || undefined} />
+            {photos.map((p, i) => (
+              <div
+                key={p.id}
+                className="ms-photo"
+                data-state={i === 0 ? undefined : p.ready ? "wipe" : "wait"}
+                onAnimationEnd={(e) => e.target === e.currentTarget && settle(p.id)}
+              >
+                {i > 0 && <i />}
+                <Image src={p.src} alt="" fill loading={i > 0 ? "eager" : "lazy"} sizes="(max-width: 1000px) 100vw, 40vw" onLoad={() => i > 0 && reveal(p.id)} />
+              </div>
             ))}
             <Pixels map="scatter" cell={20} />
             <div className="ms-body">
-              <div className="ms-caption">
+              <div className="ms-caption" key={now.title}>
                 <p className="ms-title">{now.title}</p>
                 {now.text && <p className="ms-text">{now.text}</p>}
               </div>

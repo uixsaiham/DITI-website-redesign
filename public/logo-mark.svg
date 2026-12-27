@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DITI logo mark">
-  <!-- Approximation of the DITI mark. Replace with the official logo file when available. -->
-  <g fill="#1B1517">
-    <rect x="6" y="14" width="8" height="8"/>
-    <rect x="22" y="6" width="5" height="5"/>
-    <rect x="20" y="26" width="7" height="7"/>
-    <rect x="32" y="20" width="6" height="6"/>
-  </g>
-  <rect x="34" y="34" width="9" height="9" fill="#B0122E"/>
-  <rect x="22" y="40" width="7" height="7" fill="#B0122E"/>
-  <rect x="36" y="52" width="6" height="6" fill="#B0122E"/>
-  <path d="M14 78 L28 70 L28 108 L14 100 Z" fill="#1B1517"/>
-  <path d="M34 66 L48 58 L48 114 L34 106 Z" fill="#B0122E"/>
-  <path d="M54 52 L68 44 L68 108 L54 114 Z" fill="#1B1517"/>
-  <path d="M74 60 L86 54 L86 98 L74 104 Z" fill="#B0122E"/>
-  <rect x="74" y="44" width="12" height="7" fill="#B0122E" transform="skewY(-25) translate(0 36)"/>
-  <path d="M54 22 H70 A44 44 0 0 1 70 110 V96 A30 30 0 0 0 70 36 H54 Z" fill="#1B1517"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 12" shape-rendering="crispEdges" role="img" aria-label="DITI logo mark">
+  <!-- Pixel version of the DITI mark, same grid as src/components/Logo.tsx. Replace with the official logo file when available. -->
+  <path fill="#1B1517" d="M2 0h1v1h-1zM6 0h5v1h-5zM0 1h1v1h-1zM5 1h7v1h-7zM5 2h2v1h-2zM9 2h4v1h-4zM1 3h1v1h-1zM5 3h2v1h-2zM11 3h2v1h-2zM5 4h2v1h-2zM11 4h2v1h-2zM5 5h2v1h-2zM11 5h2v1h-2zM5 6h2v1h-2zM11 6h2v1h-2zM5 7h2v1h-2zM11 7h2v1h-2zM0 8h1v1h-1zM5 8h2v1h-2zM11 8h2v1h-2zM0 9h1v1h-1zM5 9h2v1h-2zM10 9h3v1h-3zM0 10h1v1h-1zM5 10h7v1h-7zM0 11h1v1h-1zM5 11h6v1h-6z"/>
+  <path fill="#B0122E" d="M4 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM3 5h1v1h-1zM9 5h1v1h-1zM2 6h2v1h-2zM8 6h2v1h-2zM2 7h2v1h-2zM8 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM2 9h2v1h-2zM8 9h2v1h-2zM2 10h2v1h-2zM2 11h2v1h-2z"/>
 </svg>

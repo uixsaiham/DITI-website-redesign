@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Pixels from "./Pixels";
 import { faqs } from "@/data/content";
 
 export default function Faq() {
@@ -10,9 +12,6 @@ export default function Faq() {
     <section className="section section-soft" id="faq">
       <div className="site-wrap faq-layout">
         <div className="faq-intro">
-          <p className="kicker" data-anim="fade-up">
-            FAQ
-          </p>
           <h2 data-anim="fade-up" data-delay="100">
             Questions families ask us
           </h2>
@@ -22,6 +21,14 @@ export default function Faq() {
           <a href="#apply" className="btn btn-navy" data-anim="fade-up" data-delay="200">
             <span>Talk to admissions</span>
           </a>
+          <figure className="faq-photo" data-anim="fade-up" data-delay="250">
+            <Image src="/images/faq-welcome.jpg" alt="An advisor welcoming two students at a doorway" fill sizes="(max-width: 1000px) 100vw, 440px" />
+            <Pixels map="scatter" cell={13} />
+            <figcaption>
+              <span className="faq-live" aria-hidden="true" />
+              Free one-to-one consultations
+            </figcaption>
+          </figure>
         </div>
 
         <div className="faq" data-anim="fade-up">

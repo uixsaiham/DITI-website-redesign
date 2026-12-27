@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { interests, programmeFilters, programmes, topUpDegrees } from "@/data/content";
 import Icon from "./Icon";
 import SectionHead from "./SectionHead";
@@ -34,6 +35,11 @@ export default function Programmes() {
     ? [...programmes].filter((p) => scoreOf(p.title) > 0).sort((a, b) => scoreOf(b.title) - scoreOf(a.title))
     : programmes.filter((p) => filter === "all" || p.cat === filter);
 
+  // The panel beside the photos: the best match, or the most popular course before anything is picked
+  const best = finderOn ? visible[0] : programmes[0];
+  // The full list uses a mixed wide / narrow layout; filtered lists stay even
+  const showAll = !finderOn && filter === "all";
+
   const toggleInterest = (id: string) => {
     setFilter("all");
     setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
@@ -48,7 +54,6 @@ export default function Programmes() {
     <section className="section" id="programmes">
       <div className="site-wrap">
         <SectionHead
-          kicker="Programmes"
           title={
             <>
               Future-facing <span className="u-line">technology courses</span>
@@ -58,38 +63,69 @@ export default function Programmes() {
         />
 
         <div className="finder" data-anim="fade-up">
-          <div className="finder-head">
-            <span className="finder-badge">Programme Finder</span>
-            <h3>Not sure what to study? Tap what you enjoy.</h3>
-            {finderOn && (
-              <button className="finder-clear" onClick={() => setPicked([])}>
-                Clear ✕
-              </button>
-            )}
+          <div className="finder-main">
+            <div className="finder-head">
+              <h3>Not sure what to study? Tap what you enjoy.</h3>
+              {finderOn && (
+                <button type="button" className="finder-clear" onClick={() => setPicked([])}>
+                  Clear
+                </button>
+              )}
+            </div>
+            <div className="finder-tiles" role="group" aria-label="Your interests">
+              {interests.map((it) => (
+                <button
+                  key={it.id}
+                  type="button"
+                  className="like"
+                  aria-pressed={picked.includes(it.id)}
+                  onClick={() => toggleInterest(it.id)}
+                >
+                  <Image src={it.image} alt="" fill sizes="(max-width: 640px) 50vw, 340px" />
+                  <span className="like-check" aria-hidden="true">
+                    <svg className="i" viewBox="0 0 24 24">
+                      <path d={picked.includes(it.id) ? "m5 12 5 5L20 7" : "M12 5v14M5 12h14"} />
+                    </svg>
+                  </span>
+                  <span className="like-label">{it.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="finder-options" role="group" aria-label="Your interests">
-            {interests.map((it) => (
-              <button
-                key={it.id}
-                className={`interest ${picked.includes(it.id) ? "is-on" : ""}`}
-                aria-pressed={picked.includes(it.id)}
-                onClick={() => toggleInterest(it.id)}
-              >
-                <span className="interest-emoji" aria-hidden="true">
-                  {it.emoji}
-                </span>
-                {it.label}
-              </button>
-            ))}
-          </div>
-          <p className="finder-result" aria-live="polite">
-            {finderOn
-              ? `We found ${visible.length} programme${visible.length === 1 ? "" : "s"} that match your interests, best first.`
-              : "Or browse every programme by area below."}
-          </p>
+
+          <aside className="match" aria-label="Your best match">
+            <div className="match-photo">
+              <Image key={best.image} src={best.image} alt="" fill sizes="(max-width: 1000px) 100vw, 360px" />
+              <span className="match-flag">{finderOn ? "Your best match" : "Most popular"}</span>
+            </div>
+            <div className="match-body">
+              <h4>{best.title}</h4>
+              <p className="match-award">{best.award}</p>
+              {finderOn && visible.length > 1 ? (
+                <ul className="match-next">
+                  {visible.slice(1, 4).map((p) => (
+                    <li key={p.title}>
+                      <span>{p.title}</span>
+                      <i style={{ "--w": scoreOf(p.title) / maxScore } as CSSProperties} aria-hidden="true" />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="match-text">{best.text}</p>
+              )}
+              <p className="match-status" aria-live="polite">
+                {finderOn
+                  ? `${visible.length} programme${visible.length === 1 ? " matches" : "s match"} what you enjoy, best first below.`
+                  : "Tap a photo to see your own match."}
+              </p>
+              <a href="#apply" className="btn btn-gold">
+                Enquire <Icon name="arrow" />
+              </a>
+            </div>
+          </aside>
         </div>
 
-        <div className={`filter-bar ${finderOn ? "is-dimmed" : ""}`} role="group" aria-label="Filter programmes" data-anim="fade-up">
+        <div className="filter-bar" data-dimmed={finderOn || undefined} role="group" aria-label="Filter programmes" data-anim="fade-up">
           {programmeFilters.map((f) => {
             const count = f.id === "all" ? programmes.length : programmes.filter((p) => p.cat === f.id).length;
             return (
@@ -108,17 +144,16 @@ export default function Programmes() {
           })}
         </div>
 
-        <div className="prog-grid" aria-live="polite">
+        <div className={`prog-grid ${showAll ? "is-mixed" : ""}`}>
           {visible.map((p, i) => (
             <article
               key={`${filter}-${picked.join(".")}-${p.title}`}
               className={`prog spotlight is-showing cat-${p.cat} ${matchLabel(p.title) === "Top match" ? "is-top" : ""}`}
-              data-tilt
-              data-tilt-max="6"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="prog-top">
-                <span className="prog-art" aria-hidden="true" />
+                <Image className="prog-photo" src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 600px" />
+                <span className="prog-shade" aria-hidden="true" />
                 <span className="prog-icon">
                   <Icon name={p.icon} />
                 </span>

@@ -1,44 +1,35 @@
+import Image from "next/image";
 import { admissionSteps, amenities, events, facilities, quality } from "@/data/content";
 import Icon, { type IconName } from "./Icon";
+import Pixels from "./Pixels";
 import SectionHead from "./SectionHead";
 
 export function Campus() {
-  const pins = [
-    { cls: "p1", label: "Banani" },
-    { cls: "p2", label: "Gulshan-1 edge" },
-    { cls: "p3", label: "Mohakhali" },
-  ];
   return (
     <section className="section" id="campus">
       <div className="site-wrap split">
-        <div className="campus-map" data-anim="zoom" aria-hidden="true">
-          <svg viewBox="0 0 480 400" className="map-svg">
-            <defs>
-              <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1.3" fill="#C9D6EE" />
-              </pattern>
-            </defs>
-            <rect width="480" height="400" rx="28" fill="#F5F7FB" />
-            <rect width="480" height="400" rx="28" fill="url(#dots)" />
-            <path className="road" d="M-10 300 C 120 260, 200 330, 490 220" />
-            <path className="road" d="M150 -10 C 170 120, 120 250, 190 410" />
-            <path className="road" d="M330 -10 C 300 120, 360 250, 320 410" />
-            <path className="road thin" d="M-10 120 C 140 150, 300 80, 490 130" />
-            <path className="lake" d="M220 160 c30 -20 70 -10 80 15 s-20 50 -50 45 s-50 -40 -30 -60z" />
-          </svg>
-          {pins.map((p) => (
-            <div key={p.cls} className={`pin ${p.cls}`}>
-              <span className="pin-dot" />
-              <span className="pin-label">{p.label}</span>
-            </div>
-          ))}
-          <span className="map-note">Illustrative: final address to be announced</span>
+        <div className="campus-photos" data-anim="zoom">
+          <figure className="cp cp-main">
+            <Image src="/images/campus-studio.jpg" alt="Bright open-plan study space with computers" fill sizes="(max-width: 1000px) 100vw, 380px" />
+            <Pixels map="scatter" flip />
+          </figure>
+          <figure className="cp cp-a">
+            <Image src="/images/campus-lab.jpg" alt="Student working in a technology lab" fill sizes="(max-width: 1000px) 50vw, 200px" />
+          </figure>
+          <figure className="cp cp-b">
+            <Image src="/images/campus-library.jpg" alt="Student walking through a library" fill sizes="(max-width: 1000px) 50vw, 200px" />
+          </figure>
+          <div className="cp-areas">
+            <Icon name="pin" />
+            <span>
+              <strong>Planned areas</strong>
+              Banani · Gulshan-1 edge · Mohakhali
+            </span>
+          </div>
+          <span className="cp-note">Illustrative images: final campus to be announced</span>
         </div>
 
         <div className="split-copy">
-          <p className="kicker" data-anim="fade-up">
-            Our campus
-          </p>
           <h2 data-anim="fade-up" data-delay="100">
             A professional international study centre in Dhaka
           </h2>
@@ -76,7 +67,6 @@ export function Quality() {
       <div className="site-wrap">
         <SectionHead
           light
-          kicker="Quality & governance"
           title={
             <>
               A UK-style quality framework <span className="grad">from day one</span>
@@ -115,7 +105,6 @@ export function Admissions() {
     <section className="section" id="admissions">
       <div className="site-wrap">
         <SectionHead
-          kicker="Admissions"
           title={
             <>
               Your journey starts <span className="u-line">in 5 steps</span>
@@ -140,7 +129,6 @@ export function Admissions() {
         <div className="events">
           <div className="events-head" data-anim="fade-up">
             <div>
-              <p className="kicker">What&apos;s on</p>
               <h3>Ways to meet us</h3>
             </div>
             <a href="#apply" className="btn btn-navy">
@@ -151,7 +139,8 @@ export function Admissions() {
             {events.map((e, i) => (
               <article key={e.title} className={`event tone-${i % 4}`} data-anim="fade-up" data-delay={String(i * 80)}>
                 <div className="ev-art" aria-hidden="true">
-                  <span className="ev-shape" />
+                  <Image className="ev-photo" src={e.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 300px" />
+                  <span className="ev-shade" />
                   <span className="ev-icon">
                     <Icon name={eventIcons[i % eventIcons.length]} />
                   </span>

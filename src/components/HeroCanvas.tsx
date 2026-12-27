@@ -17,8 +17,11 @@ export default function HeroCanvas() {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const colors = ["rgba(255,255,255,", "rgba(61,139,255,", "rgba(255,185,56,"];
-    type P = { x: number; y: number; vx: number; vy: number; s: number; c: number; a: number };
+    // Net colour follows the brand palette
+    const hex = getComputedStyle(document.documentElement).getPropertyValue("--brand-light").trim().slice(1);
+    const tone = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",");
+    const colors = ["rgba(255,255,255,", `rgba(${tone},`, `rgba(${tone},`];
+    type P = { x: number; y: number; vx: number; vy: number; s: number; c: number; a: number; n: number };
     let pts: P[] = [];
     let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
     const mouse = { x: -9999, y: -9999 };
@@ -37,13 +40,23 @@ export default function HeroCanvas() {
         vy: (Math.random() - 0.5) * 0.25,
         s: 2 + Math.random() * 3.5,
         c: Math.random() < 0.6 ? 0 : Math.random() < 0.6 ? 1 : 2,
-        a: 0.12 + Math.random() * 0.3,
+        a: 0.18 + Math.random() * 0.32,
+        n: 0,
       }));
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const R = 150;
+      const R = 190;
+      const on = mouse.x > -999;
+      // soft glow under the cursor so the net reads over photography
+      if (on) {
+        const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, R);
+        g.addColorStop(0, `rgba(${tone},.16)`);
+        g.addColorStop(1, `rgba(${tone},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(mouse.x - R, mouse.y - R, R * 2, R * 2);
+      }
       for (const p of pts) {
         if (!reduce) {
           p.x += p.vx; p.y += p.vy;
@@ -53,28 +66,41 @@ export default function HeroCanvas() {
         const dx = p.x - mouse.x, dy = p.y - mouse.y;
         const d = Math.hypot(dx, dy);
         const near = d < R ? 1 - d / R : 0;
+        p.n = near;
         if (near > 0) {
-          // gentle push away from cursor
+          // gentle push away from cursor, plus a gold thread to it
           p.x += (dx / (d || 1)) * near * 0.8;
           p.y += (dy / (d || 1)) * near * 0.8;
-          ctx.strokeStyle = `rgba(255,185,56,${near * 0.45})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${tone},${near * 0.75})`;
+          ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        const size = p.s * (1 + near * 1.6);
-        ctx.fillStyle = `${colors[p.c]}${Math.min(1, p.a + near * 0.7)})`;
-        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
       }
-      // faint links between close squares
+      // links between close squares: faint everywhere, bright web near the cursor
+      ctx.lineWidth = 1;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i], b = pts[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 90) {
-            ctx.strokeStyle = `rgba(157,184,232,${(1 - d / 90) * 0.12})`;
+          const max = a.n && b.n ? 150 : 100;
+          if (d < max) {
+            const k = 1 - d / max;
+            const boost = Math.min(a.n, b.n);
+            ctx.strokeStyle = boost > 0
+              ? `rgba(${tone},${k * (0.2 + boost * 0.7)})`
+              : `rgba(255,255,255,${k * 0.16})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
+      }
+      for (const p of pts) {
+        const size = p.s * (1 + p.n * 1.8);
+        ctx.fillStyle = `${colors[p.c]}${Math.min(1, p.a + p.n * 0.8)})`;
+        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+      }
+      if (on) {
+        ctx.fillStyle = `rgba(${tone},.95)`;
+        ctx.fillRect(mouse.x - 3, mouse.y - 3, 6, 6);
       }
       if (!reduce && visible) raf = requestAnimationFrame(draw);
     };

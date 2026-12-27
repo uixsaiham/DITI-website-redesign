@@ -3,14 +3,18 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import WhyDiti from "@/components/WhyDiti";
 import Discover from "@/components/Discover";
+import Facts from "@/components/Facts";
 import Pathway from "@/components/Pathway";
 import Statement from "@/components/Statement";
+import UkBand from "@/components/UkBand";
+import LifeAtDiti from "@/components/LifeAtDiti";
 import Programmes from "@/components/Programmes";
 import Fees from "@/components/Fees";
 import Experience from "@/components/Experience";
 import { Admissions, Campus, Quality } from "@/components/InfoSections";
 import Audience from "@/components/Audience";
 import Faq from "@/components/Faq";
+import PhotoRibbon from "@/components/PhotoRibbon";
 import Apply from "@/components/Apply";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
@@ -25,17 +29,21 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Discover />
+        <Facts />
         <WhyDiti />
         <Statement />
+        <UkBand />
         <Pathway />
         <Programmes />
         <Fees />
         <Experience />
         <Audience />
+        <LifeAtDiti />
         <Campus />
         <Quality />
         <Admissions />
         <Faq />
+        <PhotoRibbon />
         <Apply />
       </main>
       <Footer />

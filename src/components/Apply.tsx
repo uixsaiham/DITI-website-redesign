@@ -156,9 +156,6 @@ export default function Apply() {
       <div className="dark-glow g3" aria-hidden="true" />
       <div className="site-wrap contact-grid">
         <div className="contact-copy">
-          <p className="kicker" data-anim="fade-up">
-            Get started
-          </p>
           <h2 data-anim="fade-up" data-delay="100">
             Your UK degree <span className="grad">starts in Dhaka.</span>
           </h2>

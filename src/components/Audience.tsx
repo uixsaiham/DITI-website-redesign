@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { audiences } from "@/data/content";
 import Icon, { type IconName } from "./Icon";
 
@@ -18,9 +19,6 @@ export default function Audience() {
     <section className="section section-soft" id="who">
       <div className="site-wrap who-split">
         <div className="who-copy">
-          <p className="kicker" data-anim="fade-up">
-            Who DITI is for
-          </p>
           <h2 data-anim="fade-up" data-delay="100">
             Built for ambitious students <span className="u-line">and their families</span>
           </h2>
@@ -57,9 +55,13 @@ export default function Audience() {
         </div>
 
         <div className="who-stage" data-anim="zoom" style={{ ["--w" as string]: active }} aria-hidden="true">
+          {audiences.map((x, i) => (
+            <div key={x.title} className={`ws-photo ${i === active ? "on" : ""}`}>
+              <Image src={x.image} alt="" fill sizes="(max-width: 1000px) 100vw, 600px" priority={false} />
+            </div>
+          ))}
+          <span className="ws-shade" />
           <span className="ws-ring" />
-          <span className="ws-sun" />
-          <span className="ws-dots" />
           <span className="ws-big" key={`n-${active}`}>
             {String(active + 1).padStart(2, "0")}
           </span>
@@ -71,9 +73,18 @@ export default function Audience() {
             <p className="ws-title">{a.title}</p>
             <p className="ws-text">{a.text}</p>
           </div>
-          <div className="ws-steps">
+          <div className="ws-thumbs">
             {audiences.map((x, i) => (
-              <span key={x.title} className={i === active ? "on" : ""} />
+              <button
+                key={x.title}
+                type="button"
+                tabIndex={-1}
+                className={`ws-thumb ${i === active ? "on" : ""}`}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+              >
+                <Image src={x.image} alt="" fill sizes="56px" />
+              </button>
             ))}
           </div>
         </div>

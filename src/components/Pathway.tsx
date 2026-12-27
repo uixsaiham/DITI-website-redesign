@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { pathwaySteps, routes } from "@/data/content";
 import Icon from "./Icon";
@@ -143,9 +144,6 @@ function HorizontalJourney() {
       <div className="hj-sticky">
         <div className="site-wrap hj-head">
           <div>
-            <p className="kicker" data-anim="fade-up">
-              The Bangladesh–UK bridge
-            </p>
             <h2 data-anim="fade-up" data-delay="100">
               Your UK Bachelor&apos;s Degree <span className="grad">in 3 years</span>
             </h2>
@@ -169,6 +167,10 @@ function HorizontalJourney() {
             </div>
             {pathwaySteps.map((s, i) => (
               <article key={s.year} className={`hj-card ${s.gold ? "gold" : ""} ${i === active ? "is-active" : ""}`}>
+                <div className="hj-photo" aria-hidden="true">
+                  <Image src={s.image} alt="" fill sizes="(max-width: 640px) 90vw, 520px" />
+                  <span className="hj-photo-tag">{s.location}</span>
+                </div>
                 <span className="hj-big" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>

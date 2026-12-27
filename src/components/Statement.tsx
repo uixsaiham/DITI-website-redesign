@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 const MISSION =
   "We deliver affordable, career-focused and internationally aligned technology education in Bangladesh, with strong academic support, digital learning, industry engagement and progression routes to UK university degrees.";
@@ -46,7 +47,6 @@ export default function Statement() {
         <div className="statement-block">
           <span className="st-ring" aria-hidden="true" />
           <span className="st-dots" aria-hidden="true" />
-          <p className="kicker kicker-ink">Our mission</p>
           <p ref={ref} className="statement-text">
             {MISSION.split(" ").map((w, i) => (
               <span key={i} className={`sw ${HIGHLIGHT.has(w) ? "hl" : ""}`}>
@@ -58,6 +58,13 @@ export default function Statement() {
 
         <aside className="statement-side" data-anim="fade-up">
           <span className="st-half" aria-hidden="true" />
+          <div className="st-fan" aria-hidden="true">
+            {["/images/life-together.jpg", "/images/campus-lab.jpg", "/images/life-graduate.jpg"].map((src, i) => (
+              <span key={src} className={`st-fan-card f${i}`}>
+                <Image src={src} alt="" fill sizes="180px" />
+              </span>
+            ))}
+          </div>
           <span className="statement-label">Our vision</span>
           <p className="st-vision">
             To become a leading international technology education institute in Bangladesh, connecting students to UK higher

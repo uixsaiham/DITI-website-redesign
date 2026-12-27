@@ -34,7 +34,7 @@ export const nav = [
  * Structure inspired by large UK university sites (top-level sections, each opening
  * several columns of headed link groups), with DITI's own visual treatment.
  * `sections` lists the page section ids that light up the top-level item while scrolling.
- * `quick` fills the navy rail on the left of each panel; `columns` are the link columns.
+ * `quick` fills the strip along the bottom of each panel; `columns` are the link columns.
  * `filter` on a link preselects that category in the Programmes grid.
  */
 export type MenuLink = {
@@ -54,7 +54,8 @@ export type MenuItem = {
   intro: { eyebrow: string; title: string; text: string; href: string; cta: string };
   quick: MenuLink[];
   columns: MenuGroup[][];
-  feature: { kicker: string; stat: string; text: string; href: string; cta: string };
+  /** Mini infographic at the foot of the photo stage; size sets a relative width */
+  track: { value: string; label: string; href: string; size?: number; filter?: MenuLink["filter"] }[];
 };
 
 export const menu: MenuItem[] = [
@@ -122,13 +123,11 @@ export const menu: MenuItem[] = [
         },
       ],
     ],
-    feature: {
-      kicker: "Fastest route",
-      stat: "3 yrs",
-      text: "From your first class in Dhaka to a UK Bachelor's award.",
-      href: "#routes",
-      cta: "Compare routes",
-    },
+    track: [
+      { value: "Year 1", label: "Dhaka", href: "#pathway" },
+      { value: "Year 2", label: "Dhaka", href: "#pathway" },
+      { value: "Final year", label: "UK top-up", href: "#pathway" },
+    ],
   },
   {
     id: "programmes",
@@ -188,13 +187,12 @@ export const menu: MenuItem[] = [
         },
       ],
     ],
-    feature: {
-      kicker: "Not sure yet?",
-      stat: "30 sec",
-      text: "Tell us what you enjoy and we'll suggest the best-fit programme.",
-      href: "#programmes",
-      cta: "Try the finder",
-    },
+    track: [
+      { value: "4", label: "Core tech", href: "#programmes", filter: "tech" },
+      { value: "1", label: "AI & data", href: "#programmes", filter: "data" },
+      { value: "2", label: "Business", href: "#programmes", filter: "business" },
+      { value: "1", label: "Foundation", href: "#programmes", filter: "foundation" },
+    ],
   },
   {
     id: "fees",
@@ -247,13 +245,11 @@ export const menu: MenuItem[] = [
         },
       ],
     ],
-    feature: {
-      kicker: "Full 3-year pathway",
-      stat: "£10,950",
-      text: "Years 1 & 2 at DITI plus the UK top-up year.",
-      href: "#fees",
-      cta: "Plan your payments",
-    },
+    track: [
+      { value: "£3,000", label: "Year 1", href: "#fees", size: 3000 },
+      { value: "£3,000", label: "Year 2", href: "#fees", size: 3000 },
+      { value: "£4,950", label: "UK top-up", href: "#fees", size: 4950 },
+    ],
   },
   {
     id: "campus",
@@ -304,13 +300,11 @@ export const menu: MenuItem[] = [
         },
       ],
     ],
-    feature: {
-      kicker: "Meet us",
-      stat: "Events",
-      text: "Parent evenings, free tech workshops and UK progression webinars.",
-      href: "#admissions",
-      cta: "See events",
-    },
+    track: [
+      { value: "5–7", label: "Classrooms", href: "#campus" },
+      { value: "1–2", label: "Computer labs", href: "#campus" },
+      { value: "8,000", label: "Sq ft, planned", href: "#campus" },
+    ],
   },
   {
     id: "admissions",
@@ -360,13 +354,13 @@ export const menu: MenuItem[] = [
         },
       ],
     ],
-    feature: {
-      kicker: "Launch intake",
-      stat: "Recruiting",
-      text: "Start with a free one-to-one consultation with an admissions advisor.",
-      href: "#apply",
-      cta: "Start your enquiry",
-    },
+    track: [
+      { value: "1", label: "Enquire", href: "#apply" },
+      { value: "2", label: "Apply", href: "#admissions" },
+      { value: "3", label: "Placement", href: "#admissions" },
+      { value: "4", label: "Enrol", href: "#admissions" },
+      { value: "5", label: "Start", href: "#admissions" },
+    ],
   },
 ];
 
@@ -409,6 +403,7 @@ export const journey = [
 export const pathwaySteps = [
   {
     year: "Year 1",
+    image: "/images/dhaka-skyline.jpg",
     location: "DITI Dhaka",
     title: "Foundations",
     text: "Academic, digital and subject-specific learning, with academic English and study skills support built in.",
@@ -417,6 +412,7 @@ export const pathwaySteps = [
   },
   {
     year: "Year 2",
+    image: "/images/dhaka-river.jpg",
     location: "DITI Dhaka",
     title: "Advanced study",
     text: "Advanced diploma and degree-level preparation, real projects, and progression readiness checks.",
@@ -425,6 +421,7 @@ export const pathwaySteps = [
   },
   {
     year: "Year 3",
+    image: "/images/uk-london.jpg",
     location: "UK or Bangladesh",
     title: "UK top-up degree",
     text: "Your final-year UK university degree award, subject to partner university approval.",
@@ -494,10 +491,13 @@ export const programmes: {
   text: string;
   cat: ProgrammeCategory;
   icon: IconName;
+  /** Card photo in public/images (stock photography until real DITI photos exist) */
+  image: string;
   tag?: { label: string; tone: "navy" | "blue" | "gold" };
 }[] = [
   {
     title: "Computing & Information Technology",
+    image: "/images/prog-computing.jpg",
     award: "Foundation · L4 · L5 · BSc top-up",
     text: "The broadest technology route: programming, networks, systems and the core skills behind every digital career.",
     cat: "tech",
@@ -506,6 +506,7 @@ export const programmes: {
   },
   {
     title: "Cyber Security",
+    image: "/images/prog-cyber-servers.jpg",
     award: "L4–5 pathway · BSc top-up",
     text: "Protect systems and data for finance, government, telecoms, business and education, all sectors hiring now.",
     cat: "tech",
@@ -514,6 +515,7 @@ export const programmes: {
   },
   {
     title: "Artificial Intelligence & Data Science",
+    image: "/images/prog-ai-lab.jpg",
     award: "Foundation · L4–5 · BSc top-up",
     text: "Machine learning, data analytics and intelligent systems, taught through practical, real-world projects.",
     cat: "data",
@@ -522,6 +524,7 @@ export const programmes: {
   },
   {
     title: "Software Engineering",
+    image: "/images/prog-software.jpg",
     award: "L4–5 · BSc top-up",
     text: "Project-based learning in building, testing and shipping software, with direct routes into employment.",
     cat: "tech",
@@ -529,6 +532,7 @@ export const programmes: {
   },
   {
     title: "Digital Marketing & Business Technology",
+    image: "/images/prog-marketing.jpg",
     award: "BA/BSc pathway · Diploma",
     text: "Where marketing meets technology: analytics, platforms, content and growth for the digital economy.",
     cat: "business",
@@ -536,6 +540,7 @@ export const programmes: {
   },
   {
     title: "Business Information Systems",
+    image: "/images/prog-bis.jpg",
     award: "L4–5 · Top-up",
     text: "The bridge between business and technology: systems, data and digital transformation.",
     cat: "business",
@@ -543,6 +548,7 @@ export const programmes: {
   },
   {
     title: "Games & Interactive Technology",
+    image: "/images/prog-games.jpg",
     award: "Diploma · Top-up route",
     text: "Game design, interactive media and creative technology for the next generation of digital creators.",
     cat: "tech",
@@ -550,6 +556,7 @@ export const programmes: {
   },
   {
     title: "Foundation in Technology & Innovation",
+    image: "/images/prog-foundation.jpg",
     award: "Pre-degree · Foundation year",
     text: "Academic preparation for students who need extra support before starting Level 4 study.",
     cat: "foundation",
@@ -576,22 +583,44 @@ export const instalments = [
   { amount: 750, label: "Month 6–7", msg: "Annual DITI fee complete. You're all set for the year!" },
 ];
 
+/** Ordered from first step to last: each column on the page is taller than the one before */
 export const experience = [
-  "Employer links, internships and live technology projects",
-  "Free workshops in AI, cyber security, coding and digital marketing",
-  "Career planning and a dedicated student career centre",
-  "UK progression webinars with university representatives",
-  "Personal tutoring, attendance support and early intervention",
-  "Academic English support and progression readiness checks",
-  "The annual DITI technology conference",
+  {
+    title: "Get support",
+    points: ["Personal tutoring, attendance support and early intervention", "Academic English support and progression readiness checks"],
+    image: "/images/life-support.jpg",
+    alt: "Students working together at a library table",
+    focus: "40% 70%",
+  },
+  {
+    title: "Build skills",
+    points: ["Free workshops in AI, cyber security, coding and digital marketing", "Live technology projects"],
+    image: "/images/event-workshop.jpg",
+    alt: "Two people solving a coding problem at a computer",
+    focus: "78% 40%",
+  },
+  {
+    title: "Meet employers",
+    points: ["Employer links and internships", "The annual DITI technology conference"],
+    image: "/images/life-industry.jpg",
+    alt: "A speaker giving a talk to a group in a modern workspace",
+    focus: "28% 50%",
+  },
+  {
+    title: "Launch your career",
+    points: ["Career planning and a dedicated student career centre", "UK progression webinars with university representatives"],
+    image: "/images/career.jpg",
+    alt: "Two colleagues celebrating at work with a high five",
+    focus: "76% 50%",
+  },
 ];
 
 export const audiences = [
-  { title: "School leavers", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
-  { title: "Families", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
-  { title: "Future technologists", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
-  { title: "Professionals", text: "Working professionals seeking degree progression or technology upskilling." },
-  { title: "International students", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
+  { title: "School leavers", image: "/images/who-school.jpg", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
+  { title: "Families", image: "/images/who-families.jpg", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
+  { title: "Future technologists", image: "/images/who-tech.jpg", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
+  { title: "Professionals", image: "/images/who-pro.jpg", text: "Working professionals seeking degree progression or technology upskilling." },
+  { title: "International students", image: "/images/who-intl.jpg", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
 ];
 
 export const facilities = [
@@ -636,10 +665,10 @@ export const admissionSteps = [
 ];
 
 export const events = [
-  { type: "Seminar", title: "Parent information evenings", text: "Everything families need to know about affordable UK degree pathways." },
-  { type: "Workshop", title: "Free technology workshops", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
-  { type: "Webinar", title: "UK progression webinars", text: "Hear about top-up progression from university and academic representatives." },
-  { type: "Visit", title: "School & college visits", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
+  { type: "Seminar", title: "Parent information evenings", image: "/images/event-parents.jpg", text: "Everything families need to know about affordable UK degree pathways." },
+  { type: "Workshop", title: "Free technology workshops", image: "/images/event-workshop.jpg", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
+  { type: "Webinar", title: "UK progression webinars", image: "/images/event-webinar.jpg", text: "Hear about top-up progression from university and academic representatives." },
+  { type: "Visit", title: "School & college visits", image: "/images/event-visits.jpg", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
 ];
 
 export const faqs = [
@@ -679,41 +708,41 @@ export const qualifications = ["HSC", "A-Level", "Diploma", "English-medium / En
  * Programme Finder: each interest scores programmes (by title).
  * Higher total score = better match. Edit weights freely.
  */
-export const interests: { id: string; label: string; emoji: string; scores: Record<string, number> }[] = [
+export const interests: { id: string; label: string; image: string; scores: Record<string, number> }[] = [
   {
     id: "build",
     label: "Building apps & software",
-    emoji: "💻",
+    image: "/images/like-build.jpg",
     scores: { "Software Engineering": 3, "Computing & Information Technology": 2, "Games & Interactive Technology": 1 },
   },
   {
     id: "protect",
     label: "Protecting systems & data",
-    emoji: "🛡️",
+    image: "/images/like-protect.jpg",
     scores: { "Cyber Security": 3, "Computing & Information Technology": 1, "Business Information Systems": 1 },
   },
   {
     id: "data",
     label: "Data, AI & machine learning",
-    emoji: "🤖",
+    image: "/images/like-data.jpg",
     scores: { "Artificial Intelligence & Data Science": 3, "Business Information Systems": 1, "Computing & Information Technology": 1 },
   },
   {
     id: "create",
     label: "Games & creative tech",
-    emoji: "🎮",
+    image: "/images/like-create.jpg",
     scores: { "Games & Interactive Technology": 3, "Software Engineering": 1, "Digital Marketing & Business Technology": 1 },
   },
   {
     id: "business",
     label: "Business, marketing & growth",
-    emoji: "📈",
+    image: "/images/like-growth.jpg",
     scores: { "Digital Marketing & Business Technology": 3, "Business Information Systems": 2 },
   },
   {
     id: "foundation",
     label: "I need a foundation year first",
-    emoji: "📚",
+    image: "/images/like-foundation.jpg",
     scores: { "Foundation in Technology & Innovation": 3 },
   },
 ];

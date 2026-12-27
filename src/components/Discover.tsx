@@ -1,10 +1,20 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { fees, programmeFilters, programmes } from "@/data/content";
+import { useMemo, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import { programmeFilters, programmes } from "@/data/content";
 import Icon from "./Icon";
 
 type Cat = (typeof programmeFilters)[number]["id"];
+
+/** Photo shown beside the cursor while hovering a subject pill. */
+const pillPhotos: Record<Cat, string> = {
+  all: "/images/life-together.jpg",
+  tech: "/images/prog-computing.jpg",
+  data: "/images/prog-ai-lab.jpg",
+  business: "/images/prog-marketing.jpg",
+  foundation: "/images/prog-foundation.jpg",
+};
 
 /** Preselect a category in the Programmes grid, then scroll to it. */
 function openProgrammes(cat: Cat) {
@@ -12,22 +22,28 @@ function openProgrammes(cat: Cat) {
   document.querySelector("#programmes")?.scrollIntoView({ behavior: "smooth" });
 }
 
-const stats = [
-  { prefix: "£", value: fees.year1, format: "comma", label: "per year for Years 1 and 2 in Dhaka" },
-  { value: 3, suffix: " yrs", label: "from your first class to a UK Bachelor's award" },
-  { value: programmes.length, label: "technology programmes to choose from" },
-  { value: 4, label: "instalments to spread the annual fee" },
-];
-
 /**
- * "Find your programme" band (SOAS "Our courses" pattern) with a live search,
- * subject pills, and a "Why choose DITI?" row of key figures.
+ * "Find your programme" band (SOAS "Our courses" pattern) with a live search
+ * and subject pills.
  */
 export default function Discover() {
   const [q, setQ] = useState("");
   const [focus, setFocus] = useState(false);
   const [active, setActive] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [hoverCat, setHoverCat] = useState<Cat | null>(null);
+
+  // Move the floating preview with the pointer (mouse only, no React re-render)
+  const movePreview = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    previewRef.current?.style.setProperty("transform", `translate(${e.clientX + 24}px, ${e.clientY - 90}px)`);
+  };
+  const pillHover = (cat: Cat | null) => (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    movePreview(e);
+    setHoverCat(cat);
+  };
 
   const hits = useMemo(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -109,37 +125,28 @@ export default function Discover() {
           )}
         </div>
 
-        <div className="ds-pills" data-anim="fade-up" data-delay="150">
+        <div className="ds-pills" data-anim="fade-up" data-delay="150" onPointerMove={movePreview} onPointerLeave={pillHover(null)}>
           {programmeFilters
             .filter((f) => f.id !== "all")
             .map((f) => (
-              <button key={f.id} type="button" className="ds-pill" onClick={() => pick(f.id)}>
+              <button key={f.id} type="button" className="ds-pill" onClick={() => pick(f.id)} onPointerEnter={pillHover(f.id)}>
                 {f.label}
               </button>
             ))}
-          <button type="button" className="ds-pill ds-pill-all" onClick={() => pick("all")}>
+          <button type="button" className="ds-pill ds-pill-all" onClick={() => pick("all")} onPointerEnter={pillHover("all")}>
             All {programmes.length} programmes <Icon name="arrow" />
           </button>
         </div>
 
-        <div className="why-row">
-          <h3 className="why-title" data-anim="fade-up">
-            Why choose <em>DITI?</em>
-          </h3>
-          <ul className="why-stats">
-            {stats.map((s, i) => (
-              <li key={s.label} data-anim="fade-up" data-delay={String(i * 80)}>
-                <strong>
-                  {s.prefix}
-                  <span data-count={s.value} data-format={s.format}>
-                    {s.format ? s.value.toLocaleString("en-GB") : s.value}
-                  </span>
-                  {s.suffix}
-                </strong>
-                <span>{s.label}</span>
-              </li>
-            ))}
-          </ul>
+        <div ref={previewRef} className={`ds-preview ${hoverCat ? "on" : ""}`} aria-hidden="true">
+          {programmeFilters.map((f) => (
+            <span key={f.id} className={`ds-preview-img ${hoverCat === f.id ? "on" : ""}`}>
+              <Image src={pillPhotos[f.id]} alt="" fill sizes="280px" />
+            </span>
+          ))}
+          <span className="ds-preview-label">
+            {hoverCat ? programmeFilters.find((f) => f.id === hoverCat)?.label : ""}
+          </span>
         </div>
       </div>
     </section>

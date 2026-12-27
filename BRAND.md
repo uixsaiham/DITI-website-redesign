@@ -4,34 +4,38 @@ Every section of the site uses the same small set of colours, type sizes, spacin
 
 All values are tokens in `src/app/globals.css` (`:root`). **Use the token. Never type a new hex value or font size in a section.**
 
-> Visual direction (since 26 Dec 2026): led by SOAS and Stanford: elegant serif headings, gold editorial blocks, generous space, calm cards. Ideas also come from Ravensbourne (brand shapes), Hull (italic accent words) and Kaplan (accordion + visual).
+> Visual direction (since 26 Dec 2026): led by SOAS and Stanford: elegant serif headings, crimson editorial blocks, generous space, calm cards. Ideas also come from Ravensbourne (brand shapes), Hull (italic accent words) and Kaplan (accordion + visual).
 
 ## 1. Colour: each colour has one job
 
 | Role | Token | Use for | Never use for |
 |---|---|---|---|
-| Brand navy | `--navy`, `--navy-deep` | Headings, dark sections, footer, primary text on light | — |
-| Action gold | `--gold`, `--gold-2` | Primary CTA buttons (`.btn-gold`), key figures (£ totals), highlights on navy | Body text, decoration on light backgrounds |
-| Link blue | `--blue`, `--blue-2` | Links, icons, section labels on light backgrounds, active states | Large background areas |
-| Soft tints | `--soft`, `--blue-soft`, `--gold-soft` | Alternate section backgrounds, icon tiles, feature cards | Text |
+| Brand charcoal | `--charcoal`, `--charcoal-deep` | Headings, dark sections, footer, primary text on light | — |
+| Action crimson | `--brand`, `--brand-light` | Primary CTA buttons (`.btn-gold`), key figures (£ totals), highlights on charcoal | Body text, decoration on light backgrounds |
+| Link crimson | `--brand`, `--brand-light` | Links, icons, section labels on light backgrounds, active states | Large background areas |
+| Soft tints | `--soft`, `--tint`, `--tint-2` | Alternate section backgrounds, icon tiles, feature cards | Text |
 | Text on light | `--ink` (strong), `--muted` (body), `--muted-2` (placeholder) | Copy | — |
-| Text on navy | `--on-dark` (strong), `--on-dark-2` (body), `--on-dark-3` (labels) | Copy in dark sections | — |
+| Text on charcoal | `--on-dark` (strong), `--on-dark-2` (body), `--on-dark-3` (labels) | Copy in dark sections | — |
 | Lines | `--line`, `--line-strong` | Borders, dividers | — |
 | Status | `--success`, `--danger` (+ `-soft`) | Form feedback only | Decoration |
 
-**Rule of thumb:** on a light background, the label above a heading is blue. On navy, it's gold. Gold is kept for the primary action (apply, enquire, book), so the next step is always obvious. Secondary actions use navy or glass.
+**Two brand colours only (since 27 Dec 2026):** charcoal `#1B1517` and crimson `#B0122E`. Everything else is white, neutral grey, or a lighter or darker step of these two: `--brand-light` `#FF8088` for accents on charcoal, `--brand-deep` `#8A0D23` for hover, `--tint` for pale panels. Do not add a third hue. Text on a crimson fill is always white.
 
-**Dark surface:** every navy section, panel and card uses `--surface-dark`, so they all match.
+**Flat colour:** no gradients between colours and no coloured glows. Dark shades over photos are allowed so text stays readable. The button classes keep their original names: `.btn-gold` is the crimson primary button and `.btn-navy` is the charcoal one.
+
+**Rule of thumb:** the italic accent in a heading is crimson on light backgrounds and light crimson on charcoal. Solid crimson is kept for the primary action, so the next step is always obvious. Secondary actions use charcoal or glass.
+
+**Dark surface:** every charcoal section, panel and card uses `--surface-dark`, so they all match.
 
 ## 2. Typography
 
-- **Canela Deck** (`--font-title`) for every title: h1–h4 (including the hero headline), the mission statement, mega-menu titles and the cookie banner title. It is a licensed Commercial Type web font: the files go in `public/fonts/` as `CanelaDeck-Regular-Web`, `CanelaDeck-Medium-Web` and `CanelaDeck-Bold-Web` (`.woff2`, optionally `.woff`). Until they are added, titles use **Newsreader** (Google Fonts serif, with italics).
-- Titles are light: h1/h2 weight 400, h3/h4 weight 500. A heading may set **one phrase in italic** as its accent (`.u-line` or `<em>`): blue on light backgrounds, gold on navy. No gradients or marker underlines in titles.
+- **Edict** (`--font-title`, bold) for every title: h1–h4 (including the hero headline), the mission statement, mega-menu titles and the cookie banner title. It is a licensed Schick Toikka web font: the files go in `public/fonts/` as `Edict-Regular` and `Edict-Bold` (`.woff2`, optionally `.woff`). Until they are added, titles use **Newsreader** (Google Fonts serif, with italics).
+- Titles are bold (weight 700) at every level. A heading may set **one phrase in italic** as its accent (`.u-line` or `<em>`): crimson on light backgrounds, light crimson on charcoal. No gradients or marker underlines in titles.
 - **Sora** (`--font-head`) for labels, numbers and buttons. **Inter** (`--font-body`) for reading text. **JetBrains Mono** (`--font-mono`) only for small technical labels (menu group titles, code).
 - One scale for every section:
-  - Section label (`.kicker`): `--label`, uppercase, wide tracking, with the short rule before it
+  - No section labels: sections never carry the small uppercase label (`.kicker`) above the heading (removed 27 Dec 2026 at the user's request)
   - Section heading (`h2`): `--h2`
-  - Panel heading (`h3` in fee card, form, finder, stack cards): `--h3`
+  - Panel heading (`h3` in form, finder, stack cards): `--h3`
   - Small card heading (`h3` in programme, step and audience cards): `--h4`
   - Two display exceptions: the horizontal-journey step titles and the form's "Thank you" message
   - Section intro paragraph: `--intro`
@@ -39,36 +43,55 @@ All values are tokens in `src/app/globals.css` (`:root`). **Use the token. Never
 
 ## 3. Section anatomy: the same header everywhere
 
-Every section opens with the same three parts, in this order:
+Every section opens with the same two parts, in this order:
 
 ```
-— LABEL            ← .kicker (one to three words)
 Section heading    ← h2, one idea, may highlight one phrase
 Intro sentence     ← optional, one or two lines
 ```
 
-Use `<SectionHead kicker title text light? />` from `src/components/SectionHead.tsx`. A section with a two-column (split) layout may place the same three parts left-aligned in its copy column, with the same classes.
+Use `<SectionHead title text light? />` from `src/components/SectionHead.tsx`. A section with a two-column (split) layout may place the same two parts left-aligned in its copy column, with the same classes.
 
 ## 4. Layout and rhythm
 
 - Content width: `.site-wrap` (`--container`, 1200px).
 - Vertical padding: `--section-y` (110px desktop, 84px under 1000px). Gap between the section header and its content: `--head-gap`.
-- Section backgrounds follow the sequence **white → soft → navy**. Two neighbouring sections never share a background.
+- Section backgrounds follow the sequence **white → soft → charcoal**. Two neighbouring sections never share a background.
 
-Current order: Hero (navy, gold block) · Find your programme (navy-deep) · About (white) · Mission (soft) · Pathway (navy) · Programmes (white) · Fees (soft) · Experience (white) · Who it's for (soft) · Campus (white) · Quality (navy) · Admissions (white) · FAQ (soft) · Apply (navy) · Footer (navy-deep).
+Current order: Hero (full-bleed photo story) · Find your programme (charcoal-deep) · Why choose DITI? (soft) · About (white) · Mission (soft) · UK photo band (full-bleed photo, crimson block) · Pathway (charcoal, photo on each year card) · Programmes (white) · Fees (soft) · Experience (white) · Who it's for (soft) · Life at DITI (charcoal) · Campus (white) · Quality (charcoal) · Admissions (white) · FAQ (soft) · Snapshots photo ribbon (white) · Apply (charcoal) · Footer (charcoal-deep).
 
 ## 5. Components
 
-- **Buttons:** `.btn-gold` (primary action), `.btn-navy` (secondary on light), `.btn-glass` (secondary on navy). Hover changes colour only: buttons never move or animate.
-- **Cards:** white with rounded corners (`--radius`), a thin `--line` border and a soft shadow. Icon tiles are rounded squares in a soft tint with a blue icon.
-- **Editorial colour block** (inspired by SOAS): a large gold panel with navy text. Used for the hero message and the mission block only. Text on gold is always navy, and the primary button inside a gold block is `.btn-navy`.
-- **Find your programme band** (SOAS "Our courses"): centred serif title, a white pill search with live results, outlined subject pills, and a "Why choose DITI?" row of gold serif figures.
-- **Picture-style card headers:** programme and event cards open with a coloured header (navy, gold, blue-soft or navy-2) carrying brand shapes and an icon, standing in for photography until real photos exist.
-- **Navigation:** plain text links (no pill container); the open item is underlined.
-- **Brand shapes:** circles, rings and dot grids in gold, blue or white at low opacity, used as decoration inside navy, gold or soft panels (mission, "Who it's for" panel, event cards). They never sit behind body text.
-- **Accordion + stage** (inspired by Kaplan): a list on the left; a navy panel on the right redraws for the open item. Used for "Who it's for".
+- **Buttons:** `.btn-gold` (primary action), `.btn-navy` (secondary on light), `.btn-glass` (secondary on charcoal). Hover changes colour only: buttons never move or animate.
+- **Cards:** white with rounded corners (`--radius`), a thin `--line` border and a soft shadow. Icon tiles are rounded squares in a soft tint with a crimson icon.
+- **Editorial colour block** (inspired by SOAS): a large crimson panel with white text. Used for the mission block and the UK photo band only. Text on crimson is always white, and the primary button inside a crimson block is `.btn-navy`.
+- **Find your programme band** (SOAS "Our courses"): centred serif title, a white pill search with live results, and outlined subject pills.
+- **Why choose DITI?** (layout from the Northumbria-style reference): three oversized uppercase Sora statements that alternate left and right between thin charcoal rules, each with a pixel-edged photo on the other side. The key phrase is in the brand colour. This is the only section with uppercase sans headings. Use real DITI facts only: no rankings until DITI has them.
+- **Photography** (as on SOAS, Stanford, Ravensbourne, Hull, Kaplan): photos lead the page. Files live in `public/images/` and are shown with `next/image` (`fill`, `object-fit: cover`), with a charcoal gradient shade wherever text or icons sit on a photo. They are free Unsplash stock photos for now: swap in real DITI photos with the same file names when you have them. Any section showing stock photos of a campus or students carries a small "Illustrative" note.
+  - Programme and event cards open with a photo header; the icon sits on it as a frosted-glass tile.
+  - **UK photo band:** a full-width London photo with an overlapping crimson editorial block.
+  - **Life at DITI:** a photo story grid (one large tile, three smaller) with a crimson tag, serif title and "Find out more" link on each.
+  - Campus shows a three-photo collage with the planned areas on a white label.
+  - *Fee reveal* (Fees): a graduation photo behind a grid where one square is £50. Paying clears squares from left to right with a pixelated front, by slider or by choosing a payment. It plays once on entry. The figures come from `fees` and `instalments`; the total must stay a multiple of £50 and at most £11,000 (220 squares).
+  - *Launchpad* (Experience): four photo columns that climb from left to right like the bars in the logo, running from tint to charcoal to solid crimson. The heading fills the space above the lower steps.
+- **Hero** (redesigned 27 Dec 2026): a full-width photo story of the 3-year journey (Year 1 Dhaka, Year 2 Dhaka, Year 3 UK) under a charcoal shade, with the brand pixel canvas on top. Left: headline (white, "3 years." in crimson italic), subject rotator, lead, `.btn-gold` + `.btn-glass`, three count-up figures. Right: the DITI mark as a pixel window (`PixelWindow`): a solid D, two rising bars and loose squares, filled with a photo of that year's city. The squares turn over in a wave when the year changes and part around the cursor. A square-edged plinth holds the fee for the year and the total. Bottom: three story tabs with progress bars that advance on their own every 7 seconds; they pause on hover, off-screen and for reduced motion. Photo and mark move apart slightly with the mouse for depth.
+- **Photo interactions** (hover effects only change photos and colour; buttons still never move):
+  - *Dhaka | UK stage* (Why DITI): two photos with a draggable diagonal divider that rests at two thirds, for two years in Dhaka and one with a UK university. The fee ticket below is drawn to scale; pointing at a year moves the divider to that place. The divider also works with the arrow keys.
+  - *Programme finder* (Programmes): six photo tiles for what a student enjoys; a chosen tile turns crimson with a tick. The panel beside it shows the best match straight away, with the next matches as bars.
+  - *Subject strips* (Why DITI, technology card): five photo strips, one per subject. The chosen strip opens, gets a brand-colour tag, and the link below names the matching course. Skyline pixel edge along the bottom.
+  - *Pixel edge* (signature photo style, `Pixels.tsx`): squares from the logo break up one edge of a photo. Use only the page colour, `--brand` and `--brand-light`, one version per section: even edge (Career-ready), staircase corner (UK-aligned quality), large skyline blocks (UK band), loose scatter (Campus, FAQ), fine edge (course cards). Keep it off faces and away from text, and leave other photos plain so it stays special.
+  - *Cursor preview* (Find your programme subject pills): a tilted photo follows the mouse; hidden on touch screens.
+  - *Photo stage* (Who it's for): one photo per audience, cross-fading with a slow zoom, plus round photo thumbnails.
+  - *Photo fan* (Mission, vision card): three framed photos that spread out on hover.
+  - *Photo ribbon* (Snapshots): two rows drifting in opposite directions; hover pauses the row, dims the others and shows a caption.
+  - *Parallax* (UK band) where the browser supports scroll-driven animation.
+  - Every moving effect stops for visitors who choose reduced motion.
+- **Navigation bar:** always visible and never moves while scrolling. A charcoal bar held between two solid blocks: the logo on white at the left and "Apply now" in crimson at the right. Both blocks break into the bar in pixel steps (`Pixels` map `edge`). Items sit together in the centre in sentence case, not capitals. Hover changes the text colour only; the open item becomes a white tab that steps down into the panel; the current section has a small pixel pair under it. Search is a labelled button, icon only on smaller laptops.
+- **Menu panel:** full width, in three parts. Left: a live photo stage with a pixel edge; its photo, title and text change to preview whichever link is pointed at. At its foot is a mini infographic for that menu (`track` in `content.ts`: study years, programme counts, fees to scale, campus figures, application steps). Right: three link columns with pixel markers. Bottom: a charcoal strip with quick links and contact details. On phones the panels are accordions with a small photo banner and the descriptions under each link.
+- **Brand shapes:** circles, rings and dot grids in crimson or white at low opacity, used as decoration inside charcoal, crimson or soft panels (mission, "Who it's for" panel, event cards). They never sit behind body text.
+- **Accordion + stage** (inspired by Kaplan): a list on the left; a charcoal panel on the right redraws for the open item. Used for "Who it's for".
 - **Event cards** (inspired by SOAS "What's on" and Ravensbourne): a coloured art header with brand shapes and an icon, then type pill, date line, title and a text link. Show real dates only once confirmed; until then "Dates announced soon".
-- **Logo:** always top-left in the header and in the footer, on a white rounded tile so it stays visible on navy.
+- **Logo:** always top-left in the header, on the solid white block. In the footer it sits on a white rounded tile so it stays visible on charcoal.
 
 ## 6. Voice
 

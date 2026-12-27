@@ -9,7 +9,6 @@ const columns = [
       { href: "#pathway", label: "2+1 pathway" },
       { href: "#programmes", label: "Programmes" },
       { href: "#fees", label: "Fees & payment" },
-      { href: "#fees", label: "Scholarships" },
     ],
   },
   {

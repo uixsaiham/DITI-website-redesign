@@ -1,14 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { faqs, menu, programmes, site, type MenuLink } from "@/data/content";
 import Icon from "./Icon";
+import Logo from "./Logo";
+import MegaPanel from "./MegaPanel";
+import Pixels from "./Pixels";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <a className={`brand ${light ? "brand-light" : ""}`} href="#top" aria-label="DITI home">
-      <Image src="/logo-mark.svg" alt="" width={42} height={42} priority />
+      <Logo />
       <span className="brand-text">
         <span className="brand-name">
           DIT<span className="gold">I</span>
@@ -27,8 +29,6 @@ function applyFilter(link: Pick<MenuLink, "filter">) {
 const isDesktop = () => window.matchMedia("(min-width: 1001px)").matches;
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [search, setSearch] = useState(false);
@@ -36,13 +36,10 @@ export default function Header() {
   const timer = useRef<number | undefined>(undefined);
   const headerRef = useRef<HTMLElement>(null);
 
-  /* Scroll state: solid background, hide on scroll down, close any open panel. */
+  /* The bar stays put while scrolling; an open panel closes. */
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 20);
-      setHidden(y > 600 && y > lastY.current + 4);
-      if (y < lastY.current - 4) setHidden(false);
       if (Math.abs(y - lastY.current) > 6 && isDesktop()) setOpenId(null);
       lastY.current = y;
     };
@@ -105,11 +102,14 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`site-header ${scrolled ? "scrolled" : ""} ${hidden && !drawer && !openId ? "hide" : ""} ${openId ? "mega-on" : ""}`}
+        className={`site-header ${openId ? "mega-on" : ""}`}
         id="top"
       >
-        <div className="site-wrap header-inner">
-          <Brand />
+        <div className="header-inner">
+          <div className="bar-logo">
+            <Brand />
+            <Pixels map="edge" cell={14} />
+          </div>
 
           <nav className="main-nav" id="main-nav" aria-label="Main">
             <button type="button" className="drawer-search" onClick={() => { setDrawer(false); setSearch(true); }}>
@@ -136,7 +136,7 @@ export default function Header() {
                           e.preventDefault();
                           setOpenId(m.id);
                           requestAnimationFrame(() =>
-                            document.querySelector<HTMLAnchorElement>(`#mega-${m.id} a`)?.focus()
+                            document.querySelector<HTMLAnchorElement>(`#mega-${m.id} .mega-link`)?.focus()
                           );
                         }
                       }}
@@ -145,88 +145,19 @@ export default function Header() {
                       <Icon name="chevron" className="nav-chev" />
                     </button>
 
-                    <div className="mega" id={`mega-${m.id}`} role="region" aria-labelledby={`trigger-${m.id}`}>
-                      <div className="mega-inner">
-                        <div className="mega-sheet site-wrap">
-                          <aside className="mega-rail">
-                            <span className="mega-eyebrow">{m.intro.eyebrow}</span>
-                            <p className="mega-title">{m.intro.title}</p>
-                            <p className="mega-text">{m.intro.text}</p>
-                            <p className="mega-rail-label">Quick links</p>
-                            <ul className="mega-quick">
-                              {m.quick.map((l) => (
-                                <li key={l.label}>
-                                  <a href={l.href} onClick={() => go(l)} tabIndex={open ? 0 : -1}>
-                                    <span>{l.label}</span>
-                                    <Icon name="arrow" />
-                                  </a>
-                                </li>
-                              ))}
-                            </ul>
-                            <a href={m.intro.href} className="mega-more" onClick={() => go({})} tabIndex={open ? 0 : -1}>
-                              {m.intro.cta} <Icon name="arrow" />
-                            </a>
-                          </aside>
-
-                          <div className="mega-cols">
-                            {m.columns.map((col, ci) => (
-                              <div className="mega-col" key={ci}>
-                                {col.map((g) => (
-                                  <div className="mega-group" key={g.title}>
-                                    <p className="mega-group-title">{g.title}</p>
-                                    <ul>
-                                      {g.links.map((l) => (
-                                        <li key={l.label}>
-                                          <a href={l.href} className="mega-link" onClick={() => go(l)} tabIndex={open ? 0 : -1}>
-                                            <span className="mega-link-label">
-                                              {l.label}
-                                              {l.badge && <span className="mega-badge">{l.badge}</span>}
-                                            </span>
-                                            {l.desc && <small>{l.desc}</small>}
-                                          </a>
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                ))}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="mega-strip">
-                          <div className="site-wrap mega-strip-inner">
-                            <a href={m.feature.href} className="mega-feature" onClick={() => go({})} tabIndex={open ? 0 : -1}>
-                              <span className="mf-kicker">{m.feature.kicker}</span>
-                              <span className="mf-stat">{m.feature.stat}</span>
-                              <span className="mf-text">{m.feature.text}</span>
-                              <span className="mf-cta">
-                                {m.feature.cta} <Icon name="arrow" />
-                              </span>
-                            </a>
-                            <div className="mega-contact">
-                              <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} tabIndex={open ? 0 : -1}>
-                                <Icon name="phone" /> {site.contact.phone}
-                              </a>
-                              <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1}>
-                                <Icon name="mail" /> {site.contact.email}
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <MegaPanel item={m} open={open} go={go} />
                   </li>
                 );
               })}
             </ul>
 
             <div className="nav-actions">
-              <button type="button" className="nav-search" aria-label="Search the site" onClick={() => { setOpenId(null); setSearch(true); }}>
+              <button type="button" className="nav-search" aria-label="Search the site" title="Search (⌘K)" onClick={() => { setOpenId(null); setSearch(true); }}>
                 <Icon name="search" />
-                <kbd>⌘K</kbd>
+                <span>Search</span>
               </button>
               <a href="#apply" className="btn btn-gold nav-cta" onClick={() => go({})}>
+                <Pixels map="edge" cell={14} flip />
                 <span>Apply now</span>
                 <Icon name="arrow" />
               </a>

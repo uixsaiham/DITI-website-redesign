@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Page-wide interaction layer (no visual output except the scroll bar and back-to-top):
- * scroll reveal, count-up numbers, cursor spotlight, 3D tilt,
+ * scroll reveal, count-up numbers, cursor spotlight,
  * scroll progress, pathway line, active nav link and back-to-top ring.
  * Pointer effects use event delegation so they also work on re-rendered elements.
  */
@@ -26,7 +26,7 @@ export default function Effects() {
       },
       { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
     );
-    document.querySelectorAll<HTMLElement>("[data-anim], [data-split], .section-head, .steps, .b-afford").forEach((el) => {
+    document.querySelectorAll<HTMLElement>("[data-anim], [data-split], .section-head, .steps").forEach((el) => {
       const d = el.dataset.delay;
       if (d) el.style.setProperty("--d", `${d}ms`);
       revealIO.observe(el);
@@ -68,13 +68,6 @@ export default function Effects() {
 
     /* ---------- Pointer effects (delegated) ---------- */
     if (fine && !reduce) {
-      let tiltEl: HTMLElement | null = null;
-
-      const resetTilt = () => {
-        if (tiltEl) tiltEl.style.transform = "";
-        tiltEl = null;
-      };
-
       const onMove = (ev: PointerEvent) => {
         const target = ev.target as HTMLElement | null;
         if (!target?.closest) return;
@@ -85,24 +78,10 @@ export default function Effects() {
           spot.style.setProperty("--sx", `${ev.clientX - r.left}px`);
           spot.style.setProperty("--sy", `${ev.clientY - r.top}px`);
         }
-
-        const tilt = target.closest<HTMLElement>("[data-tilt]");
-        if (tilt !== tiltEl) resetTilt();
-        if (tilt) {
-          tiltEl = tilt;
-          const max = Number(tilt.dataset.tiltMax || 10);
-          const r = tilt.getBoundingClientRect();
-          const x = (ev.clientX - r.left) / r.width - 0.5;
-          const y = (ev.clientY - r.top) / r.height - 0.5;
-          tilt.style.transform = `rotateY(${x * max}deg) rotateX(${-y * max}deg)`;
-        }
       };
-      const onLeave = () => resetTilt();
       document.addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
       cleanups.push(() => {
         document.removeEventListener("pointermove", onMove);
-        document.documentElement.removeEventListener("pointerleave", onLeave);
       });
     }
 
@@ -146,7 +125,8 @@ export default function Effects() {
       { rootMargin: "-45% 0px -50% 0px" }
     );
     const watched = new Set(triggers.flatMap((t) => t.dataset.sections!.split(" ")));
-    watched.add("hero");
+    // Sections outside the menu are watched too, so the marker clears instead of staying on the last one
+    document.querySelectorAll("main > section[id]").forEach((el) => watched.add(el.id));
     watched.forEach((id) => {
       const s = document.getElementById(id);
       if (s) spy.observe(s);

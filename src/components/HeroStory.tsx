@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import { fees, pathwaySteps } from "@/data/content";
+import HeroCanvas from "./HeroCanvas";
+import PixelWindow, { type WindowPhoto } from "./PixelWindow";
+
+/** One background photo per year of the journey. */
+const chapterPhotos = [
+  { src: "/images/who-intl.jpg", alt: "Students talking together in a lecture hall", place: "Dhaka" },
+  { src: "/images/event-workshop.jpg", alt: "Students working on code together at a computer", place: "Dhaka" },
+  { src: "/images/uk-london.jpg", alt: "Aerial view of London and the River Thames", place: "UK" },
+];
+/** The city seen through the pixel mark each year */
+const windowPhotos: WindowPhoto[] = [
+  { src: "/images/dhaka-skyline.jpg", x: 0.75, y: 1, zoom: 1.5 },
+  { src: "/images/dhaka-river.jpg", x: 0.55, y: 0.7, zoom: 1.15 },
+  { src: "/images/uk-westminster.jpg", x: 0.5, y: 0.5, zoom: 1 },
+];
+
+/**
+ * Hero (redesign, 27 Dec 2026): a full-bleed photo story of the 3-year journey.
+ * Story tabs advance on their own (CSS progress bar → onAnimationEnd), pause on hover,
+ * off-screen and for reduced motion. Pointer position drives a light and photo parallax
+ * through CSS variables, so React never re-renders on move.
+ */
+export default function HeroStory({ children }: { children: ReactNode }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const step = pathwaySteps[active];
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--mx", (x * 2 - 1).toFixed(3));
+        el.style.setProperty("--my", (y * 2 - 1).toFixed(3));
+        el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+      });
+    };
+    el.addEventListener("pointermove", onMove);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
+  const next = () => setActive((a) => (a + 1) % pathwaySteps.length);
+
+  return (
+    <section ref={ref} className={`hero hero-story ${paused || offscreen ? "is-paused" : ""}`} id="hero">
+      {/* Photo story backdrop */}
+      <div className="hs-photos" aria-hidden="true">
+        {chapterPhotos.map((p, i) => (
+          <div key={p.src} className={`hs-photo ${i === active ? "on" : ""}`}>
+            <Image src={p.src} alt="" fill priority={i === 0} sizes="100vw" />
+          </div>
+        ))}
+      </div>
+      <div className="hs-shade" aria-hidden="true" />
+      <div className="hs-light" aria-hidden="true" />
+      <HeroCanvas />
+
+      <div className="site-wrap hs-layout">
+        <div className="hs-copy">{children}</div>
+
+        {/* The DITI mark as a window on this year's city */}
+        <div className="hs-visual">
+          <PixelWindow photos={windowPhotos} active={active} />
+          <div className="hs-plinth">
+            <div className="hs-year" key={active}>
+              <p>
+                {step.year}
+                {chapterPhotos[active].place === "UK" ? ", UK top-up" : " in Dhaka"}
+              </p>
+              <strong>{step.fee}</strong>
+            </div>
+            <div className="hs-total">
+              <p>Total tuition</p>
+              <strong>£{fees.total.toLocaleString("en-GB")}</strong>
+            </div>
+            <small>UK top-up subject to partner university approval</small>
+          </div>
+        </div>
+      </div>
+
+      {/* Story tabs */}
+      <div
+        className="site-wrap hs-tabs"
+        role="tablist"
+        aria-label="The 3-year journey"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {pathwaySteps.map((s, i) => (
+          <button
+            key={s.year}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            className={`hs-tab ${i === active ? "on" : ""} ${i < active ? "done" : ""}`}
+            onClick={() => setActive(i)}
+          >
+            <span className="hs-bar">
+              {i === active && <i key={active} onAnimationEnd={next} />}
+            </span>
+            <span className="hs-tab-n">{String(i + 1).padStart(2, "0")}</span>
+            <span className="hs-tab-t">
+              <b>
+                {s.year} · {chapterPhotos[i].place}
+              </b>
+              <small>{s.title}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

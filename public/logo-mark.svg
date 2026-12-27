@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DITI logo mark">
   <!-- Approximation of the DITI mark. Replace with the official logo file when available. -->
-  <g fill="#0B1F4D">
+  <g fill="#1B1517">
     <rect x="6" y="14" width="8" height="8"/>
     <rect x="22" y="6" width="5" height="5"/>
     <rect x="20" y="26" width="7" height="7"/>
     <rect x="32" y="20" width="6" height="6"/>
   </g>
-  <rect x="34" y="34" width="9" height="9" fill="#E0960F"/>
-  <rect x="22" y="40" width="7" height="7" fill="#1565C0"/>
-  <rect x="36" y="52" width="6" height="6" fill="#1565C0"/>
-  <path d="M14 78 L28 70 L28 108 L14 100 Z" fill="#0B3A8C"/>
-  <path d="M34 66 L48 58 L48 114 L34 106 Z" fill="#1565C0"/>
-  <path d="M54 52 L68 44 L68 108 L54 114 Z" fill="#0B1F4D"/>
-  <path d="M74 60 L86 54 L86 98 L74 104 Z" fill="#E0960F"/>
-  <rect x="74" y="44" width="12" height="7" fill="#E0960F" transform="skewY(-25) translate(0 36)"/>
-  <path d="M54 22 H70 A44 44 0 0 1 70 110 V96 A30 30 0 0 0 70 36 H54 Z" fill="#0B1F4D"/>
+  <rect x="34" y="34" width="9" height="9" fill="#B0122E"/>
+  <rect x="22" y="40" width="7" height="7" fill="#B0122E"/>
+  <rect x="36" y="52" width="6" height="6" fill="#B0122E"/>
+  <path d="M14 78 L28 70 L28 108 L14 100 Z" fill="#1B1517"/>
+  <path d="M34 66 L48 58 L48 114 L34 106 Z" fill="#B0122E"/>
+  <path d="M54 52 L68 44 L68 108 L54 114 Z" fill="#1B1517"/>
+  <path d="M74 60 L86 54 L86 98 L74 104 Z" fill="#B0122E"/>
+  <rect x="74" y="44" width="12" height="7" fill="#B0122E" transform="skewY(-25) translate(0 36)"/>
+  <path d="M54 22 H70 A44 44 0 0 1 70 110 V96 A30 30 0 0 0 70 36 H54 Z" fill="#1B1517"/>
 </svg>

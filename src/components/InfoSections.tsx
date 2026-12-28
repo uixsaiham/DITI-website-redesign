@@ -1,64 +1,7 @@
 import Image from "next/image";
-import { admissionSteps, amenities, events, facilities } from "@/data/content";
+import { admissionSteps, events } from "@/data/content";
 import Icon from "./Icon";
-import Pixels from "./Pixels";
 import SectionHead from "./SectionHead";
-
-export function Campus() {
-  return (
-    <section className="section" id="campus">
-      <div className="site-wrap split">
-        <div className="campus-photos" data-anim="zoom">
-          <figure className="cp cp-main">
-            <Image src="/images/campus-studio.jpg" alt="Bright open-plan study space with computers" fill sizes="(max-width: 1000px) 100vw, 380px" />
-            <Pixels map="scatter" flip />
-          </figure>
-          <figure className="cp cp-a">
-            <Image src="/images/campus-lab.jpg" alt="Student working in a technology lab" fill sizes="(max-width: 1000px) 50vw, 200px" />
-          </figure>
-          <figure className="cp cp-b">
-            <Image src="/images/campus-library.jpg" alt="Student walking through a library" fill sizes="(max-width: 1000px) 50vw, 200px" />
-          </figure>
-          <div className="cp-areas">
-            <Icon name="pin" />
-            <span>
-              <strong>Planned areas</strong>
-              Banani · Gulshan-1 edge · Mohakhali
-            </span>
-          </div>
-          <span className="cp-note">Illustrative images: final campus to be announced</span>
-        </div>
-
-        <div className="split-copy">
-          <h2 data-anim="fade-up" data-delay="100">
-            A professional international <br className="h-br" />study centre in Dhaka
-          </h2>
-          <p data-anim="fade-up" data-delay="150">
-            Our flagship campus is planned for the Banani, Mohakhali or Gulshan-1 area: easy to reach, trusted by parents,
-            with a strong international presence.
-          </p>
-          <div className="facility-grid">
-            {facilities.map((f, i) => (
-              <div key={f.label} className="facility" data-anim="fade-up" data-delay={String(i * 60)}>
-                <strong>
-                  <span data-count={f.value} data-format="comma">
-                    {f.value.toLocaleString("en-GB")}
-                  </span>
-                </strong>
-                <span>{f.label}</span>
-              </div>
-            ))}
-          </div>
-          <ul className="amenities" data-anim="fade-up">
-            {amenities.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Admissions() {
   return (

@@ -563,9 +563,6 @@ h2, .rt-title { text-wrap: balance; }
 /* ---------- Fees ---------- */
 
 /* ---------- Split (Campus) ---------- */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-.split-copy h2 { font-size: var(--h2-col); }
-.split-copy > p:not(.kicker) { color: var(--muted); font-size: var(--intro); }
 /* ---------- Who it's for: accordion + live visual panel ---------- */
 .who-split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
 .who-copy h2 { font-size: var(--h2-col); margin-bottom: 30px; }
@@ -604,24 +601,58 @@ h2, .rt-title { text-wrap: balance; }
 
 /* ---------- Campus ---------- */
 @keyframes pinDrop { from { transform: translateY(-40px) rotate(-45deg); opacity: 0; } }
-/* Campus photo collage (illustrative until the campus is confirmed) */
-.campus-photos { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: 500px; }
-.cp { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--soft); }
-.cp img { object-fit: cover; transition: transform .8s var(--ease); }
-.cp:hover img { transform: scale(1.05); }
-.cp-main { grid-row: 1 / 3; }
-.cp-areas { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 12px; max-width: calc(57% - 30px); background: var(--white); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow-lg); font-size: .82rem; color: var(--muted); line-height: 1.35; }
-.cp-areas .i { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--brand); color: var(--white); }
-.cp-areas strong { display: block; font-family: var(--font-head); font-size: .86rem; color: var(--charcoal); }
-.cp-note { position: absolute; right: 12px; top: 12px; font-size: .7rem; color: var(--white); background: rgba(11,13,16,.6); padding: 4px 10px; border-radius: 999px; }
-
-.facility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 20px; }
-.facility { background: var(--soft); border-radius: var(--radius-sm); padding: 18px 20px; display: flex; flex-direction: column; border: 1px solid transparent; transition: border-color .3s, background .3s, transform .4s var(--ease); }
-.facility:hover { border-color: var(--brand); background: var(--white); transform: translateY(-3px); }
-.facility strong { font-family: var(--font-head); font-size: 1.9rem; color: var(--charcoal); line-height: 1.1; }
-.facility > span { font-size: .84rem; color: var(--muted); }
-.amenities { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.amenities li { font-size: .84rem; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: var(--tint); color: var(--charcoal); }
+/* Campus: where it will be, what is planned, what else is included. Everything is visible */
+.campus { background: var(--white); }
+.campus-top { display: grid; grid-template-columns: 1fr 1fr; }
+.campus-copy { padding: 84px 56px 64px max(20px, calc(50vw - 600px)); }
+.campus-copy h2 { margin: 0 0 18px; font-size: var(--h2-col); }
+.campus-copy > p { max-width: 34em; margin: 0 0 32px; color: var(--muted); font-size: var(--intro); }
+.campus h3 { margin: 0; font: 700 1.3rem/1.2 var(--font-title); color: var(--charcoal); }
+.campus-areas ul { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 14px 0 0; padding: 0; list-style: none; }
+.campus-areas li, .campus-also li { display: flex; align-items: center; gap: 11px; font: 600 1.05rem/1.4 var(--font-head); color: var(--charcoal); }
+.campus-areas li::before, .campus-also li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--brand); }
+.campus-photo { --step: var(--white); position: relative; min-height: 440px; overflow: hidden; }
+.campus-photo img { object-fit: cover; }
+.campus-photo .step-seam { left: -1px; right: auto; transform: scaleX(-1); }
+.plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.plan li { display: flex; flex-direction: column; background: var(--tint-2); color: var(--charcoal); }
+.plan li:nth-child(even) { background: var(--tint); }
+.plan li:last-child { background: var(--brand); color: var(--white); }
+.plan-photo { position: relative; display: block; height: 210px; overflow: hidden; }
+.plan-photo img { object-fit: cover; transition: transform .9s var(--ease); }
+.plan-text { padding: 26px clamp(18px, 2.2vw, 36px) 32px; }
+.plan h3 { color: inherit; }
+.plan strong { display: block; margin: 12px 0 8px; font: 700 clamp(1.85rem, 2.9vw, 3.1rem)/1.05 var(--font-head); letter-spacing: -.03em; color: var(--brand); white-space: nowrap; }
+.plan li:last-child strong { color: var(--white); }
+.plan p { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.campus-also { display: grid; gap: 20px; padding-top: 44px; padding-bottom: 72px; }
+.campus-also ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; margin: 0; padding: 0; list-style: none; }
+.campus-also li { font-size: 1rem; }
+.campus-also p { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan li:hover img { transform: scale(1.07); }
+}
+@media (max-width: 1000px) {
+  .campus-top { grid-template-columns: 1fr; }
+  .campus-copy { padding: 72px 20px 40px; }
+  .campus-photo { min-height: 0; height: min(60vw, 420px); }
+  .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-also ul { justify-content: flex-start; gap: 14px 32px; }
+  .plan li:nth-child(3) { background: var(--tint); }
+  .plan li:nth-child(4) { background: var(--brand); }
+  .plan strong { font-size: 2.6rem; }
+  .campus-also { padding-top: 36px; padding-bottom: 60px; }
+}
+@media (max-width: 700px) {
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .plan li { display: grid; grid-template-columns: 36% minmax(0, 1fr); min-height: 168px; }
+  .plan li:nth-child(3) { background: var(--tint-2); }
+  .plan-photo { height: 100%; }
+  .plan-text { align-self: center; padding: 20px 14px 20px 20px; }
+  .plan strong { margin: 6px 0; font-size: clamp(1.4rem, 7.4vw, 2.4rem); }
+  .plan p { font-size: 1rem; }
+  .campus-also ul { flex-direction: column; }
+}
 
 /* ---------- Quality ---------- */
 /* The photo stays still (sticky) while the groups scroll. Each layer rises with --p, set from the scroll */
@@ -894,11 +925,9 @@ h2, .rt-title { text-wrap: balance; }
   body.nav-open { overflow: hidden; }
 
   .hero { min-height: auto; padding: calc(var(--header-h) + 40px) 0 0; }
-  .split, .pathway-layout, .faq-layout { grid-template-columns: 1fr; }
+  .pathway-layout, .faq-layout { grid-template-columns: 1fr; }
   .pathway-sticky, .faq-intro { position: static; }
   .pathway-layout { gap: 50px; }
-  .split { gap: 56px; }
-  .campus-photos { order: 2; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .steps::before, .steps::after { display: none; }
   .prog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1273,8 +1302,6 @@ h2, .rt-title { text-wrap: balance; }
   .uk-photo { position: relative; height: 300px; }
   .uk-inner { padding-block: 0 64px; }
   .uk-block { margin-top: -70px; }
-  .campus-photos { height: 440px; }
-  .cp-areas { max-width: none; right: 18px; }
 }
 
 /* ======================================================================
@@ -1685,7 +1712,6 @@ h2, .rt-title { text-wrap: balance; }
 .why-quality .px { --px-bg: var(--tint); }
 .faq-photo .px { --px-bg: var(--soft); }
 .faq-photo { box-shadow: none; background: var(--soft); }
-.cp-main { background: var(--white); }
 .uk-inner { z-index: 2; }
 .uk-band { padding-bottom: 60px; }
 /* Course cards: a fine edge, along the bottom on narrow cards and down the side on wide ones */
@@ -1699,7 +1725,6 @@ h2, .rt-title { text-wrap: balance; }
     inset: 0 -1px 0 auto; width: 36px; height: auto; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 288' preserveAspectRatio='none'%3E%3Cpath d='M48 0h24v24h-24zM48 48h24v48h-24zM24 72h48v24h-48zM0 120h24v24h-24zM48 120h24v72h-24zM24 168h24v24h-24zM24 216h48v48h-48zM0 240h24v24h-24zM0 264h72v24h-72z'/%3E%3C/svg%3E") 0 0 / 36px 144px repeat-y;
   }
 }
-.cp-note { z-index: 2; }
 @media (max-width: 1000px) {
   .uk-band { padding-bottom: 0; }
   /* half-size blocks, with the text box kept lower so they stay visible */
@@ -1707,8 +1732,6 @@ h2, .rt-title { text-wrap: balance; }
   .uk-block { margin-top: -20px; }
 }
 @media (max-width: 640px) {
-  .campus-photos { margin-bottom: 34px; }
-  .cp-note { inset: auto 0 -30px auto; padding: 0; background: none; color: var(--muted); }
 }
 
 /* Why choose DITI?: oversized statements, alternating sides */

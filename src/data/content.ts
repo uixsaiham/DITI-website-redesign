@@ -609,11 +609,14 @@ export const audiences = [
   { title: "International students", image: "/images/who-intl.jpg", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
 ];
 
+export const campusAreas = ["Banani", "Gulshan-1 edge", "Mohakhali"];
+
+/* Figures are the planned range until the campus is confirmed */
 export const facilities = [
-  { value: 7, label: "classrooms (5–7 planned), 25–35 seats" },
-  { value: 2, label: "computer labs (1–2), 25–35 PCs each" },
-  { value: 5, label: "counselling & admissions rooms (3–5)" },
-  { value: 8000, label: "sq ft study centre (6,000–8,000)" },
+  { name: "Classrooms", value: "5–7", text: "25–35 seats", image: "/images/prog-foundation.jpg", alt: "Students in a classroom", at: "60% 40%" },
+  { name: "Computer labs", value: "1–2", text: "25–35 PCs in each lab", image: "/images/campus-lab.jpg", alt: "Student working in a technology lab", at: "70% 40%" },
+  { name: "Advice rooms", value: "3–5", text: "For counselling and admissions", image: "/images/who-families.jpg", alt: "Family looking at a laptop together", at: "50% 40%" },
+  { name: "Study centre", value: "6,000–8,000", text: "Square feet", image: "/images/campus-library.jpg", alt: "Student walking through a library", at: "50% 50%" },
 ];
 
 export const amenities = [

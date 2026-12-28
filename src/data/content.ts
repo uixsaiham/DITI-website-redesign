@@ -624,20 +624,17 @@ export const amenities = [
   "Lift & full fire safety",
 ];
 
-export const quality: { title: string; icon: IconName; items: string[] }[] = [
+export const quality: { title: string; items: string[] }[] = [
   {
     title: "Academic governance",
-    icon: "building",
     items: ["Board of Directors", "Academic Board", "Teaching, Learning & Assessment Committee", "Assessment Board", "Quality & Standards Committee"],
   },
   {
     title: "Student protection",
-    icon: "shield",
     items: ["Student Experience Committee", "Safeguarding & Welfare Committee", "Student Protection Plan", "Complaints & academic appeals", "Safeguarding & under-18 policy"],
   },
   {
     title: "Transparent policies",
-    icon: "file",
     items: ["Admissions Policy", "Fees, Refund & Compensation", "Academic Integrity", "Attendance & Engagement", "Data Protection & Privacy"],
   },
 ];

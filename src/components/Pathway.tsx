@@ -5,19 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { pathwaySteps } from "@/data/content";
 import Icon from "./Icon";
 import Routes from "./Routes";
-
-/* Stepped side of each photo, where the colour of the text half cuts in: squares per row */
-const SEAM = [4, 3, 3, 2, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 2, 1, 1, 0, 1, 0, 0];
-
-function Seam() {
-  return (
-    <svg className="hj-seam" viewBox="0 0 4 24" aria-hidden="true">
-      {SEAM.map((w, y) => (
-        <rect key={y} x={4 - w} y={y - 0.02} width={w + 0.1} height={1.04} />
-      ))}
-    </svg>
-  );
-}
+import { StepSeam } from "./Steps";
 
 /** Horizontal, scroll-driven journey (desktop). Falls back to a vertical stack on small screens. */
 function HorizontalJourney() {
@@ -102,7 +90,7 @@ function HorizontalJourney() {
               <article key={s.year} className={`hj-card hj-${i + 1} ${i === active ? "is-active" : ""}`}>
                 <div className="hj-photo" aria-hidden="true">
                   <Image src={s.image} alt="" fill sizes="(max-width: 700px) 100vw, 450px" />
-                  <Seam />
+                  <StepSeam />
                 </div>
                 <div className="hj-text">
                   <p className="hj-year">

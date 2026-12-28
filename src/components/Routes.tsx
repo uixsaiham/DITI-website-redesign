@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { routes } from "@/data/content";
 import Icon from "./Icon";
+import { StepEdge } from "./Steps";
 
 /* carry the choice into the enquiry form */
 const pickInForm = (id: string) => {
@@ -17,16 +18,6 @@ const EDGES: Record<string, string> = {
   c: "1001100112234432211001100100011001000110",
 };
 
-function Edge({ id }: { id: string }) {
-  return (
-    <svg className="rt-edge" viewBox="0 0 40 4" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-      {[...EDGES[id]].map((h, x) => (
-        <rect key={x} x={x - 0.02} y={4 - Number(h)} width={1.04} height={Number(h) + 1.2} />
-      ))}
-    </svg>
-  );
-}
-
 /** Three routes, three photos, one plain sentence each. */
 export default function Routes() {
   return (
@@ -37,7 +28,7 @@ export default function Routes() {
           <article key={r.id} className={`rt-panel rt-${r.id}`}>
             <div className="rt-photo">
               <Image src={r.image} alt="" fill sizes="(max-width: 860px) 100vw, 34vw" />
-              <Edge id={r.id} />
+              <StepEdge heights={EDGES[r.id]} />
             </div>
             <div className="rt-copy">
               <span className="rt-label">{r.label}</span>

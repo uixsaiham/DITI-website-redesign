@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { admissionSteps, amenities, events, facilities, quality } from "@/data/content";
+import { admissionSteps, amenities, events, facilities } from "@/data/content";
 import Icon from "./Icon";
 import Pixels from "./Pixels";
 import SectionHead from "./SectionHead";
@@ -55,44 +55,6 @@ export function Campus() {
             ))}
           </ul>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Quality() {
-  return (
-    <section className="section section-dark" id="quality">
-      <div className="dark-glow g2" aria-hidden="true" />
-      <div className="site-wrap">
-        <SectionHead
-          light
-          title={
-            <>
-              A UK-style quality framework <span className="grad">from day one</span>
-            </>
-          }
-          text="Strong academic governance protects your studies, supports partner university confidence and keeps students at the centre of every decision."
-        />
-        <div className="q-grid">
-          {quality.map((q, i) => (
-            <article key={q.title} className="q-card spotlight" data-anim="fade-up" data-delay={String(i * 100)}>
-              <div className="q-icon">
-                <Icon name={q.icon} />
-              </div>
-              <h3>{q.title}</h3>
-              <ul>
-                {q.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <p className="q-note" data-anim="fade-up">
-          Aligned with UK higher education quality expectations, partner university regulations and the requirements of
-          relevant Bangladesh authorities.
-        </p>
       </div>
     </section>
   );

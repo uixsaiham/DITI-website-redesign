@@ -150,26 +150,32 @@ const subjects = [
   { label: "Code", src: "/images/prog-software.jpg", pos: "30% 50%", course: "Software Engineering" },
 ];
 
-/** Technology card: five photo strips, one per subject. The chosen strip opens and names its course. */
+/** Technology card: five slanted photo strips with clear dividers, one per subject. The chosen strip opens and names its course. */
 export function SubjectStrips() {
   const [on, setOn] = useState(0);
   return (
     <article className="why-tech" data-anim="fade-up">
       <div className="strips" role="group" aria-label="Technology subjects">
-        {subjects.map((s, i) => (
-          <button
-            key={s.label}
-            type="button"
-            className="strip"
-            aria-pressed={i === on}
-            onMouseEnter={() => setOn(i)}
-            onFocus={() => setOn(i)}
-            onClick={() => setOn(i)}
-          >
-            <Image src={s.src} alt="" fill sizes="480px" style={{ objectPosition: s.pos }} />
-            <span>{s.label}</span>
-          </button>
-        ))}
+        <div className="strips-row">
+          {subjects.map((s, i) => (
+            <button
+              key={s.label}
+              type="button"
+              className="strip"
+              aria-pressed={i === on}
+              onMouseEnter={() => setOn(i)}
+              onFocus={() => setOn(i)}
+              onClick={() => setOn(i)}
+            >
+              <span className="strip-pic">
+                <Image src={s.src} alt="" fill sizes="480px" style={{ objectPosition: s.pos }} />
+              </span>
+              <span className="strip-tag">
+                <span>{s.label}</span>
+              </span>
+            </button>
+          ))}
+        </div>
         <Pixels map="skyline" cell={18} />
       </div>
       <div className="why-tech-copy">

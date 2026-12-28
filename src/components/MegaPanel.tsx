@@ -92,8 +92,12 @@ export default function MegaPanel({ item: m, open, go }: { item: MenuItem; open:
 
   useEffect(() => {
     if (open) return;
-    setLink(null);
-    setPhotos([{ id: 0, src: panelPhoto[m.id], ready: true }]);
+    // Reset only once the closing panel is out of sight
+    const t = window.setTimeout(() => {
+      setLink(null);
+      setPhotos([{ id: 0, src: panelPhoto[m.id], ready: true }]);
+    }, 500);
+    return () => window.clearTimeout(t);
   }, [open, m.id]);
 
   const now = link ? preview(link) : m.intro;

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { admissionSteps, amenities, events, facilities, quality } from "@/data/content";
-import Icon, { type IconName } from "./Icon";
+import Icon from "./Icon";
 import Pixels from "./Pixels";
 import SectionHead from "./SectionHead";
 
@@ -31,7 +31,7 @@ export function Campus() {
 
         <div className="split-copy">
           <h2 data-anim="fade-up" data-delay="100">
-            A professional international study centre in Dhaka
+            A professional international <br className="h-br" />study centre in Dhaka
           </h2>
           <p data-anim="fade-up" data-delay="150">
             Our flagship campus is planned for the Banani, Mohakhali or Gulshan-1 area: easy to reach, trusted by parents,
@@ -98,8 +98,6 @@ export function Quality() {
   );
 }
 
-const eventIcons: IconName[] = ["users", "terminal", "monitor", "building"];
-
 export function Admissions() {
   return (
     <section className="section" id="admissions">
@@ -125,40 +123,35 @@ export function Admissions() {
             </li>
           ))}
         </ol>
+      </div>
 
-        <div className="events">
-          <div className="events-head" data-anim="fade-up">
-            <div>
-              <h3>Ways to meet us</h3>
-            </div>
-            <a href="#apply" className="btn btn-navy">
-              Register your interest <Icon name="arrow" />
-            </a>
+      <div className="events">
+        <div className="site-wrap events-head" data-anim="fade-up">
+          <div>
+            <h3>Ways to meet us</h3>
+            <p>Dates will be announced soon. Register and we&apos;ll let you know.</p>
           </div>
-          <div className="event-grid">
-            {events.map((e, i) => (
-              <article key={e.title} className={`event tone-${i % 4}`} data-anim="fade-up" data-delay={String(i * 80)}>
-                <div className="ev-art" aria-hidden="true">
-                  <Image className="ev-photo" src={e.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 300px" />
-                  <span className="ev-shade" />
-                  <span className="ev-icon">
-                    <Icon name={eventIcons[i % eventIcons.length]} />
-                  </span>
-                </div>
-                <div className="ev-body">
-                  <div className="ev-meta">
-                    <span className="ev-type">{e.type}</span>
-                    <span className="ev-when">Dates announced soon</span>
-                  </div>
-                  <h4>{e.title}</h4>
-                  <p>{e.text}</p>
-                  <a href="#apply" className="ev-link">
-                    Get notified <Icon name="arrow" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+          <a href="#apply" className="btn btn-navy">
+            Register your interest <Icon name="arrow" />
+          </a>
+        </div>
+        {/* A checkerboard of photos and colour: the logo's squares at full size */}
+        <div className="ev-board">
+          {events.map((e, i) => (
+            <article key={e.title} className={`event ev-${i + 1}`}>
+              <div className="ev-photo">
+                <Image src={e.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <span className="ev-bite" aria-hidden="true" />
+              </div>
+              <div className="ev-copy">
+                <h4>{e.title}</h4>
+                <p>{e.text}</p>
+                <a href="#apply" className="ev-link">
+                  Get notified <Icon name="arrow" />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

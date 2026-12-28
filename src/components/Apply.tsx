@@ -1,10 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import { programmes, qualifications, site } from "@/data/content";
 import Icon from "./Icon";
 
 type Field = "name" | "phone" | "email" | "qualification" | "programme" | "consent";
+
+const required: Field[] = ["name", "phone", "email", "qualification", "programme", "consent"];
+const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+/** Which answers are complete */
+const answered = (form: HTMLFormElement) => {
+  const data = new FormData(form);
+  return required.filter((k) => {
+    const v = String(data.get(k) ?? "").trim();
+    return k === "email" ? isEmail(v) : !!v;
+  });
+};
 
 const routeOptions = [
   { value: "A", label: "BD + UK" },
@@ -13,23 +25,23 @@ const routeOptions = [
   { value: "unsure", label: "Not sure" },
 ];
 
+const steps = [[0, 2], [1, 2], [1, 1], [2, 2], [2, 1], [2, 0]];
+
 function EnquiryForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
   const [selects, setSelects] = useState({ qualification: "", programme: "" });
+  const [done, setDone] = useState(0);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form);
+    const ok = answered(form);
     const next: Partial<Record<Field, boolean>> = {};
-    (["name", "phone", "qualification", "programme"] as Field[]).forEach((k) => {
-      if (!String(data.get(k) ?? "").trim()) next[k] = true;
+    required.forEach((k) => {
+      if (!ok.includes(k)) next[k] = true;
     });
-    const email = String(data.get("email") ?? "").trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = true;
-    if (!data.get("consent")) next.consent = true;
     setErrors(next);
 
     if (Object.keys(next).length) {
@@ -39,8 +51,8 @@ function EnquiryForm() {
     }
 
     setStatus("sending");
-    // TODO: send `data` to your CRM / email service, e.g.
-    // await fetch("/api/enquiry", { method: "POST", body: data });
+    // TODO: send the form to your CRM / email service, e.g.
+    // await fetch("/api/enquiry", { method: "POST", body: new FormData(form) });
     await new Promise((r) => setTimeout(r, 900));
     setStatus("sent");
   };
@@ -49,6 +61,7 @@ function EnquiryForm() {
     formRef.current?.reset();
     setSelects({ qualification: "", programme: "" });
     setErrors({});
+    setDone(0);
     setStatus("idle");
   };
 
@@ -56,25 +69,33 @@ function EnquiryForm() {
   const err = (k: Field) => (errors[k] ? "has-error" : "");
 
   return (
-    <form ref={formRef} className={`enquiry ${status === "sent" ? "is-sent" : ""}`} noValidate onSubmit={onSubmit}>
+    <form ref={formRef} className={`enquiry ${status === "sent" ? "is-sent" : ""}`} noValidate onSubmit={onSubmit} onChange={(e) => setDone(answered(e.currentTarget).length)}>
       <div className="form-head">
-        <h3>Book a free consultation</h3>
-        <p>Takes less than a minute.</p>
+        <div>
+          <h3>Book a free consultation</h3>
+          <p>Takes less than a minute.</p>
+        </div>
+        {/* The logo's staircase: one square fills for each answer */}
+        <svg className="form-steps" viewBox="0 0 3 3" aria-hidden="true">
+          {steps.map(([x, y], i) => (
+            <rect key={i} className={i < done ? "on" : ""} x={x + 0.04} y={y + 0.04} width={0.92} height={0.92} />
+          ))}
+        </svg>
       </div>
 
       <div className={`fl ${err("name")}`}>
-        <input id="f-name" name="name" type="text" autoComplete="name" placeholder=" " onInput={() => clear("name")} />
         <label htmlFor="f-name">Full name</label>
+        <input id="f-name" name="name" type="text" autoComplete="name" aria-invalid={!!errors.name} onInput={() => clear("name")} />
       </div>
 
       <div className="fl-row">
         <div className={`fl ${err("phone")}`}>
-          <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder=" " onInput={() => clear("phone")} />
           <label htmlFor="f-phone">Phone / WhatsApp</label>
+          <input id="f-phone" name="phone" type="tel" autoComplete="tel" aria-invalid={!!errors.phone} onInput={() => clear("phone")} />
         </div>
         <div className={`fl ${err("email")}`}>
-          <input id="f-email" name="email" type="email" autoComplete="email" placeholder=" " onInput={() => clear("email")} />
           <label htmlFor="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} onInput={() => clear("email")} />
         </div>
       </div>
 
@@ -86,34 +107,38 @@ function EnquiryForm() {
           ] as const
         ).map((s) => (
           <div key={s.key} className={`fl fl-select ${err(s.key)}`}>
+            <label htmlFor={`f-${s.key}`}>{s.label}</label>
             <select
               id={`f-${s.key}`}
               name={s.key}
               value={selects[s.key]}
-              className={selects[s.key] ? "has-value" : ""}
+              aria-invalid={!!errors[s.key]}
               onChange={(e) => {
                 setSelects((v) => ({ ...v, [s.key]: e.target.value }));
                 clear(s.key);
               }}
             >
-              <option value="" disabled hidden />
+              <option value="" disabled>
+                Choose one
+              </option>
               {s.options.map((o) => (
                 <option key={o}>{o}</option>
               ))}
             </select>
-            <label htmlFor={`f-${s.key}`}>{s.label}</label>
           </div>
         ))}
       </div>
 
       <div className="route-pick" role="radiogroup" aria-label="Preferred route">
         <span className="rp-label">Preferred route</span>
+        <div className="rp-options">
         {routeOptions.map((r, i) => (
           <label key={r.value}>
             <input type="radio" name="route" value={r.value} defaultChecked={i === 0} />
             <span>{r.label}</span>
           </label>
         ))}
+        </div>
       </div>
 
       <label className={`consent ${err("consent")}`}>
@@ -121,7 +146,7 @@ function EnquiryForm() {
         <span>I agree to DITI contacting me about my enquiry, in line with the Data Protection &amp; Privacy Policy.</span>
       </label>
 
-      <button type="submit" className={`btn btn-gold btn-lg btn-block ${status === "sending" ? "is-loading" : ""}`}>
+      <button type="submit" className={`btn btn-gold btn-lg ${status === "sending" ? "is-loading" : ""}`}>
         <span>{status === "sending" ? "Sending" : "Send enquiry"}</span>
         <Icon name="send" />
       </button>
@@ -144,43 +169,41 @@ function EnquiryForm() {
   );
 }
 
+/* Stepped edge where the photo meets the crimson: column heights in squares */
+const EDGE = [4, 3, 3, 2, 2, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0];
+
 export default function Apply() {
-  const contacts = [
-    { icon: "pin" as const, label: "Campus", value: site.contact.campus },
-    { icon: "phone" as const, label: "Phone / WhatsApp", value: site.contact.phone },
-    { icon: "mail" as const, label: "Email", value: site.contact.email },
-  ];
+  const { campus, phone, email } = site.contact;
 
   return (
-    <section className="section section-dark cta-section" id="apply">
-      <div className="dark-glow g3" aria-hidden="true" />
-      <div className="site-wrap contact-grid">
-        <div className="contact-copy">
-          <h2 data-anim="fade-up" data-delay="100">
-            Your UK degree <span className="grad">starts in Dhaka.</span>
+    <section className="apply" id="apply">
+      <div className="apply-side">
+        <div className="apply-photo">
+          <Image src="/images/prog-foundation.jpg" alt="Students in class, one standing with her books and bag" fill sizes="(max-width: 1000px) 100vw, 50vw" />
+          <svg viewBox="0 0 40 4" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+            {EDGE.map((h, x) => (
+              <rect key={x} x={x - 0.02} y={4 - h} width={1.04} height={h + 0.1} />
+            ))}
+          </svg>
+        </div>
+        <div className="apply-copy">
+          <h2>
+            Your UK degree <br className="h-br" />
+            <em>starts in Dhaka.</em>
           </h2>
-          <p data-anim="fade-up" data-delay="150">
+          <p>
             Tell us a little about yourself and an admissions advisor will contact you to talk through programmes, routes,
             fees and scholarships.
           </p>
-          <ul className="contact-list">
-            {contacts.map((c, i) => (
-              <li key={c.label} data-anim="fade-up" data-delay={String(i * 80)}>
-                <span className="cl-icon">
-                  <Icon name={c.icon} />
-                </span>
-                <div>
-                  <small>{c.label}</small>
-                  {c.value}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <address>
+            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+            <a href={`mailto:${email}`}>{email}</a>
+            <span>{campus}</span>
+          </address>
         </div>
-
-        <div data-anim="fade-up" data-delay="100">
-          <EnquiryForm />
-        </div>
+      </div>
+      <div className="apply-form">
+        <EnquiryForm />
       </div>
     </section>
   );

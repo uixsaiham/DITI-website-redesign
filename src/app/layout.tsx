@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} ${jetbrains.variable} ${newsreader.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${sora.variable} ${jetbrains.variable} ${newsreader.variable}`}>
       {/* "no-js" keeps content visible without JavaScript; the inline script removes it before first paint. */}
       <body className="no-js" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: "document.body.classList.remove('no-js')" }} />

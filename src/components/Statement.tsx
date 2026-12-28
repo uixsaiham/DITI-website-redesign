@@ -57,7 +57,6 @@ export default function Statement() {
         </div>
 
         <aside className="statement-side" data-anim="fade-up">
-          <span className="st-half" aria-hidden="true" />
           <div className="st-fan" aria-hidden="true">
             {["/images/life-together.jpg", "/images/campus-lab.jpg", "/images/life-graduate.jpg"].map((src, i) => (
               <span key={src} className={`st-fan-card f${i}`}>
@@ -71,9 +70,7 @@ export default function Statement() {
             education, digital careers, innovation and global employability.
           </p>
           <p className="st-motto">
-            <span>Learn</span>
-            <span>Innovate</span>
-            <span>Transform</span>
+            Learn. Innovate. <em>Transform.</em>
           </p>
         </aside>
       </div>

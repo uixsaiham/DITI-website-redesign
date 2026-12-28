@@ -19,17 +19,39 @@ const map = [
   "#.bb.######..",
 ];
 
-/** One path per colour: each run of equal squares becomes a rectangle */
-const path = (ink: string) =>
-  map.flatMap((row, y) => [...row.matchAll(new RegExp(`${ink}+`, "g"))].map((r) => `M${r.index} ${y}h${r[0].length}v1h-${r[0].length}z`)).join("");
-const main = path("#");
-const accent = path("b");
+/** One square per cell. A wave of shrinking squares crosses them from bottom left to top right (.logo rect in globals.css). */
+const squares = map.flatMap((row, y) =>
+  [...row].flatMap((c, x) => (c === "." ? [] : [{ x, y, accent: c === "b", delay: ((x + (11 - y) * 0.55) * 0.16).toFixed(2) }])),
+);
 
 export default function Logo({ size = 48 }: { size?: number }) {
   return (
-    <svg className="logo" viewBox="0 0 13 12" width={(size / 12) * 13} height={size} shapeRendering="crispEdges" aria-hidden="true">
-      <path className="logo-ink" d={main} />
-      <path className="logo-accent" d={accent} />
+    <svg className="logo" viewBox="0 0 13 12" width={(size / 12) * 13} height={size} aria-hidden="true">
+      {/* Squares are a touch larger than a cell so no seams show between them at rest */}
+      {squares.map((q) => (
+        <rect
+          key={`${q.x},${q.y}`}
+          className={q.accent ? "logo-accent" : "logo-ink"}
+          x={q.x - 0.05}
+          y={q.y - 0.05}
+          width={1.1}
+          height={1.1}
+          style={{ animationDelay: `${q.delay}s` }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** "DITI" lettering drawn to match: stairs climb inside the D to one accent square, repeated as the dot on the last I. */
+export function Wordmark() {
+  return (
+    <svg className="wordmark" viewBox="0 0 33 12" width={77} height={28} aria-hidden="true">
+      <path className="logo-accent" d="M7 2.8h2.2v2.4H7zM29.8 0H33v3.2h-3.2z" />
+      <path
+        className="logo-ink"
+        d="M0 0h9v1h2v2h1v6h-1v2H9v1H0zM3 3v6h2V7h2V5h2V3zM13.4 0h3.2v12h-3.2zM18 0h10.4v3.2h-3.6V12h-3.2V3.2H18zM29.8 4.2H33V12h-3.2z"
+      />
     </svg>
   );
 }

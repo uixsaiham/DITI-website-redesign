@@ -1,6 +1,7 @@
 import { site } from "@/data/content";
 import { Brand } from "./Header";
 import { CookieSettingsButton } from "./CookieConsent";
+import FooterScene from "./FooterScene";
 
 const columns = [
   {
@@ -33,12 +34,10 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-big" aria-hidden="true">
-        {site.tagline}
-      </div>
       <div className="site-wrap footer-grid">
         <div className="footer-brand">
           <Brand light />
+          <p className="footer-tag">{site.tagline}</p>
           <p>Bangladesh&apos;s UK-linked technology and innovation study centre.</p>
         </div>
         {columns.map((col) => (
@@ -54,6 +53,7 @@ export default function Footer() {
           </div>
         ))}
       </div>
+      <FooterScene />
       <div className="site-wrap footer-bottom">
         <p>
           © {new Date().getFullYear()} DITI – {site.fullName}. All rights reserved.

@@ -1,86 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { pathwaySteps, routes } from "@/data/content";
+import { useEffect, useRef, useState } from "react";
+import { pathwaySteps } from "@/data/content";
 import Icon from "./Icon";
+import Routes from "./Routes";
 
-const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+/* Stepped side of each photo, where the colour of the text half cuts in: squares per row */
+const SEAM = [4, 3, 3, 2, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 2, 1, 1, 0, 1, 0, 0];
 
-function RouteTabs() {
-  const [active, setActive] = useState(0);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [ink, setInk] = useState({ x: 0, w: 0 });
-
-  useIsoLayoutEffect(() => {
-    const measure = () => {
-      const el = tabRefs.current[active];
-      if (el) setInk({ x: el.offsetLeft, w: el.offsetWidth });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    document.fonts?.ready.then(measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [active]);
-
-  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const next = (active + (e.key === "ArrowRight" ? 1 : -1) + routes.length) % routes.length;
-    setActive(next);
-    tabRefs.current[next]?.focus();
-  };
-
+function Seam() {
   return (
-    <div className="routes" data-anim="fade-up">
-      <h3 className="routes-title">Choose the route that suits you</h3>
-      <div className="tabs" role="tablist" aria-label="Delivery routes" onKeyDown={onKey}>
-        {routes.map((r, i) => (
-          <button
-            key={r.id}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            className={`tab ${i === active ? "is-active" : ""}`}
-            role="tab"
-            id={`tab-${r.id}`}
-            aria-selected={i === active}
-            aria-controls={`route-${r.id}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-          >
-            {r.label} <small>{r.short}</small>
-          </button>
-        ))}
-        <span className="tab-ink" aria-hidden="true" style={{ transform: `translateX(${ink.x}px)`, width: ink.w }} />
-      </div>
-
-      <div className="tab-panels">
-        {routes.map((r, i) =>
-          i === active ? (
-            <div key={r.id} className="tab-panel" role="tabpanel" id={`route-${r.id}`} aria-labelledby={`tab-${r.id}`}>
-              <div className="rp-copy">
-                <h4>{r.title}</h4>
-                <p>{r.text}</p>
-                <p className="rp-best">
-                  <b>Best for:</b> {r.best}
-                </p>
-              </div>
-              <div className={`rp-journey ${r.nodes.length > 3 ? "rp-wide" : ""}`}>
-                {r.nodes.map((n, j) => (
-                  <Fragment key={j}>
-                    {j > 0 && <i />}
-                    <span className={`node ${n.gold ? "node-gold" : ""}`}>
-                      <b>{n.code}</b>
-                      {n.label}
-                    </span>
-                  </Fragment>
-                ))}
-              </div>
-            </div>
-          ) : null
-        )}
-      </div>
-    </div>
+    <svg className="hj-seam" viewBox="0 0 4 24" aria-hidden="true">
+      {SEAM.map((w, y) => (
+        <rect key={y} x={4 - w} y={y - 0.02} width={w + 0.1} height={1.04} />
+      ))}
+    </svg>
   );
 }
 
@@ -127,12 +62,15 @@ function HorizontalJourney() {
     };
 
     layout();
-    document.fonts?.ready.then(layout);
+    // The strip only gets its full width after switching to the sideways layout (and once fonts load)
+    const ro = new ResizeObserver(layout);
+    ro.observe(track);
     window.addEventListener("resize", layout);
     window.addEventListener("scroll", update, { passive: true });
     mq.addEventListener("change", layout);
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("resize", layout);
       window.removeEventListener("scroll", update);
       mq.removeEventListener("change", layout);
@@ -148,10 +86,6 @@ function HorizontalJourney() {
               Your UK Bachelor&apos;s Degree <span className="grad">in 3 years</span>
             </h2>
           </div>
-          <div className="hj-counter" aria-hidden="true">
-            <b>{String(active + 1).padStart(2, "0")}</b>
-            <span>/ {String(pathwaySteps.length).padStart(2, "0")}</span>
-          </div>
         </div>
 
         <div className="hj-viewport">
@@ -159,39 +93,35 @@ function HorizontalJourney() {
             <div className="hj-intro">
               <p>
                 Two years building your skills in Dhaka with a UK-style education, then one final year with a UK university.
-                Scroll to travel the journey.
               </p>
               <span className="hj-hint" aria-hidden="true">
-                Scroll <Icon name="arrow" />
+                Scroll to travel the journey <Icon name="arrow" />
               </span>
             </div>
             {pathwaySteps.map((s, i) => (
-              <article key={s.year} className={`hj-card ${s.gold ? "gold" : ""} ${i === active ? "is-active" : ""}`}>
+              <article key={s.year} className={`hj-card hj-${i + 1} ${i === active ? "is-active" : ""}`}>
                 <div className="hj-photo" aria-hidden="true">
-                  <Image src={s.image} alt="" fill sizes="(max-width: 640px) 90vw, 520px" />
-                  <span className="hj-photo-tag">{s.location}</span>
+                  <Image src={s.image} alt="" fill sizes="(max-width: 700px) 100vw, 450px" />
+                  <Seam />
                 </div>
-                <span className="hj-big" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="hj-top">
-                  <span className="ps-year">{s.year}</span>
-                  <span className="ps-loc">{s.location}</span>
+                <div className="hj-text">
+                  <p className="hj-year">
+                    {s.year}, {s.location}
+                  </p>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <ul>
+                    {s.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <p className="hj-fee">
+                    <b>{s.fee}</b> tuition for the year
+                  </p>
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <ul>
-                  {s.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                <span className="hj-fee">{s.fee}</span>
               </article>
             ))}
             <div className="hj-end">
-              <span className="hj-end-icon">
-                <Icon name="cap" />
-              </span>
               <h3>Graduate with a UK Bachelor&apos;s degree</h3>
               <p>Top-up award subject to partner university approval.</p>
               <a href="#routes" className="btn btn-gold">
@@ -222,8 +152,8 @@ export default function Pathway() {
     <section className="section-dark hj-section" id="pathway">
       <div className="dark-glow" aria-hidden="true" />
       <HorizontalJourney />
-      <div className="site-wrap hj-routes" id="routes">
-        <RouteTabs />
+      <div className="hj-routes" id="routes">
+        <Routes />
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { faqs, menu, programmes, site, type MenuLink } from "@/data/content";
 import Icon from "./Icon";
-import Logo from "./Logo";
+import Logo, { Wordmark } from "./Logo";
 import MegaPanel from "./MegaPanel";
 import Pixels from "./Pixels";
 
@@ -12,10 +12,12 @@ export function Brand({ light = false }: { light?: boolean }) {
     <a className={`brand ${light ? "brand-light" : ""}`} href="#top" aria-label="DITI home">
       <Logo />
       <span className="brand-text">
-        <span className="brand-name">
-          DIT<span className="gold">I</span>
+        <Wordmark />
+        <span className="brand-sub">
+          Dhaka Institute of
+          <br />
+          Technology &amp; Innovation
         </span>
-        <span className="brand-sub">Dhaka Institute of Technology &amp; Innovation</span>
       </span>
     </a>
   );
@@ -30,11 +32,26 @@ const isDesktop = () => window.matchMedia("(min-width: 1001px)").matches;
 
 export default function Header() {
   const [drawer, setDrawer] = useState(false);
-  const [openId, setOpenId] = useState<string | null>(null);
+  /* `moved`: the menu went straight from one item to another, so the new panel opens over the old one */
+  const [{ id: openId, moved }, setMenu] = useState<{ id: string | null; moved: boolean }>({ id: null, moved: false });
+  const setOpenId = useCallback((id: string | null) => setMenu((s) => (s.id === id ? s : { id, moved: !!s.id && !!id })), []);
+  const [ink, setInk] = useState({ x: 0, w: 0 });
   const [search, setSearch] = useState(false);
   const lastY = useRef(0);
   const timer = useRef<number | undefined>(undefined);
   const headerRef = useRef<HTMLElement>(null);
+
+  /* The white tab sits under the open item and glides to the next one */
+  useLayoutEffect(() => {
+    if (!openId) return;
+    const place = () => {
+      const r = document.getElementById(`trigger-${openId}`)?.getBoundingClientRect();
+      if (r) setInk({ x: r.left, w: r.width });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [openId]);
 
   /* The bar stays put while scrolling; an open panel closes. */
   useEffect(() => {
@@ -46,7 +63,7 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [setOpenId]);
 
   /* Mobile drawer + global keys (Esc closes, ⌘K or "/" opens search). */
   useEffect(() => {
@@ -77,13 +94,13 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
     };
-  }, [openId]);
+  }, [openId, setOpenId]);
 
   /* Hover intent on desktop: small delay so panels don't flicker while the cursor passes over. */
   const hoverOpen = (id: string) => {
     if (!isDesktop() || !window.matchMedia("(hover: hover)").matches) return;
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOpenId(id), openId ? 0 : 90);
+    timer.current = window.setTimeout(() => setOpenId(id), openId ? 70 : 90);
   };
   const hoverClose = () => {
     if (!isDesktop()) return;
@@ -102,9 +119,12 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`site-header ${openId ? "mega-on" : ""}`}
+        className={`site-header ${openId ? "mega-on" : ""} ${moved ? "mega-moved" : ""}`}
         id="top"
       >
+        <span className="nav-ink" aria-hidden="true" style={{ transform: `translateX(${ink.x}px)`, width: ink.w }}>
+          <i />
+        </span>
         <div className="header-inner">
           <div className="bar-logo">
             <Brand />
@@ -154,7 +174,6 @@ export default function Header() {
             <div className="nav-actions">
               <button type="button" className="nav-search" aria-label="Search the site" title="Search (⌘K)" onClick={() => { setOpenId(null); setSearch(true); }}>
                 <Icon name="search" />
-                <span>Search</span>
               </button>
               <a href="#apply" className="btn btn-gold nav-cta" onClick={() => go({})}>
                 <Pixels map="edge" cell={14} flip />

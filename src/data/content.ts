@@ -435,43 +435,29 @@ export const routes = [
   {
     id: "a",
     label: "Route A",
-    short: "BD + UK",
-    title: "Bangladesh + UK progression",
-    text: "Complete Year 1 and Year 2 at DITI, then progress to the UK for your final-year top-up.",
+    image: "/images/uk-westminster.jpg",
+    headline: "Two years in Dhaka, one in the UK",
     best: "students who want international study and the UK experience.",
-    nodes: [
-      { code: "BD", label: "Year 1" },
-      { code: "BD", label: "Year 2" },
-      { code: "UK", label: "Top-up", gold: true },
-    ],
+    figure: "£10,950",
+    note: "total tuition, UK living costs separate",
   },
   {
     id: "b",
     label: "Route B",
-    short: "Full Bangladesh",
-    title: "Full Bangladesh delivery",
-    text: "Complete Year 1, Year 2 and the top-up in Bangladesh, where a UK university approves local delivery.",
+    image: "/images/dhaka-skyline.jpg",
+    headline: "All three years in Bangladesh",
     best: "the lowest total cost while staying close to home.",
-    nodes: [
-      { code: "BD", label: "Year 1" },
-      { code: "BD", label: "Year 2" },
-      { code: "BD", label: "UK top-up", gold: true },
-    ],
+    figure: "£10,950",
+    note: "total tuition, no UK living costs",
   },
   {
     id: "c",
     label: "Route C",
-    short: "Flexible",
-    title: "Flexible pathway",
-    text: "Foundation, Level 3, Level 4 and Level 5 routes with multiple international progression options.",
+    image: "/images/campus-library.jpg",
+    headline: "Start at the level that fits you",
     best: "students who need a starting point that fits their qualifications.",
-    nodes: [
-      { code: "F", label: "Foundation" },
-      { code: "L3", label: "Level 3" },
-      { code: "L4", label: "Level 4" },
-      { code: "L5", label: "Level 5" },
-      { code: "→", label: "Progress", gold: true },
-    ],
+    figure: "4 levels",
+    note: "to start from: Foundation, Level 3, 4 or 5",
   },
 ];
 
@@ -665,10 +651,10 @@ export const admissionSteps = [
 ];
 
 export const events = [
-  { type: "Seminar", title: "Parent information evenings", image: "/images/event-parents.jpg", text: "Everything families need to know about affordable UK degree pathways." },
-  { type: "Workshop", title: "Free technology workshops", image: "/images/event-workshop.jpg", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
-  { type: "Webinar", title: "UK progression webinars", image: "/images/event-webinar.jpg", text: "Hear about top-up progression from university and academic representatives." },
-  { type: "Visit", title: "School & college visits", image: "/images/event-visits.jpg", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
+  { title: "Parent information evenings", image: "/images/event-parents.jpg", text: "Everything families need to know about affordable UK degree pathways." },
+  { title: "Free technology workshops", image: "/images/event-workshop.jpg", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
+  { title: "UK progression webinars", image: "/images/event-webinar.jpg", text: "Hear about top-up progression from university and academic representatives." },
+  { title: "School & college visits", image: "/images/event-visits.jpg", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
 ];
 
 export const faqs = [

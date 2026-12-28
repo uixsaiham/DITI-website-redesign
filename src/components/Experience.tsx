@@ -10,7 +10,7 @@ export default function Experience() {
         <div className="climb">
           <div className="climb-head">
             <h2 data-anim="fade-up">
-              More than lectures: a <span className="u-line">launchpad</span> for digital careers
+              More than lectures: <br className="h-br" />a <span className="u-line">launchpad</span> for digital careers
             </h2>
             <p data-anim="fade-up" data-delay="100">
               At DITI, employability is part of the course. You&apos;ll build a portfolio, meet employers and practise the skills

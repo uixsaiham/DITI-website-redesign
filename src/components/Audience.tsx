@@ -20,7 +20,7 @@ export default function Audience() {
       <div className="site-wrap who-split">
         <div className="who-copy">
           <h2 data-anim="fade-up" data-delay="100">
-            Built for ambitious students <span className="u-line">and their families</span>
+            Built for ambitious students <br className="h-br" /><span className="u-line">and their families</span>
           </h2>
 
           <ul className="who-acc" data-anim="fade-up" data-delay="150">

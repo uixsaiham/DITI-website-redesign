@@ -17,7 +17,7 @@ export default function UkBand() {
         <div className="uk-block" data-anim="fade-up">
           <span className="uk-ring" aria-hidden="true" />
           <h2 id="uk-band-title">
-            Start in Dhaka. <em>Graduate in the UK.</em>
+            Start in Dhaka. <br className="h-br" /><em>Graduate in the UK.</em>
           </h2>
           <p>
             Complete Years 1 and 2 at DITI, then top up to a full UK Bachelor&apos;s degree in your final year, subject to

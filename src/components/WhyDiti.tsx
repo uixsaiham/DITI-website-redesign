@@ -10,7 +10,7 @@ export default function WhyDiti() {
         <SectionHead
           title={
             <>
-              UK-quality education, <span className="u-line">without three full years</span> of UK costs
+              UK-quality education, <br className="h-br" /><span className="u-line">without three full years</span> of UK costs
             </>
           }
           text="Many families want a UK degree but can't afford three years of fees and living costs abroad. DITI brings the first two years to Dhaka, with a clear route to a UK university award."

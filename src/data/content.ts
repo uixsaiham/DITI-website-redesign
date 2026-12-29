@@ -403,7 +403,7 @@ export const journey = [
 export const pathwaySteps = [
   {
     year: "Year 1",
-    image: "/images/dhaka-lalbagh.jpg",
+    image: "/images/ahsan-manzil.jpg",
     location: "DITI Dhaka",
     title: "Foundations",
     text: "Academic, digital and subject-specific learning, with academic English and study skills support built in.",
@@ -412,7 +412,7 @@ export const pathwaySteps = [
   },
   {
     year: "Year 2",
-    image: "/images/dhaka-bridge.jpg",
+    image: "/images/martyrs-memorial.jpg",
     location: "DITI Dhaka",
     title: "Advanced study",
     text: "Advanced diploma and degree-level preparation, real projects, and progression readiness checks.",
@@ -588,40 +588,40 @@ export const experience = [
   {
     title: "Get support",
     points: ["Personal tutoring, attendance support and early intervention", "Academic English support and progression readiness checks"],
-    image: "/images/peer-support.jpg",
-    alt: "Two students reading through a book together",
-    focus: "50% 50%",
+    image: "/images/launch-support.jpg",
+    alt: "Two students with backpacks reading a book together",
+    focus: "88% 30%",
   },
   {
     title: "Build skills",
     points: ["Free workshops in AI, cyber security, coding and digital marketing", "Live technology projects"],
-    image: "/images/event-workshop.jpg",
-    alt: "Two people solving a coding problem at a computer",
-    focus: "78% 40%",
+    image: "/images/launch-workshop.jpg",
+    alt: "Young men working on laptops around a table in a workshop",
+    focus: "92% 35%",
   },
   {
     title: "Meet employers",
     points: ["Employer links and internships", "The annual DITI technology conference"],
-    image: "/images/employer-handshake.jpg",
-    alt: "A handshake across a desk",
-    focus: "52% 50%",
+    image: "/images/launch-employer.jpg",
+    alt: "An employer at her office desk, ready for a meeting",
+    focus: "54% 60%",
   },
   {
     title: "Launch your career",
     points: ["Career planning and a dedicated student career centre", "UK progression webinars with university representatives"],
-    image: "/images/career-developer.jpg",
-    alt: "A smiling developer at his desk",
-    focus: "72% 50%",
+    image: "/images/launch-graduate.jpg",
+    alt: "A smiling young professional in a light blazer",
+    focus: "82% 15%",
   },
 ];
 
-/** `at`: point of the photo to keep in view, so the text card stays clear of the face on large screens */
+/** `at`: point of the photo to keep in view when it is cropped */
 export const audiences: { title: string; image: string; at?: string; text: string }[] = [
-  { title: "School leavers", image: "/images/student-books-campus.jpg", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
-  { title: "Families", image: "/images/family-together.jpg", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
-  { title: "Future technologists", image: "/images/student-laptop.jpg", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
-  { title: "Professionals", image: "/images/professional-reading.jpg", at: "50% 95%", text: "Working professionals seeking degree progression or technology upskilling." },
-  { title: "International students", image: "/images/who-intl.jpg", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
+  { title: "School leavers", image: "/images/who-school-student.jpg", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
+  { title: "Families", image: "/images/who-family.jpg", at: "62% 50%", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
+  { title: "Future technologists", image: "/images/who-technologist.jpg", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
+  { title: "Professionals", image: "/images/who-professional.jpg", at: "50% 72%", text: "Working professionals seeking degree progression or technology upskilling." },
+  { title: "International students", image: "/images/who-international.jpg", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
 ];
 
 export const campusAreas = ["Banani", "Gulshan-1 edge", "Mohakhali"];
@@ -658,11 +658,11 @@ export const quality: { title: string; items: string[] }[] = [
 ];
 
 export const admissionSteps = [
-  { title: "Enquire", text: "Talk to an admissions advisor about your goals, qualifications and the right programme.", icon: "phone" as const },
-  { title: "Apply", text: "Submit your application and supporting documents, with help from our admissions team.", icon: "file" as const },
-  { title: "Placement check", text: "Complete a short English and academic diagnostic so we can support you from the start.", icon: "cap" as const },
-  { title: "Confirm & enrol", text: "Receive your offer, pay your registration and pre-induction instalments, and confirm your place.", icon: "card" as const },
-  { title: "Start Year 1", text: "Join induction week, meet your personal tutor and begin your Bangladesh–UK journey.", icon: "star" as const },
+  { title: "Enquire", text: "Talk to an admissions advisor about your goals, qualifications and the right programme." },
+  { title: "Apply", text: "Submit your application and supporting documents, with help from our admissions team." },
+  { title: "Placement check", text: "Complete a short English and academic diagnostic so we can support you from the start." },
+  { title: "Confirm & enrol", text: "Receive your offer, pay your registration and pre-induction instalments, and confirm your place." },
+  { title: "Start Year 1", text: "Join induction week, meet your personal tutor and begin your Bangladesh–UK journey." },
 ];
 
 export const events = [

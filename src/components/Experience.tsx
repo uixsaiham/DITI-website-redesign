@@ -2,6 +2,9 @@ import Image from "next/image";
 import { experience } from "@/data/content";
 import Pixels from "./Pixels";
 
+/** Drawn width of each photo on large screens: a tall column crops a wide picture, so it needs a bigger file */
+const photoWidths = [400, 430, 700, 440];
+
 /** "Launchpad": four photo columns that climb like the bars in the DITI logo, with the heading in the space above. */
 export default function Experience() {
   return (
@@ -22,7 +25,7 @@ export default function Experience() {
               {/* The rise clips this inner layer: a clipped [data-anim] element never counts as on screen */}
               <div className="rung-in">
                 <div className="rung-photo">
-                  <Image src={s.image} alt={s.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 300px" style={{ objectPosition: s.focus }} />
+                  <Image src={s.image} alt={s.alt} fill sizes={`(max-width: 640px) 110vw, (max-width: 1000px) 60vw, ${photoWidths[i]}px`} style={{ objectPosition: s.focus }} />
                   {i > 0 && <Pixels map="scatter" cell={10 + i * 3} flip />}
                 </div>
                 <div className="rung-copy">

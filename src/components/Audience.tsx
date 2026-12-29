@@ -8,8 +8,8 @@ import Icon, { type IconName } from "./Icon";
 const icons: IconName[] = ["cap", "users", "cpu", "briefcase", "route"];
 
 /**
- * "Who DITI is for": an accordion on the left, a large navy panel on the right
- * that redraws for the open audience (number, icon and brand shapes move with it).
+ * "Who DITI is for": an accordion on the left, a photo on the right for the
+ * open audience. Nothing covers the photo: its title and buttons sit in a bar below.
  */
 export default function Audience() {
   const [active, setActive] = useState(0);
@@ -54,38 +54,30 @@ export default function Audience() {
           </ul>
         </div>
 
-        <div className="who-stage" data-anim="zoom" style={{ ["--w" as string]: active }} aria-hidden="true">
-          {audiences.map((x, i) => (
-            <div key={x.title} className={`ws-photo ${i === active ? "on" : ""}`}>
-              <Image src={x.image} alt="" fill sizes="(max-width: 1000px) 100vw, 600px" priority={false} style={{ objectPosition: x.at }} />
-            </div>
-          ))}
-          <span className="ws-shade" />
-          <span className="ws-ring" />
-          <span className="ws-big" key={`n-${active}`}>
-            {String(active + 1).padStart(2, "0")}
-          </span>
-          <div className="ws-card" key={`c-${active}`}>
-            <span className="ws-ico">
-              <Icon name={icons[active]} />
-            </span>
-            <p className="ws-kicker">For {a.title.toLowerCase()}</p>
-            <p className="ws-title">{a.title}</p>
-            <p className="ws-text">{a.text}</p>
-          </div>
-          <div className="ws-thumbs">
+        <div className="who-stage" data-anim="zoom" aria-hidden="true">
+          <div className="ws-view">
             {audiences.map((x, i) => (
-              <button
-                key={x.title}
-                type="button"
-                tabIndex={-1}
-                className={`ws-thumb ${i === active ? "on" : ""}`}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-              >
-                <Icon name={icons[i]} />
-              </button>
+              <div key={x.title} className={`ws-photo ${i === active ? "on" : ""}`}>
+                <Image src={x.image} alt="" fill sizes="(max-width: 1000px) 150vw, 900px" style={{ objectPosition: x.at }} />
+              </div>
             ))}
+          </div>
+          <div className="ws-bar">
+            <p className="ws-title">{a.title}</p>
+            <div className="ws-thumbs">
+              {audiences.map((x, i) => (
+                <button
+                  key={x.title}
+                  type="button"
+                  tabIndex={-1}
+                  className={`ws-thumb ${i === active ? "on" : ""}`}
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                >
+                  <Icon name={icons[i]} />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

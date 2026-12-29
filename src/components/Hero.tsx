@@ -23,10 +23,6 @@ const stats = [
 export default function Hero() {
   return (
     <HeroStory>
-      <p className="eyebrow" data-anim="fade-up">
-        <span className="pulse-dot" /> Now recruiting for our launch intake
-      </p>
-
       <h1 className="hero-title" data-split>
         {titleWords.map((w, i) => (
           <span key={i}>

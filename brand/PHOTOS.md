@@ -6,19 +6,18 @@ Stock photos added on 29 December 2026. All are from Unsplash and free for comme
 |---|---|---|---|---|
 | `students-friends.jpg` | Four friends on campus | Life at DITI | Anubhav Shekhar | [Unsplash](https://unsplash.com/photos/Nsu0WTct9wE) |
 | `lab-mentor.jpg` | A teacher guiding a student at a computer | Campus | Poddar Group of Institutions | [Unsplash](https://unsplash.com/photos/ereEoYDIl20) |
-| `students-reading.jpg` | Two students with backpacks reading | Quality framework | Fotos | [Unsplash](https://unsplash.com/photos/Xdh_J4xW1QE) |
-| `student-laptop.jpg` | Student with a laptop on crimson steps | Who it's for | AMIT RANJAN | [Unsplash](https://unsplash.com/photos/3S0Ucv4BDCk) |
-| `career-developer.jpg` | Smiling developer at work | Launchpad | litoon dev | [Unsplash](https://unsplash.com/photos/eVN6Px4AfAo) |
-| `family-together.jpg` | A family sitting together | Who it's for | Anil Sharma | [Unsplash](https://unsplash.com/photos/qK5b779Xdrc) |
-| `peer-support.jpg` | Two students reading together | Launchpad | Mafatikhul Ikhsan | [Unsplash](https://unsplash.com/photos/CX6Eb2IDe2c) |
+| `who-technologist.jpg` | Student with a laptop on crimson steps | Who it's for | AMIT RANJAN | [Unsplash](https://unsplash.com/photos/3S0Ucv4BDCk) |
+| `launch-graduate.jpg` | Smiling young professional in a blazer | Launchpad | Emam Hossan Shishir | [Unsplash](https://unsplash.com/photos/pvZM00Mout0) |
+| `who-family.jpg` | A family sitting together | Who it's for | Anil Sharma | [Unsplash](https://unsplash.com/photos/qK5b779Xdrc) |
+| `launch-support.jpg` | Two students reading a book together | Launchpad | Fotos | [Unsplash](https://unsplash.com/photos/Xdh_J4xW1QE) |
+| `launch-workshop.jpg` | Laptop workshop around a table | Launchpad | Ofspace LLC | [Unsplash](https://unsplash.com/photos/TSqG5q3zRQs) |
 | `speaker-audience.jpg` | A speaker with a microphone in a full room | Life at DITI | Wonderlane | [Unsplash](https://unsplash.com/photos/w1s5H_3Zn48) |
 | `parents-evening.jpg` | Guests asking questions at an information event | Ways to meet us | Wonderlane | [Unsplash](https://unsplash.com/photos/AwhZjiqNt1U) |
 | `webinar-laptop.jpg` | Joining a group video call | Ways to meet us | Surface | [Unsplash](https://unsplash.com/photos/HJgaV1qjHS0) |
 | `workshop-robotics.jpg` | Students building a robot | Ways to meet us | I'M ZION | [Unsplash](https://unsplash.com/photos/kJipmF-x_t8) |
 | `graduates-caps.jpg` | Graduates raising their caps | Fees | RUT MIIT | [Unsplash](https://unsplash.com/photos/3EMw3T-ZjkE) |
 | `graduate-portrait.jpg` | Smiling graduate | Why choose DITI | Muhammad Rizwan | [Unsplash](https://unsplash.com/photos/VnydpKiCDaY) |
-| `boardroom.jpg` | A board meeting | Quality framework | Christina @ wocintechchat.com M | [Unsplash](https://unsplash.com/photos/ftCWdZOFZqo) |
-| `policy-document.jpg` | A printed policy in a folder | Quality framework | Worshae | [Unsplash](https://unsplash.com/photos/g10uqy6QCM0) |
+| `boardroom.jpg` | A board meeting | Menu | Christina @ wocintechchat.com M | [Unsplash](https://unsplash.com/photos/ftCWdZOFZqo) |
 | `advice-desk.jpg` | Going through forms at a desk | Campus | Gabrielle Henderson | [Unsplash](https://unsplash.com/photos/HJckKnwCXxQ) |
 | `classroom.jpg` | A classroom set out for a small group | Campus | Ivan Aleksic | [Unsplash](https://unsplash.com/photos/PDRFeeDniCk) |
 | `developer-code.jpg` | Developer writing code | Course cards and finder | Ofspace LLC | [Unsplash](https://unsplash.com/photos/5CFy4V-7WzU) |
@@ -29,13 +28,14 @@ Stock photos added on 29 December 2026. All are from Unsplash and free for comme
 | `game-controller.jpg` | Game controller | Programme finder tiles | Mohammad Rahman | [Unsplash](https://unsplash.com/photos/ZkRG8XYcHkg) |
 | `social-content.jpg` | Planning social media content | Course cards and finder | Plann | [Unsplash](https://unsplash.com/photos/3uKEDMU5J7k) |
 | `faq-tablet.jpg` | Woman looking something up on a tablet | FAQ | SUSHMITA NAG | [Unsplash](https://unsplash.com/photos/3NtMpcAkwQc) |
-| `dhaka-lalbagh.jpg` | Lalbagh Fort in Dhaka | Pathway | Masba Molla | [Unsplash](https://unsplash.com/photos/Cdwi5n7Gwes) |
-| `dhaka-bridge.jpg` | Arched bridge in Dhaka at dusk | Pathway | Salman Preeom | [Unsplash](https://unsplash.com/photos/mO1_udD5iCs) |
+| `ahsan-manzil.jpg` | Ahsan Manzil, the pink palace in Dhaka | Pathway | MH Jubran | [Unsplash](https://unsplash.com/photos/IItPXuxvPEc) |
+| `martyrs-memorial.jpg` | National Martyrs' Memorial in Savar, near Dhaka | Pathway | Md Rumon Munshi | [Unsplash](https://unsplash.com/photos/DcI23cBkj6o) |
 | `uk-big-ben-walk.jpg` | Two young people walking towards Big Ben | Routes | Ellen Kerbey | [Unsplash](https://unsplash.com/photos/RGfUhdrJmWQ) |
 | `uk-friends-st-pauls.jpg` | Three friends walking to St Paul's Cathedral | Pathway | Ammy Singh | [Unsplash](https://unsplash.com/photos/xXPP43jr5ro) |
-| `student-books-campus.jpg` | Student in a hijab holding books | Who it's for | Muneer ahmed ok | [Unsplash](https://unsplash.com/photos/rTRwPgYDeyY) |
+| `who-school-student.jpg` | Student in a hijab holding books | Who it's for | Muneer ahmed ok | [Unsplash](https://unsplash.com/photos/rTRwPgYDeyY) |
 | `student-smiling-laptop.jpg` | Smiling student in a hijab at a laptop | UK-quality education | Muhammad Rizqi | [Unsplash](https://unsplash.com/photos/N-lCdqdAdes) |
-| `professional-reading.jpg` | Professional in a hijab reading at her desk | Who it's for | IvanBE pratama | [Unsplash](https://unsplash.com/photos/NAsmdV6dbao) |
+| `who-professional.jpg` | Professional in a hijab reading at her desk | Who it's for | IvanBE pratama | [Unsplash](https://unsplash.com/photos/NAsmdV6dbao) |
+| `who-international.jpg` | International students around a laptop | Who it's for | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/-X4Qx4_4iMU) |
 | `student-campus-bench.jpg` | Student with a laptop and backpack on a campus bench | Ways to meet us | Sanket Mishra | [Unsplash](https://unsplash.com/photos/5DDXd9V71Fk) |
 | `campus-open-floor.jpg` | Bright open floor with people working at a shared table | Campus | LYCS Architecture | [Unsplash](https://unsplash.com/photos/U2BI3GMnSSE) |
 | `hero-dhaka-avenue.jpg` | Dhaka avenue with office towers and traffic | Hero | Khalid Bin Siraj | [Unsplash](https://unsplash.com/photos/ydiM5njpJ4o) |
@@ -54,7 +54,7 @@ Stock photos added on 29 December 2026. All are from Unsplash and free for comme
 | `cap-in-the-sky.jpg` | Graduate throwing a cap into the sky | Our vision | Ugip | [Unsplash](https://unsplash.com/photos/huHkFmVglLk) |
 | `tutor-support.jpg` | A tutor helping a student | Life at DITI | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/qNCXEi8OCwk) |
 | `caps-raised.jpg` | Hands raising graduation caps | Life at DITI | Bunly Hort | [Unsplash](https://unsplash.com/photos/o9olH5LziVg) |
-| `employer-handshake.jpg` | Handshake across a desk | Launchpad | Mina Rad | [Unsplash](https://unsplash.com/photos/qFSQFSmfZkA) |
+| `launch-employer.jpg` | Employer at her office desk | Launchpad | Skytech Aviation | [Unsplash](https://unsplash.com/photos/JFD4nvAn0X4) |
 | `uk-tower-bridge.jpg` | Tower Bridge on a bright day | UK-quality education | Philippe BONTEMPS | [Unsplash](https://unsplash.com/photos/9nyPDs7of7k) |
 | `dhaka-parliament.jpg` | The parliament building in Dhaka from above | Routes | darkstar sr72 | [Unsplash](https://unsplash.com/photos/73gatBsGNY0) |
 | `steps-up.jpg` | Person with a backpack climbing steps | Routes | Mats Hagwall | [Unsplash](https://unsplash.com/photos/31A1xjwUCa8) |
@@ -85,4 +85,4 @@ Stock photos added on 29 December 2026. All are from Unsplash and free for comme
 | `snap-family.jpg` | Family standing together | Snapshots | Rohit Dey | [Unsplash](https://unsplash.com/photos/A_6yU1Ju90g) |
 | `uk-city-towers.jpg` | Towers of the City of London above the rooftops | UK photo band | Jamie | [Unsplash](https://unsplash.com/photos/mVXskviY-PQ) |
 
-Each photo is used once on the page. These earlier stock photos are also in use; BRAND.md records them as free Unsplash photos, but their individual sources were not noted: `campus-lab.jpg`, `campus-library.jpg`, `dhaka-river.jpg`, `dhaka-skyline.jpg`, `event-workshop.jpg`, `like-build.jpg`, `like-foundation.jpg`, `prog-ai-lab.jpg`, `prog-bis.jpg`, `prog-cyber-servers.jpg`, `prog-foundation.jpg`, `prog-marketing.jpg`, `prog-software.jpg`, `uk-westminster.jpg`, `who-intl.jpg`, `why-data.jpg`, `why-library.jpg`.
+Each photo is used once on the page. These earlier stock photos are also in use; BRAND.md records them as free Unsplash photos, but their individual sources were not noted: `campus-lab.jpg`, `campus-library.jpg`, `dhaka-river.jpg`, `dhaka-skyline.jpg`, `like-build.jpg`, `like-foundation.jpg`, `prog-ai-lab.jpg`, `prog-bis.jpg`, `prog-cyber-servers.jpg`, `prog-foundation.jpg`, `prog-marketing.jpg`, `prog-software.jpg`, `uk-westminster.jpg`, `why-data.jpg`, `why-library.jpg`.

@@ -3,6 +3,23 @@ import { admissionSteps, events } from "@/data/content";
 import Icon from "./Icon";
 import SectionHead from "./SectionHead";
 
+/** Five bars climbing like the ones in the logo, filled up to this step. */
+function Climb({ step }: { step: number }) {
+  return (
+    <svg className="stack-climb" viewBox="0 0 8.7 5" aria-hidden="true" data-anim="bars">
+      {[1, 2, 3, 4, 5].map((n) => {
+        const bar = { x: (n - 1) * 1.8, y: 5 - n, width: 1.5, height: n };
+        return (
+          <g key={n}>
+            <rect {...bar} />
+            {n <= step && <rect {...bar} data-done style={{ transitionDelay: `${n * 90}ms` }} />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Admissions() {
   return (
     <section className="section" id="admissions">
@@ -18,13 +35,9 @@ export function Admissions() {
           {admissionSteps.map((s, i) => (
             <li key={s.title} className="stack-card" style={{ ["--i" as string]: i }}>
               <span className="stack-n">{String(i + 1).padStart(2, "0")}</span>
-              <div className="stack-body">
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-              <span className="stack-icon">
-                <Icon name={s.icon} />
-              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <Climb step={i + 1} />
             </li>
           ))}
         </ol>

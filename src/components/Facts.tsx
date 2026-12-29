@@ -3,7 +3,6 @@ import Image from "next/image";
 import { fees, programmes } from "@/data/content";
 import Icon from "./Icon";
 import Pixels from "./Pixels";
-import SectionHead from "./SectionHead";
 
 type Fact = {
   text: ReactNode;
@@ -46,12 +45,51 @@ const facts: Fact[] = [
   },
 ];
 
-/** "Why choose DITI?": oversized statements that alternate left and right, each with a pixel-edged photo. */
+/** The name answers the question. Letters are the ones in the logo lettering, 12 squares tall. */
+const letters = [
+  {
+    ink: "M0 0h9v1h2v2h1v6h-1v2H9v1H0zM3 3v6h2V7h2V5h2V3z",
+    accent: "M7 2.8h2.2v2.4H7z",
+    word: "Dhaka",
+    text: "Your first two years close to home, without UK living costs.",
+  },
+  { ink: "M0 0h3.2v12H0z", word: "Institute", text: "A UK-style quality framework and strong academic support from day one." },
+  { ink: "M0 0h10.4v3.2H6.8V12H3.6V3.2H0z", word: "Technology", text: "Specialist courses in computing, AI, cyber security, software and data." },
+  {
+    ink: "M0 4.2h3.2V12H0z",
+    accent: "M0 0h3.2v3.2H0z",
+    word: "Innovation",
+    text: "Live projects, internships and employer links that build your career.",
+  },
+];
+
+/** "Why choose DITI?": the four letters of the name, then oversized statements that alternate left and right, each with a pixel-edged photo. */
 export default function Facts() {
   return (
     <section className="section section-soft facts" id="why">
       <div className="site-wrap">
-        <SectionHead title={<>Why choose <span className="u-line">DITI?</span></>} />
+        <div className="why-head">
+          <h2 data-anim="fade-up">
+            Why choose <span className="u-line">DITI?</span>
+          </h2>
+          <p data-anim="fade-up" data-delay="100">
+            The answer is in our name: a technology institute in Dhaka, with a clear route to a UK university degree.
+          </p>
+        </div>
+        <ul className="why-name">
+          {letters.map((l, i) => (
+            <li key={l.word} data-anim="letter" data-delay={i * 120}>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d={l.ink} />
+                {l.accent && <path className="why-accent" d={l.accent} />}
+              </svg>
+              <div>
+                <h3>{l.word}</h3>
+                <p>{l.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         {facts.map((f, i) => (
           <article className="fact" key={f.image}>
             <div className="fact-copy" data-anim="fade-up">

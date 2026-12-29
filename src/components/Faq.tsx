@@ -22,7 +22,9 @@ export default function Faq() {
             <span>Talk to admissions</span>
           </a>
           <figure className="faq-photo" data-anim="fade-up" data-delay="250">
-            <Image src="/images/faq-tablet.jpg" alt="A smiling woman looking something up on a tablet" fill sizes="(max-width: 1000px) 100vw, 440px" />
+            <span className="faq-frame">
+              <Image src="/images/faq-tablet.jpg" alt="A smiling woman looking something up on a tablet" fill sizes="(max-width: 1000px) 100vw, 440px" />
+            </span>
             <Pixels map="scatter" cell={13} />
             <figcaption>
               <span className="faq-live" aria-hidden="true" />

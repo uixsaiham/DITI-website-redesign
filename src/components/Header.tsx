@@ -120,7 +120,6 @@ export default function Header() {
       <header
         ref={headerRef}
         className={`site-header ${openId ? "mega-on" : ""} ${moved ? "mega-moved" : ""}`}
-        id="top"
       >
         <span className="nav-ink" aria-hidden="true" style={{ transform: `translateX(${ink.x}px)`, width: ink.w }}>
           <i />

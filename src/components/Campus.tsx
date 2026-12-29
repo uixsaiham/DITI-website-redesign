@@ -26,7 +26,7 @@ export default function Campus() {
           </div>
         </div>
         <div className="campus-photo">
-          <Image src="/images/campus-studio.jpg" alt="Bright open-plan study space with computers" fill sizes="(max-width: 1000px) 100vw, 55vw" />
+          <Image src="/images/campus-open-floor.jpg" alt="Bright open floor with people working at a shared table" fill sizes="(max-width: 1000px) 100vw, 55vw" />
           <StepSeam />
         </div>
       </div>

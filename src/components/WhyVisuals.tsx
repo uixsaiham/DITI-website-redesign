@@ -62,8 +62,8 @@ export function JourneyStage() {
       >
         <div className="wj-uk">
           <Image
-            src="/images/uk-westminster.jpg"
-            alt="Big Ben and a red London bus at dusk"
+            src="/images/uk-tower-bridge.jpg"
+            alt="Tower Bridge in London on a bright day"
             fill
             draggable={false}
             sizes="(max-width: 1240px) 60vw, 720px"
@@ -143,11 +143,11 @@ export function JourneyStage() {
 }
 
 const subjects = [
-  { label: "AI", src: "/images/like-data.jpg", pos: "56% 40%", course: "Artificial Intelligence & Data Science" },
+  { label: "AI", src: "/images/robot-prototype.jpg", pos: "50% 45%", course: "Artificial Intelligence & Data Science" },
   { label: "Data", src: "/images/why-data.jpg", pos: "34% 50%", course: "Artificial Intelligence & Data Science" },
-  { label: "Cyber", src: "/images/prog-cyber-servers.jpg", pos: "36% 50%", course: "Cyber Security" },
+  { label: "Cyber", src: "/images/glasses-code.jpg", pos: "50% 60%", course: "Cyber Security" },
   { label: "Cloud", src: "/images/campus-lab.jpg", pos: "18% 50%", course: "Computing & Information Technology" },
-  { label: "Code", src: "/images/prog-software.jpg", pos: "30% 50%", course: "Software Engineering" },
+  { label: "Code", src: "/images/code-colour.jpg", pos: "30% 50%", course: "Software Engineering" },
 ];
 
 /** Technology card: five slanted photo strips with clear dividers, one per subject. The chosen strip opens and names its course. */

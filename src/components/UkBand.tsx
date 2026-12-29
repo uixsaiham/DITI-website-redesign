@@ -10,7 +10,7 @@ export default function UkBand() {
   return (
     <section className="uk-band" aria-labelledby="uk-band-title">
       <div className="uk-photo">
-        <Image src="/images/uk-london.jpg" alt="Aerial view of London and the River Thames at sunset" fill sizes="100vw" />
+        <Image src="/images/uk-city-towers.jpg" alt="The towers of the City of London above the rooftops on a bright day" fill sizes="100vw" />
         <Pixels map="skyline" cell={40} />
       </div>
       <div className="site-wrap uk-inner">

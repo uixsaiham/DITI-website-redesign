@@ -403,7 +403,7 @@ export const journey = [
 export const pathwaySteps = [
   {
     year: "Year 1",
-    image: "/images/dhaka-skyline.jpg",
+    image: "/images/dhaka-lalbagh.jpg",
     location: "DITI Dhaka",
     title: "Foundations",
     text: "Academic, digital and subject-specific learning, with academic English and study skills support built in.",
@@ -412,7 +412,7 @@ export const pathwaySteps = [
   },
   {
     year: "Year 2",
-    image: "/images/dhaka-river.jpg",
+    image: "/images/dhaka-bridge.jpg",
     location: "DITI Dhaka",
     title: "Advanced study",
     text: "Advanced diploma and degree-level preparation, real projects, and progression readiness checks.",
@@ -421,7 +421,7 @@ export const pathwaySteps = [
   },
   {
     year: "Year 3",
-    image: "/images/uk-london.jpg",
+    image: "/images/uk-friends-st-pauls.jpg",
     location: "UK or Bangladesh",
     title: "UK top-up degree",
     text: "Your final-year UK university degree award, subject to partner university approval.",
@@ -435,7 +435,7 @@ export const routes = [
   {
     id: "a",
     label: "Route A",
-    image: "/images/uk-westminster.jpg",
+    image: "/images/uk-big-ben-walk.jpg",
     headline: "Two years in Dhaka, one in the UK",
     best: "students who want international study and the UK experience.",
     figure: "£10,950",
@@ -444,7 +444,7 @@ export const routes = [
   {
     id: "b",
     label: "Route B",
-    image: "/images/dhaka-skyline.jpg",
+    image: "/images/dhaka-parliament.jpg",
     headline: "All three years in Bangladesh",
     best: "the lowest total cost while staying close to home.",
     figure: "£10,950",
@@ -453,7 +453,7 @@ export const routes = [
   {
     id: "c",
     label: "Route C",
-    image: "/images/campus-library.jpg",
+    image: "/images/steps-up.jpg",
     headline: "Start at the level that fits you",
     best: "students who need a starting point that fits their qualifications.",
     figure: "4 levels",
@@ -479,11 +479,17 @@ export const programmes: {
   icon: IconName;
   /** Card photo in public/images (stock photography until real DITI photos exist) */
   image: string;
+  /** Photo in the programme finder panel; never the card photo, because both are on screen together */
+  finder: string;
+  /** Point of the photo to keep in view when it is cropped (CSS object-position) */
+  at?: string;
   tag?: { label: string; tone: "navy" | "blue" | "gold" };
 }[] = [
   {
     title: "Computing & Information Technology",
-    image: "/images/prog-computing.jpg",
+    image: "/images/developer-code.jpg",
+    finder: "/images/finder-computing.jpg",
+    at: "80% 50%",
     award: "Foundation · L4 · L5 · BSc top-up",
     text: "The broadest technology route: programming, networks, systems and the core skills behind every digital career.",
     cat: "tech",
@@ -493,6 +499,7 @@ export const programmes: {
   {
     title: "Cyber Security",
     image: "/images/prog-cyber-servers.jpg",
+    finder: "/images/finder-cyber.jpg",
     award: "L4–5 pathway · BSc top-up",
     text: "Protect systems and data for finance, government, telecoms, business and education, all sectors hiring now.",
     cat: "tech",
@@ -501,7 +508,8 @@ export const programmes: {
   },
   {
     title: "Artificial Intelligence & Data Science",
-    image: "/images/prog-ai-lab.jpg",
+    image: "/images/ai-robot-code.jpg",
+    finder: "/images/prog-ai-lab.jpg",
     award: "Foundation · L4–5 · BSc top-up",
     text: "Machine learning, data analytics and intelligent systems, taught through practical, real-world projects.",
     cat: "data",
@@ -511,6 +519,7 @@ export const programmes: {
   {
     title: "Software Engineering",
     image: "/images/prog-software.jpg",
+    finder: "/images/finder-software.jpg",
     award: "L4–5 · BSc top-up",
     text: "Project-based learning in building, testing and shipping software, with direct routes into employment.",
     cat: "tech",
@@ -518,7 +527,8 @@ export const programmes: {
   },
   {
     title: "Digital Marketing & Business Technology",
-    image: "/images/prog-marketing.jpg",
+    image: "/images/social-content.jpg",
+    finder: "/images/finder-marketing.jpg",
     award: "BA/BSc pathway · Diploma",
     text: "Where marketing meets technology: analytics, platforms, content and growth for the digital economy.",
     cat: "business",
@@ -527,6 +537,8 @@ export const programmes: {
   {
     title: "Business Information Systems",
     image: "/images/prog-bis.jpg",
+    finder: "/images/finder-bis.jpg",
+    at: "46% 50%",
     award: "L4–5 · Top-up",
     text: "The bridge between business and technology: systems, data and digital transformation.",
     cat: "business",
@@ -534,7 +546,8 @@ export const programmes: {
   },
   {
     title: "Games & Interactive Technology",
-    image: "/images/prog-games.jpg",
+    image: "/images/game-3d-design.jpg",
+    finder: "/images/finder-games.jpg",
     award: "Diploma · Top-up route",
     text: "Game design, interactive media and creative technology for the next generation of digital creators.",
     cat: "tech",
@@ -543,6 +556,7 @@ export const programmes: {
   {
     title: "Foundation in Technology & Innovation",
     image: "/images/prog-foundation.jpg",
+    finder: "/images/finder-foundation.jpg",
     award: "Pre-degree · Foundation year",
     text: "Academic preparation for students who need extra support before starting Level 4 study.",
     cat: "foundation",
@@ -574,9 +588,9 @@ export const experience = [
   {
     title: "Get support",
     points: ["Personal tutoring, attendance support and early intervention", "Academic English support and progression readiness checks"],
-    image: "/images/life-support.jpg",
-    alt: "Students working together at a library table",
-    focus: "40% 70%",
+    image: "/images/peer-support.jpg",
+    alt: "Two students reading through a book together",
+    focus: "50% 50%",
   },
   {
     title: "Build skills",
@@ -588,24 +602,25 @@ export const experience = [
   {
     title: "Meet employers",
     points: ["Employer links and internships", "The annual DITI technology conference"],
-    image: "/images/life-industry.jpg",
-    alt: "A speaker giving a talk to a group in a modern workspace",
-    focus: "28% 50%",
+    image: "/images/employer-handshake.jpg",
+    alt: "A handshake across a desk",
+    focus: "52% 50%",
   },
   {
     title: "Launch your career",
     points: ["Career planning and a dedicated student career centre", "UK progression webinars with university representatives"],
-    image: "/images/career.jpg",
-    alt: "Two colleagues celebrating at work with a high five",
-    focus: "76% 50%",
+    image: "/images/career-developer.jpg",
+    alt: "A smiling developer at his desk",
+    focus: "72% 50%",
   },
 ];
 
-export const audiences = [
-  { title: "School leavers", image: "/images/who-school.jpg", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
-  { title: "Families", image: "/images/who-families.jpg", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
-  { title: "Future technologists", image: "/images/who-tech.jpg", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
-  { title: "Professionals", image: "/images/who-pro.jpg", text: "Working professionals seeking degree progression or technology upskilling." },
+/** `at`: point of the photo to keep in view, so the text card stays clear of the face on large screens */
+export const audiences: { title: string; image: string; at?: string; text: string }[] = [
+  { title: "School leavers", image: "/images/student-books-campus.jpg", text: "HSC, A-Level, English-medium, English-version and diploma students seeking a UK degree route." },
+  { title: "Families", image: "/images/family-together.jpg", text: "Parents looking for an affordable 2+1 UK degree pathway with transparent fees and strong support." },
+  { title: "Future technologists", image: "/images/student-laptop.jpg", text: "Students passionate about computing, AI, cyber security, software, data and digital careers." },
+  { title: "Professionals", image: "/images/professional-reading.jpg", at: "50% 95%", text: "Working professionals seeking degree progression or technology upskilling." },
   { title: "International students", image: "/images/who-intl.jpg", text: "Students from Nepal, Sri Lanka, Nigeria, Pakistan, Palestine and beyond, studying in Dhaka before UK progression." },
 ];
 
@@ -613,9 +628,9 @@ export const campusAreas = ["Banani", "Gulshan-1 edge", "Mohakhali"];
 
 /* Figures are the planned range until the campus is confirmed */
 export const facilities = [
-  { name: "Classrooms", value: "5–7", text: "25–35 seats", image: "/images/prog-foundation.jpg", alt: "Students in a classroom", at: "60% 40%" },
-  { name: "Computer labs", value: "1–2", text: "25–35 PCs in each lab", image: "/images/campus-lab.jpg", alt: "Student working in a technology lab", at: "70% 40%" },
-  { name: "Advice rooms", value: "3–5", text: "For counselling and admissions", image: "/images/who-families.jpg", alt: "Family looking at a laptop together", at: "50% 40%" },
+  { name: "Classrooms", value: "5–7", text: "25–35 seats", image: "/images/classroom.jpg", alt: "A classroom set out for a small group", at: "50% 50%" },
+  { name: "Computer labs", value: "1–2", text: "25–35 PCs in each lab", image: "/images/lab-mentor.jpg", alt: "A teacher helping a student in a computer lab", at: "60% 40%" },
+  { name: "Advice rooms", value: "3–5", text: "For counselling and admissions", image: "/images/advice-desk.jpg", alt: "Two people going through forms at a desk", at: "50% 50%" },
   { name: "Study centre", value: "6,000–8,000", text: "Square feet", image: "/images/campus-library.jpg", alt: "Student walking through a library", at: "50% 50%" },
 ];
 
@@ -651,10 +666,10 @@ export const admissionSteps = [
 ];
 
 export const events = [
-  { title: "Parent information evenings", image: "/images/event-parents.jpg", text: "Everything families need to know about affordable UK degree pathways." },
-  { title: "Free technology workshops", image: "/images/event-workshop.jpg", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
-  { title: "UK progression webinars", image: "/images/event-webinar.jpg", text: "Hear about top-up progression from university and academic representatives." },
-  { title: "School & college visits", image: "/images/event-visits.jpg", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
+  { title: "Parent information evenings", image: "/images/parents-evening.jpg", text: "Everything families need to know about affordable UK degree pathways." },
+  { title: "Free technology workshops", image: "/images/workshop-robotics.jpg", text: "Hands-on sessions in AI, cyber security, coding and digital marketing." },
+  { title: "UK progression webinars", image: "/images/webinar-laptop.jpg", text: "Hear about top-up progression from university and academic representatives." },
+  { title: "School & college visits", image: "/images/student-campus-bench.jpg", text: "We visit colleges across Dhaka, Chattogram, Sylhet and Khulna." },
 ];
 
 export const faqs = [
@@ -704,25 +719,25 @@ export const interests: { id: string; label: string; image: string; scores: Reco
   {
     id: "protect",
     label: "Protecting systems & data",
-    image: "/images/like-protect.jpg",
+    image: "/images/padlock-keyboard.jpg",
     scores: { "Cyber Security": 3, "Computing & Information Technology": 1, "Business Information Systems": 1 },
   },
   {
     id: "data",
     label: "Data, AI & machine learning",
-    image: "/images/like-data.jpg",
+    image: "/images/ai-assistant.jpg",
     scores: { "Artificial Intelligence & Data Science": 3, "Business Information Systems": 1, "Computing & Information Technology": 1 },
   },
   {
     id: "create",
     label: "Games & creative tech",
-    image: "/images/like-create.jpg",
+    image: "/images/game-controller.jpg",
     scores: { "Games & Interactive Technology": 3, "Software Engineering": 1, "Digital Marketing & Business Technology": 1 },
   },
   {
     id: "business",
     label: "Business, marketing & growth",
-    image: "/images/like-growth.jpg",
+    image: "/images/prog-marketing.jpg",
     scores: { "Digital Marketing & Business Technology": 3, "Business Information Systems": 2 },
   },
   {

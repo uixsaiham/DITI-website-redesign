@@ -1,22 +1,23 @@
 import Image from "next/image";
 
+/* These photos appear nowhere else on the page */
 const rowA = [
-  { src: "/images/life-together.jpg", label: "Study together" },
-  { src: "/images/prog-cyber-servers.jpg", label: "Cyber security" },
-  { src: "/images/event-workshop.jpg", label: "Tech workshops" },
-  { src: "/images/dhaka-skyline.jpg", label: "Dhaka" },
-  { src: "/images/prog-games.jpg", label: "Games & interactive" },
-  { src: "/images/campus-studio.jpg", label: "Study spaces" },
-  { src: "/images/who-intl.jpg", label: "International community" },
+  { src: "/images/snap-student-life.jpg", label: "Student life" },
+  { src: "/images/snap-cyber.jpg", label: "Cyber security" },
+  { src: "/images/snap-coding-pair.jpg", label: "Tech workshops" },
+  { src: "/images/snap-dhaka.jpg", label: "Dhaka" },
+  { src: "/images/snap-games.jpg", label: "Games & interactive" },
+  { src: "/images/snap-study-space.jpg", label: "Study spaces" },
+  { src: "/images/snap-international.jpg", label: "International community" },
 ];
 const rowB = [
-  { src: "/images/life-graduate.jpg", label: "Graduation" },
-  { src: "/images/prog-software.jpg", label: "Software engineering" },
-  { src: "/images/uk-london.jpg", label: "UK top-up year" },
-  { src: "/images/life-industry.jpg", label: "Industry talks" },
-  { src: "/images/prog-ai-lab.jpg", label: "AI & data" },
-  { src: "/images/campus-library.jpg", label: "Library" },
-  { src: "/images/event-parents.jpg", label: "Parent evenings" },
+  { src: "/images/snap-graduate.jpg", label: "Graduation" },
+  { src: "/images/snap-software.jpg", label: "Software engineering" },
+  { src: "/images/snap-uk-street.jpg", label: "UK top-up year" },
+  { src: "/images/snap-speaker.jpg", label: "Industry talks" },
+  { src: "/images/snap-robot.jpg", label: "AI & data" },
+  { src: "/images/snap-library.jpg", label: "Library" },
+  { src: "/images/snap-family.jpg", label: "Families" },
 ];
 
 function Row({ items, reverse = false }: { items: typeof rowA; reverse?: boolean }) {

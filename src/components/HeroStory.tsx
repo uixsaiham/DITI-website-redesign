@@ -8,14 +8,14 @@ import PixelWindow, { type WindowPhoto } from "./PixelWindow";
 
 /** One background photo per year of the journey. */
 const chapterPhotos = [
-  { src: "/images/who-intl.jpg", alt: "Students talking together in a lecture hall", place: "Dhaka" },
-  { src: "/images/event-workshop.jpg", alt: "Students working on code together at a computer", place: "Dhaka" },
-  { src: "/images/uk-london.jpg", alt: "Aerial view of London and the River Thames", place: "UK" },
+  { src: "/images/hero-dhaka-avenue.jpg", alt: "Dhaka avenue with office towers and traffic", place: "Dhaka" },
+  { src: "/images/hero-dhaka-city-lights.jpg", alt: "Busy Dhaka road between buildings at night", place: "Dhaka" },
+  { src: "/images/hero-london-skyline.jpg", alt: "City of London skyline from the Thames", place: "UK" },
 ];
 /** The city seen through the pixel mark each year */
 const windowPhotos: WindowPhoto[] = [
-  { src: "/images/dhaka-skyline.jpg", x: 0.75, y: 1, zoom: 1.5 },
-  { src: "/images/dhaka-river.jpg", x: 0.55, y: 0.7, zoom: 1.15 },
+  { src: "/images/hero-dhaka-footbridge.jpg", x: 0.5, y: 0.3, zoom: 1 },
+  { src: "/images/hero-dhaka-golden-hour.jpg", x: 0.5, y: 0.5, zoom: 1 },
   { src: "/images/uk-westminster.jpg", x: 0.5, y: 0.5, zoom: 1 },
 ];
 

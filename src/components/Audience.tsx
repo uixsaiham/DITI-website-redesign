@@ -57,7 +57,7 @@ export default function Audience() {
         <div className="who-stage" data-anim="zoom" style={{ ["--w" as string]: active }} aria-hidden="true">
           {audiences.map((x, i) => (
             <div key={x.title} className={`ws-photo ${i === active ? "on" : ""}`}>
-              <Image src={x.image} alt="" fill sizes="(max-width: 1000px) 100vw, 600px" priority={false} />
+              <Image src={x.image} alt="" fill sizes="(max-width: 1000px) 100vw, 600px" priority={false} style={{ objectPosition: x.at }} />
             </div>
           ))}
           <span className="ws-shade" />
@@ -83,7 +83,7 @@ export default function Audience() {
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
               >
-                <Image src={x.image} alt="" fill sizes="56px" />
+                <Icon name={icons[i]} />
               </button>
             ))}
           </div>

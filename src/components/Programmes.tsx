@@ -95,7 +95,7 @@ export default function Programmes() {
 
           <aside className="match" aria-label="Your best match">
             <div className="match-photo">
-              <Image key={best.image} src={best.image} alt="" fill sizes="(max-width: 1000px) 100vw, 360px" />
+              <Image key={best.finder} src={best.finder} alt="" fill sizes="(max-width: 1000px) 100vw, 360px" />
               <span className="match-flag">{finderOn ? "Your best match" : "Most popular"}</span>
             </div>
             <div className="match-body">
@@ -152,7 +152,7 @@ export default function Programmes() {
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="prog-top">
-                <Image className="prog-photo" src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 600px" />
+                <Image className="prog-photo" src={p.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 600px" style={{ objectPosition: p.at }} />
                 <span className="prog-shade" aria-hidden="true" />
                 <span className="prog-icon">
                   <Icon name={p.icon} />

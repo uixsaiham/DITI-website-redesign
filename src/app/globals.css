@@ -480,8 +480,8 @@ h2, .rt-title { text-wrap: balance; }
 .rt-c { --step: var(--charcoal-2); --rt-ink: var(--white); }
 .rt-photo { position: relative; height: clamp(300px, 30vw, 460px); overflow: hidden; }
 .rt-photo img { object-fit: cover; transition: transform .9s var(--ease); }
-.rt-a img { object-position: 62% 40%; }
-.rt-b img { object-position: 88% 100%; }
+.rt-a img { object-position: 50% 40%; }
+.rt-b img { object-position: 50% 45%; }
 .step-edge { position: absolute; left: 0; bottom: -1px; width: 100%; min-width: 960px; height: 96px; fill: var(--step); overflow: visible; transition: transform .6s var(--ease); }
 /* hover: the photo moves closer and the pixel edge rises by one square */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -731,7 +731,7 @@ h2, .rt-title { text-wrap: balance; }
 .apply { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
 .apply-side { display: flex; flex-direction: column; background: var(--brand); color: var(--white); }
 .apply-photo { position: relative; flex: 1; min-height: 340px; overflow: hidden; }
-.apply-photo img { object-fit: cover; object-position: 50% 22%; }
+.apply-photo img { object-fit: cover; object-position: 50% 60%; }
 .apply-photo svg { position: absolute; left: 0; bottom: -1px; width: 100%; min-width: 1120px; height: 112px; fill: var(--brand); }
 /* 600px is half of the page's content width, so the copy lines up with the sections above */
 .apply-copy { padding: 36px 64px 72px max(20px, calc(100% - 600px)); }
@@ -981,7 +981,7 @@ h2, .rt-title { text-wrap: balance; }
 .hj-3 { --step: var(--brand); --hj-ink: var(--white); }
 .hj-photo { position: relative; overflow: hidden; }
 .hj-photo img { object-fit: cover; transition: transform 1.2s var(--ease); }
-.hj-1 img { object-position: 88% 100%; }
+.hj-1 img { object-position: 50% 70%; }
 .hj-card:is(.is-active, :hover) .hj-photo img { transform: scale(1.07); }
 .step-seam { position: absolute; top: 0; right: -1px; width: 112px; height: 672px; fill: var(--step); }
 .hj-text { position: relative; margin-left: -1px; background: var(--step); display: flex; flex-direction: column; padding: clamp(20px, 4vh, 40px) clamp(24px, 3vw, 44px); }
@@ -1239,7 +1239,7 @@ h2, .rt-title { text-wrap: balance; }
 /* ---------- UK band: full-bleed photo + gold editorial block (SOAS) ---------- */
 .uk-band { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; background: var(--charcoal); }
 .uk-photo { position: absolute; inset: 0; }
-.uk-photo img { object-fit: cover; }
+.uk-photo img { object-fit: cover; object-position: 62% 60%; }
 .uk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,13,16,.4), rgba(11,13,16,0) 65%); }
 .uk-inner { position: relative; padding-block: 90px; }
 .uk-block { position: relative; overflow: hidden; max-width: 540px; background: var(--brand); color: var(--white); border-radius: var(--radius); padding: clamp(30px, 4vw, 50px); box-shadow: var(--shadow-lg); }
@@ -1334,7 +1334,8 @@ h2, .rt-title { text-wrap: balance; }
 .ws-card { z-index: 2; background: rgba(11,13,16,.45); }
 .ws-thumbs { position: absolute; left: 28px; bottom: 24px; z-index: 2; display: flex; gap: 10px; }
 .ws-thumb { position: relative; width: 52px; height: 52px; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid rgba(255,255,255,.35); background: var(--charcoal); opacity: .6; transition: opacity .3s, border-color .3s; }
-.ws-thumb img { object-fit: cover; }
+.ws-thumb { display: grid; place-items: center; color: var(--white); }
+.ws-thumb .i { width: 20px; height: 20px; }
 .ws-thumb:hover { opacity: 1; }
 .ws-thumb.on { opacity: 1; width: 84px; border-radius: 999px; border-color: var(--brand-light); }
 
@@ -1360,7 +1361,8 @@ h2, .rt-title { text-wrap: balance; }
 .ribbon-head { text-align: center; margin-bottom: var(--head-gap, 48px); }
 .ribbon-head .kicker { justify-content: center; }
 .ribbon-head h2 { font-size: var(--h2); margin: 0; }
-.ribbon-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* one set of photos is about 2,300px wide, so at this width no photo is on screen twice */
+.ribbon-row { max-width: 1920px; margin-inline: auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ribbon-row + .ribbon-row { margin-top: 16px; }
 .ribbon-track { display: flex; gap: 16px; padding-right: 16px; width: max-content; animation: ribbon 70s linear infinite; }
 .ribbon-row.rev .ribbon-track { animation-direction: reverse; animation-duration: 80s; }
@@ -1391,6 +1393,7 @@ h2, .rt-title { text-wrap: balance; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ribbon-track { animation: none; }
+  .ribbon-item[aria-hidden] { display: none; }
   .ribbon-row { overflow-x: auto; }
   .uk-photo img { animation: none; translate: none; }
   .ws-photo { transition: opacity .3s; scale: 1; }
@@ -1406,6 +1409,8 @@ h2, .rt-title { text-wrap: balance; }
 .wj-stage img { object-fit: cover; }
 .wj-uk { position: absolute; inset: 0 0 0 38%; }
 .wj-uk img { object-position: 66% 40%; }
+@media (max-width: 1000px) { .wj-uk img { object-position: 44% 40%; } }
+@media (max-width: 700px) { .wj-uk img { object-position: 33% 40%; } } /* keeps the bridge tower in the UK part */
 .wj-dhaka { position: absolute; inset: 0; clip-path: polygon(0 0, calc(var(--split) + 3%) 0, calc(var(--split) - 3%) 100%, 0 100%); }
 .wj-dhaka img { object-position: 50% 78%; }
 .wj-shade { position: absolute; inset: 0; background: radial-gradient(60% 75% at 0% 100%, rgba(11,13,16,.78), transparent), linear-gradient(180deg, transparent 35%, rgba(11,13,16,.82)); }
@@ -1488,7 +1493,7 @@ h2, .rt-title { text-wrap: balance; }
 .why-card img { object-fit: cover; transition: scale .8s var(--ease); }
 .why-card:hover img { scale: 1.06; }
 .why-photo, .why-pixels { position: relative; height: 234px; margin: -24px -24px 22px; overflow: hidden; }
-.why-pixels img { object-position: 30% 50%; }
+.why-pixels img { object-position: 50% 52%; }
 /* the photo breaks into squares, like the DITI logo; the pattern repeats to any width */
 .why-pixels::after {
   content: ""; position: absolute; inset: auto 0 -1px; height: 72px; background: var(--tint);

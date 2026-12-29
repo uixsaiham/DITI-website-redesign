@@ -9,11 +9,11 @@ type Cat = (typeof programmeFilters)[number]["id"];
 
 /** Photo shown beside the cursor while hovering a subject pill. */
 const pillPhotos: Record<Cat, string> = {
-  all: "/images/life-together.jpg",
-  tech: "/images/prog-computing.jpg",
-  data: "/images/prog-ai-lab.jpg",
-  business: "/images/prog-marketing.jpg",
-  foundation: "/images/prog-foundation.jpg",
+  all: "/images/students-park.jpg",
+  tech: "/images/coder-night.jpg",
+  data: "/images/robot-testing.jpg",
+  business: "/images/phone-feed.jpg",
+  foundation: "/images/study-notes.jpg",
 };
 
 /** Preselect a category in the Programmes grid, then scroll to it. */

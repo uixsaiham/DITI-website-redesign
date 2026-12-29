@@ -58,7 +58,7 @@ export default function Statement() {
 
         <aside className="statement-side" data-anim="fade-up">
           <div className="st-fan" aria-hidden="true">
-            {["/images/life-together.jpg", "/images/campus-lab.jpg", "/images/life-graduate.jpg"].map((src, i) => (
+            {["/images/student-portrait.jpg", "/images/students-laptop-pair.jpg", "/images/cap-in-the-sky.jpg"].map((src, i) => (
               <span key={src} className={`st-fan-card f${i}`}>
                 <Image src={src} alt="" fill sizes="180px" />
               </span>

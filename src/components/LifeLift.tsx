@@ -7,36 +7,36 @@ import Icon from "./Icon";
 /** `focus`: the point of the photo to keep in view (0 to 1) and how far to zoom in. */
 const stories = [
   {
-    img: "/images/life-together.jpg",
-    alt: "Three students laughing together around a laptop",
+    img: "/images/students-friends.jpg",
+    alt: "Four friends smiling together on campus",
     title: "Learn together",
     text: "Group projects, shared study spaces and a community built around technology.",
     href: "#experience",
     focus: { x: 0.5, y: 0.3, zoom: 1 },
   },
   {
-    img: "/images/life-industry.jpg",
-    alt: "A speaker giving a talk to a group in a modern workspace",
+    img: "/images/speaker-audience.jpg",
+    alt: "A speaker with a microphone talking to a full room",
     title: "Meet the industry",
     text: "Employer talks, career events and live projects with technology companies.",
     href: "#experience",
-    focus: { x: 0.5, y: 0.6, zoom: 1 },
+    focus: { x: 0.5, y: 0.25, zoom: 1 },
   },
   {
-    img: "/images/life-support.jpg",
-    alt: "Students working together in a library",
+    img: "/images/tutor-support.jpg",
+    alt: "A tutor helping a student with her work",
     title: "Support at every step",
     text: "Academic guidance from your first class to graduation day.",
     href: "#admissions",
-    focus: { x: 0.5, y: 0.75, zoom: 1 },
+    focus: { x: 0.5, y: 0.3, zoom: 1 },
   },
   {
-    img: "/images/uk-london.jpg",
-    alt: "The River Thames and Tower Bridge in London from above",
+    img: "/images/caps-raised.jpg",
+    alt: "Hands raising graduation caps together",
     title: "Graduate with a UK award",
     text: "Top up to a UK Bachelor's in your final year, subject to partner approval.",
     href: "#pathway",
-    focus: { x: 0.5, y: 0.8, zoom: 1 },
+    focus: { x: 0.5, y: 0.5, zoom: 1 },
   },
 ];
 

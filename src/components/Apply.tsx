@@ -179,7 +179,7 @@ export default function Apply() {
     <section className="apply" id="apply">
       <div className="apply-side">
         <div className="apply-photo">
-          <Image src="/images/prog-foundation.jpg" alt="Students in class, one standing with her books and bag" fill sizes="(max-width: 1000px) 100vw, 50vw" />
+          <Image src="/images/students-study-table.jpg" alt="South Asian students laughing together around a study table" fill sizes="(max-width: 1000px) 100vw, 50vw" />
           <svg viewBox="0 0 40 4" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
             {EDGE.map((h, x) => (
               <rect key={x} x={x - 0.02} y={4 - h} width={1.04} height={h + 0.1} />

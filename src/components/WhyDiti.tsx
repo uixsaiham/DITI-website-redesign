@@ -32,7 +32,7 @@ export default function WhyDiti() {
 
           <article className="why-card why-career" data-anim="fade-up" data-delay="200">
             <div className="why-pixels">
-              <Image src="/images/life-industry.jpg" alt="A speaker talking to a group in a modern workspace" fill sizes="(max-width: 640px) 100vw, 420px" />
+              <Image src="/images/student-smiling-laptop.jpg" alt="A smiling student at her laptop" fill sizes="(max-width: 640px) 100vw, 420px" />
             </div>
             <h3>Career-ready</h3>
             <p>Employer links, internships, live technology projects and career events.</p>

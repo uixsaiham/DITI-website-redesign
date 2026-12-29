@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
 
 /** The DITI mark on a grid: two rising bars, a solid D and loose squares drifting off its top-left corner. */
@@ -32,6 +32,12 @@ loose.forEach(([x, y, paint]) => cells.push({ x, y, paint, dx: 0, dy: 0 }));
 
 /** x and y: which part of the photo to show, 0 to 1. zoom: 1 fits the photo to the mark. */
 export type WindowPhoto = { src: string; x: number; y: number; zoom: number };
+
+/**
+ * One fixed file per photo, with no srcset: browsers scale the reported size of a srcset photo,
+ * which would make the canvas crop it differently on each screen.
+ */
+const file = (src: string) => getImageProps({ src, alt: "", width: 600, height: 400 }).props.src;
 
 const FLIP = 420; // one square turning over
 const SWEEP = 620; // the wave crossing the whole mark
@@ -154,17 +160,13 @@ export default function PixelWindow({ photos, active }: { photos: WindowPhoto[];
   return (
     <div className="pw" aria-hidden="true">
       {photos.map((p, i) => (
-        <Image
+        <img
           key={p.src}
           ref={(n) => {
             imgs.current[i] = n;
           }}
-          src={p.src}
+          src={file(p.src)}
           alt=""
-          width={1200}
-          height={800}
-          loading="eager"
-          sizes="(max-width: 1000px) 640px, 900px"
         />
       ))}
       <canvas ref={canvas} />

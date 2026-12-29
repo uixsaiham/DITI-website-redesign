@@ -4,9 +4,9 @@ import { StepEdge } from "./Steps";
 
 /* One photo and one stepped edge per group, in the same order as `quality` */
 const looks = [
-  { src: "/images/prog-bis.jpg", alt: "Team in a meeting, planning with notes on a wall", at: "55% 40%", edge: "4332211100110001001100011000110010001100" },
-  { src: "/images/who-school.jpg", alt: "Smiling student with a backpack and notebook", at: "50% 24%", edge: "0011000110001001100011001000110011122334" },
-  { src: "/images/like-foundation.jpg", alt: "Hand writing notes on paper at a desk", at: "45% 55%", edge: "1001100011000110112233433221100110001001" },
+  { src: "/images/boardroom.jpg", alt: "A board meeting around a long table", at: "50% 85%", edge: "4332211100110001001100011000110010001100" },
+  { src: "/images/students-reading.jpg", alt: "Two students with backpacks reading together", at: "72% 40%", edge: "0011000110001001100011001000110011122334" },
+  { src: "/images/policy-document.jpg", alt: "A printed policy in a ring folder with a pen", at: "50% 45%", edge: "1001100011000110112233433221100110001001" },
 ];
 
 /** Three joined panels: a photo stepping down into flat colour, then the group with all five points. */

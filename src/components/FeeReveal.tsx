@@ -91,7 +91,7 @@ export default function FeeReveal() {
     <div className="fr" data-anim="fade-up">
       <div className="fr-main">
         <div className="fr-stage" ref={root}>
-          <Image src="/images/life-graduate.jpg" alt="Graduates throwing their caps in the air" fill sizes="(max-width: 1000px) 100vw, 760px" />
+          <Image src="/images/graduates-caps.jpg" alt="Graduates raising their caps" fill sizes="(max-width: 1000px) 100vw, 760px" />
           <svg viewBox={`0 0 ${COLS} ${ROWS}`} preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden="true">
             {squares.map((s, i) => {
               const front = i - cleared;

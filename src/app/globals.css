@@ -163,7 +163,7 @@
 .header-inner { height: var(--header-h); display: flex; align-items: center; }
 /* Solid white logo block; its right edge breaks into pixels. "Apply now" mirrors it on the other side. */
 .bar-logo { position: relative; align-self: stretch; display: flex; align-items: center; padding: 0 18px 0 28px; background: var(--white); }
-.brand .logo { width: 65px; height: 60px; }
+.brand .logo { width: 56px; height: 65px; }
 .bar-logo .brand-sub { color: var(--charcoal); }
 .main-nav { flex: 1; align-self: stretch; display: flex; align-items: stretch; }
 .nav-list { flex: 1; list-style: none; display: flex; justify-content: center; gap: clamp(0px, 1.2vw, 22px); padding: 0 0 0 56px; margin: 0; }
@@ -200,10 +200,18 @@
 
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; position: relative; z-index: 2; }
 .logo { flex: none; }
-/* Living logo: each square shrinks and grows back in turn, then the mark rests until the next wave */
-.logo rect { transform-box: fill-box; transform-origin: center; animation: logo-wave 5.5s ease-in-out infinite; }
-@keyframes logo-wave { 0%, 20%, 100% { transform: scale(1); } 10% { transform: scale(.3); } }
-@media (prefers-reduced-motion: reduce) { .logo rect { animation: none; } }
+/* The logo builds once when the page opens: the bars and letters fill upwards, then the D is drawn along its curve.
+   After that only the loose squares move, in a slow ripple. Shapes are never stretched. */
+.logo-bar { animation: logo-fill .55s var(--ease) .1s backwards; }
+.logo-bar:nth-of-type(2) { animation-delay: .22s; }
+.logo-bar:nth-of-type(3) { animation-delay: .34s; }
+.logo-bar:nth-of-type(4) { animation-delay: .46s; }
+.logo-sweep { fill: none; stroke: #fff; stroke-width: 10; stroke-dasharray: 1 1; animation: logo-draw .9s ease-in-out .5s backwards; }
+.logo rect { transform-box: fill-box; transform-origin: center; animation: logo-square 5s ease-in-out infinite backwards; }
+@keyframes logo-fill { from { clip-path: inset(100% 0 0) fill-box; } to { clip-path: inset(0) fill-box; } }
+@keyframes logo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-square { 0%, 100% { transform: scale(0); } 7%, 93% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .logo-bar, .logo-sweep, .logo rect { animation: none; } }
 .logo-ink { fill: var(--charcoal); }
 .logo-accent { fill: var(--brand); }
 .brand-light .logo-ink { fill: var(--white); }
@@ -885,7 +893,7 @@ h2, .rt-title { text-wrap: balance; }
   .drawer-search { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .95rem; cursor: pointer; text-align: left; }
   .drawer-search .i { width: 18px; height: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; flex: none; }
   .header-inner { justify-content: space-between; padding: 0 20px 0 0; }
-  .bar-logo .brand .logo { width: 52px; height: 48px; }
+  .bar-logo .brand .logo { width: 45px; height: 52px; }
   .nav-trigger.active::before { display: none; }
   .nav-list { flex: none; justify-content: flex-start; flex-direction: column; padding: 0; gap: 0; }
   .nav-item { display: block; border-bottom: 1px solid var(--line); }

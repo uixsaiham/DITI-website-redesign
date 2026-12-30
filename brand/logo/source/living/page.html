@@ -7,14 +7,17 @@ h1{font-size:36px;letter-spacing:-.02em}.lead{color:#555C68;max-width:660px;marg
 .g{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.c{background:#F5F6F8;display:flex;align-items:center;justify-content:center;gap:28px;padding:32px;min-height:210px;overflow:hidden}
 .k{background:#1B1517;color:#fff}.r{background:#B0122E;color:#fff}.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}
 svg{display:block;width:100%;height:auto}.c>div{flex:none;max-width:100%}.col{flex-direction:column}.hero{min-height:430px}
-.b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}button{font:600 15px Sora,sans-serif;padding:11px 18px;border:0;background:#30272A;color:#fff;cursor:pointer}button:hover{background:#fff;color:#1B1517}button[aria-pressed=true]{background:#B0122E;color:#fff}button:focus-visible,input:focus-visible{outline:3px solid #FF8088;outline-offset:2px}
-input{font:600 20px Sora,sans-serif;padding:12px 16px;width:260px;border:2px solid #1B1517;background:#fff;color:#1B1517}label{font-weight:600}
+.b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}button{font:600 15px Sora,sans-serif;padding:11px 18px;border:0;background:#30272A;color:#fff;cursor:pointer}button:hover{background:#fff;color:#1B1517}button[aria-pressed=true]{background:#B0122E;color:#fff}button:focus-visible{outline:3px solid #FF8088;outline-offset:2px}
 .bar{padding:0;justify-content:flex-start;min-height:84px;height:84px;background:#0F0B0C;color:#fff;font-weight:600;font-size:17px;gap:44px}.bar .w{background:#fff;height:84px;display:flex;align-items:center;padding:0 30px}.bar b{margin-left:auto;background:#B0122E;height:84px;display:flex;align-items:center;padding:0 36px}
-.card{width:320px;height:200px;background:#fff;color:#1B1517;padding:20px;display:flex;justify-content:space-between}.card small{color:#555C68;display:block}.card strong{font-size:19px;display:block;margin-top:58px;overflow-wrap:anywhere;max-width:180px;line-height:1.2}
 .poster{align-items:flex-end;justify-content:space-between;min-height:330px;position:relative}.poster p{font-size:30px;font-weight:700;line-height:1.15;max-width:300px;position:relative}.poster .big{position:absolute;right:-60px;top:-40px;width:430px}
-@media(max-width:820px){.s8,.s6,.s4,.s3{grid-column:span 12}.h{grid-template-columns:1fr;gap:8px}.bar span{display:none}main{padding:32px 16px}.hero{min-height:300px}}
+.all{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:64px}.all a{color:inherit;text-decoration:none;font-weight:600;font-size:14px;line-height:1.3}.all a>div{background:#F5F6F8;height:112px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}.all a>div svg{width:auto;height:62px;max-width:80%}.all a:hover>div{background:#F6DDE1}.all a:focus-visible{outline:3px solid #B0122E;outline-offset:3px}
+.said{font-weight:600;font-size:18px;text-align:center;max-width:560px;min-height:56px}
+.poster .whole{width:auto;right:48px;top:36px;height:258px}.poster .whole svg{height:100%;width:auto}.turn{transition:transform .8s cubic-bezier(.6,0,.2,1)}@media(prefers-reduced-motion:reduce){.turn{transition:none}}
+@media(max-width:1100px){.all{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.s8,.s6,.s4,.s3{grid-column:span 12}.h{grid-template-columns:1fr;gap:8px}.bar span{display:none}main{padding:32px 16px}.poster{flex-direction:column-reverse;align-items:flex-start}.poster .big,.poster .whole{position:static!important;height:auto;width:170px!important}.poster .whole svg{width:100%;height:auto}.hero{min-height:300px}}
 </style><main>
-<h1>DITI living logos</h1><p class="lead">Three logos that do something: one reacts, one grows and one carries a message. All use the DITI square, charcoal and crimson, like the photo window in the website hero.</p>
+<h1>DITI living logos</h1><p class="lead">Seven logos that each carry a meaning, chosen from the wider set. All of them use only charcoal and crimson. Choose one to jump to it.</p>
+<nav class="all" id="all" aria-label="All living logos"></nav>
 
 <section id="a"><div class="h"><h2>A. Living D</h2><p>Small sparks at the bottom left grow into a solid D: a beginner becoming a graduate. The squares are alive, so every programme gets its own pattern while the D stays the same. The last I in the name is built from the same squares.</p></div><div class="g">
 <div class="c k s12 hero col"><div id="aLive" style="width:270px"></div><div class="b" id="aBtn" role="group" aria-label="Programme pattern"><button data-k="base" aria-pressed="true">DITI</button><button data-k="ai" aria-pressed="false">AI &amp; data</button><button data-k="cyber" aria-pressed="false">Cyber Security</button><button data-k="games" aria-pressed="false">Games</button><button data-k="data" aria-pressed="false">Business IT</button></div></div>
@@ -28,31 +31,66 @@ input{font:600 20px Sora,sans-serif;padding:12px 16px;width:260px;border:2px sol
 <div class="c s4" id="bIcons"></div><div class="c r s8"><div id="bWide" style="width:100%"></div></div>
 <div class="c bar s12"><div class="w"><div data-l="B" data-p="light" style="width:260px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
 
-<section id="c"><div class="h"><h2>C. DITI in code</h2><p>The symbol spells DITI in real computer code. Each column is one letter in ASCII: a large square is 1, a small square is 0. Any word can be written the same way, so every student can have their own version.</p></div><div class="g">
-<div class="c k s6 hero"><div id="cLive" style="width:190px"></div></div>
-<div class="c s6 hero col"><div><label for="nm">Type a name</label><br><input id="nm" maxlength="10" value="Student" autocomplete="off"></div><div class="card" style="border-top:8px solid #B0122E"><div><div id="cWord" style="width:92px"></div><strong id="cName"></strong><small>Example student card</small></div><div id="cCode" style="height:150px;display:flex;align-items:center"></div></div></div>
-<div class="c s6"><div data-l="C" data-p="light" style="width:400px"></div></div><div class="c k s6"><div data-l="C" data-p="dark" style="width:400px"></div></div>
-<div class="c s4" id="cIcons"></div><div class="c r poster s8"><p>If you can read this, you belong here.</p><div class="big" id="cBig" style="width:250px;right:40px;top:-50px"></div></div>
-<div class="c bar s12"><div class="w"><div data-l="C" data-p="light" style="width:210px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+<section id="g"><div class="h"><h2>G. Turning D</h2><p>One shape with three meanings. Upright, it is the letter D. Turned left, it is a gateway with a door: the way in. Turned right, it is a shield, like a university crest: the standard you leave with.</p></div><div class="g">
+<div class="c k s12 hero col"><div id="gLive" style="width:230px"></div><p class="said" id="gSay" aria-live="polite"></p><div class="b" id="gBtn" role="group" aria-label="Direction"><button data-k="0" aria-pressed="true">The letter</button><button data-k="-90" aria-pressed="false">The gateway</button><button data-k="90" aria-pressed="false">The shield</button></div></div>
+<div class="c s6"><div data-l="G" data-p="light" style="width:430px"></div></div><div class="c k s6"><div data-l="G" data-p="dark" style="width:430px"></div></div>
+<div class="c s4" id="gIcons"></div><div class="c r poster s8"><p>Turn up. Walk in. Stand out.</p><div class="big whole" id="gBig"></div></div>
+<div class="c bar s12"><div class="w"><div data-l="G" data-p="light" style="width:216px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+
+<section id="i"><div class="h"><h2>I. Hidden name</h2><p>The whole name is inside its first letter. Look again at the D: an I, a T and another I stand side by side to make it. Once you have seen it, you cannot miss it, and the first two also spell IT.</p></div><div class="g">
+<div class="c k s12 hero col"><div id="iLive" style="width:240px"></div><div class="b" id="iBtn" role="group" aria-label="Letter"><button data-k="0" aria-pressed="false">D</button><button data-k="1" aria-pressed="false">I</button><button data-k="2" aria-pressed="false">T</button><button data-k="3" aria-pressed="true">I</button></div></div>
+<div class="c s6"><div data-l="I" data-p="light" style="width:430px"></div></div><div class="c k s6"><div data-l="I" data-p="dark" style="width:430px"></div></div>
+<div class="c s4" id="iIcons"></div><div class="c r poster s8"><p>Look closer.</p><div class="big whole" id="iBig"></div></div>
+<div class="c bar s12"><div class="w"><div data-l="I" data-p="light" style="width:216px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+
+<section id="n"><div class="h"><h2>N. Open door</h2><p>A doorway is cut into the D, and its crimson door stands open. It says that a UK degree is open to students in Dhaka, close to home.</p></div><div class="g">
+<div class="c k s12 hero col"><div id="nLive" style="width:230px"></div><p class="said" id="nSay" data-said="A doorway" aria-live="polite" style="min-height:28px"></p><div class="b"><button id="nBtn" aria-pressed="false">Show what is hidden</button></div></div>
+<div class="c s6"><div data-l="N" data-p="light" style="width:430px"></div></div><div class="c k s6"><div data-l="N" data-p="dark" style="width:430px"></div></div>
+<div class="c s4" id="nIcons"></div><div class="c r poster s8"><p>Come on in.</p><div class="big whole" id="nBig"></div></div>
+<div class="c bar s12"><div class="w"><div data-l="N" data-p="light" style="width:216px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+
+<section id="s"><div class="h"><h2>S. Kite</h2><p>Every January, Old Dhaka fills the sky with paper kites for Shakrain. This kite climbs through the D, and its string stays tied to the corner where it started. Fly high, and stay connected to home.</p></div><div class="g">
+<div class="c k s12 hero col"><div id="sLive" style="width:220px"></div><p class="said" id="sSay" data-said="A Shakrain kite and its string" aria-live="polite" style="min-height:28px"></p><div class="b"><button id="sBtn" aria-pressed="false">Show what is hidden</button></div></div>
+<div class="c s6"><div data-l="S" data-p="light" style="width:430px"></div></div><div class="c k s6"><div data-l="S" data-p="dark" style="width:430px"></div></div>
+<div class="c s4" id="sIcons"></div><div class="c r poster s8"><p>Fly high. Stay connected.</p><div class="big whole" id="sBig"></div></div>
+<div class="c bar s12"><div class="w"><div data-l="S" data-p="light" style="width:216px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+
+<section id="v"><div class="h"><h2>V. Power on</h2><p>The symbol on every power button is a 1 and a 0: on and off, the start of all computing. Here the ring is a D and the line is an I, the first two letters of DITI. One press and things begin.</p></div><div class="g">
+<div class="c k s12 hero col"><div id="vLive" style="width:220px"></div><p class="said" id="vSay" data-said="A power symbol, made from D and I" aria-live="polite" style="min-height:28px"></p><div class="b"><button id="vBtn" aria-pressed="false">Show what is hidden</button></div></div>
+<div class="c s6"><div data-l="V" data-p="light" style="width:430px"></div></div><div class="c k s6"><div data-l="V" data-p="dark" style="width:430px"></div></div>
+<div class="c s4" id="vIcons"></div><div class="c r poster s8"><p>Switch on your future.</p><div class="big whole" id="vBig"></div></div>
+<div class="c bar s12"><div class="w"><div data-l="V" data-p="light" style="width:216px"></div></div><span>Study</span><span>Programmes</span><span>Fees</span><span>Campus</span><b>Apply now</b></div></div></section>
+
 </main><script>
 /*DRAW*/
 const $=q=>document.querySelector(q),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const L={A:lock(living(),wLiving(),N),B:lock(null,grow(9,.55),N),C:lock(code(),wCode(),N)};
+const L={A:lock(living(),wLiving(),N),B:lock(null,grow(9,.55),N),G:lock(turning(),wTurning(),N),I:lock(hidden(),wPlain(),N),N:lock(openDoor(),wPlain(),N),S:lock(kite(),wPlain(),N),V:lock(powerOn(),wPlain(),N)};
 document.querySelectorAll("[data-l]").forEach(e=>e.innerHTML=svg(L[e.dataset.l],e.dataset.p));
 const icons=(id,g,m)=>$(id).innerHTML=`<div style="width:92px">${svg(icon(g),"dark","#1B1517")}</div><div style="width:92px">${svg(icon(g),"white","#B0122E")}</div><div style="width:40px">${svg(m,"light")}</div><div style="width:20px">${svg(icon(g),"dark","#1B1517")}</div>`;
-icons("#aIcons",livingSmall(),living());icons("#bIcons",grow(3.6,1,false),grow(3.6,1,false));icons("#cIcons",code(),code());
-$("#aBig").innerHTML=svg(living(),"white");$("#cBig").innerHTML=svg(code(),"white");$("#bWide").innerHTML=svg(grow(48,.8),"white");$("#cWord").innerHTML=svg(wCode(),"light");
+icons("#aIcons",livingSmall(),living());icons("#bIcons",grow(3.6,1,false),grow(3.6,1,false));
+$("#aBig").innerHTML=svg(living(),"white");$("#bWide").innerHTML=svg(grow(48,.8),"white");
 const ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2,press=(g,b)=>document.querySelectorAll(g+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));
 let look="base",next=null,t0=0;$("#aBtn").onclick=e=>{const b=e.target.closest("button");if(!b)return;press("#aBtn",b);if(next)look=next;next=b.dataset.k;t0=performance.now();if(calm){look=next;next=null;$("#aLive").innerHTML=svg(living(null,look),"dark");}};
 const Y={1:[3,.33],2:[9,.55],3:[17,1]};let cur=[...Y[2]],from=cur,to=cur,b0=-1e9,year=2,auto=true;
 function go(y){year=y;from=[...cur];to=Y[y];b0=performance.now();press("#bBtn",$(`#bBtn [data-y="${y}"]`));if(calm){cur=[...to];drawB();}}
 $("#bBtn").onclick=e=>{const b=e.target.closest("button");if(b){auto=false;go(+b.dataset.y);}};
 const drawB=()=>{const g=grow(...cur);$("#bLive").innerHTML=`<div style="width:${g.w*11}px;max-width:100%">${svg(g,"dark")}</div>`;};
-$("#nm").oninput=()=>{const w=($("#nm").value.replace(/[^\x21-\x7e]/g,"")||"DITI").toUpperCase(),g=code(w);$("#cName").textContent=$("#nm").value||"DITI";$("#cCode").innerHTML=`<div style="width:${Math.min(110,g.w*18)}px">${svg(g,"light")}</div>`;};$("#nm").oninput();
-$("#aLive").innerHTML=svg(living(),"dark");drawB();$("#cLive").innerHTML=svg(code(),"dark");
-if(!calm){let last=performance.now();const seen={};const io=new IntersectionObserver(v=>v.forEach(x=>seen[x.target.id]=x.isIntersecting));["aLive","bLive","cLive"].forEach(i=>io.observe($("#"+i)));
+$("#aLive").innerHTML=svg(living(),"dark");drawB();
+if(!calm){let last=performance.now();const seen={};const io=new IntersectionObserver(v=>v.forEach(x=>seen[x.target.id]=x.isIntersecting));["aLive","bLive"].forEach(i=>io.observe($("#"+i)));
  (function f(now){ if(seen.aLive){let m=0;if(next){m=clamp((now-t0)/700);if(m>=1){look=next;next=null;m=0;}}const w=(now%4200)/4200*22-4;$("#aLive").innerHTML=svg(living(w,look,next,ease(m)),"dark");}
   if(seen.bLive){const k=clamp((now-b0)/900);if(k<1||cur[0]!==to[0]){cur=from.map((v,i)=>v+(to[i]-v)*ease(k));if(k>=1)cur=[...to];drawB();}if(auto&&now-last>2600){last=now;go(year%3+1);}}
-  if(seen.cLive){const p=(now%5200)/5200;$("#cLive").innerHTML=svg(code("DITI",p<.4?p/.4*8:p>.92?(1-p)/.08*8:8),"dark");}
   requestAnimationFrame(f);})(performance.now());}
+
+// ---- Overview, G and I
+const M={a:["Living D",living()],b:["Growing D",grow(3.6,1,false)],g:["Turning D",turning()],i:["Hidden name",hidden()],n:["Open door",openDoor()],s:["Kite",kite()],v:["Power on",powerOn()]};
+$("#all").innerHTML=Object.entries(M).map(([k,[t,g]])=>`<a href="#${k}"><div>${svg(g)}</div>${k.toUpperCase()}. ${t}</a>`).join("");
+"ginsv".split("").forEach(k=>{const g=M[k][1];icons(`#${k}Icons`,g,g);$(`#${k}Big`).innerHTML=svg(g,"white");});
+const pick=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("button");if(b){press(id,b);f(b.dataset.k,b);}};
+// G
+$("#gLive").innerHTML=svg(turning(),"dark");$("#gLive").classList.add("turn");const says={"0":"D for DITI","-90":"A gateway, with the door in crimson","90":"A shield, like a university crest"};
+pick("#gBtn",k=>{$("#gLive").style.transform=`rotate(${k}deg)`;$("#gSay").textContent=says[k];});$("#gSay").textContent=says[0];
+// I
+const drawI=k=>$("#iLive").innerHTML=svg(hidden(+k),"dark");pick("#iBtn",drawI);drawI(3);
+// N, S and V: the button lights up the hidden shape
+Object.entries({n:openDoor,s:kite,v:powerOn}).forEach(([k,f])=>{const b=$(`#${k}Btn`),say=$(`#${k}Say`),show=v=>{$(`#${k}Live`).innerHTML=svg(f(v),"dark");b.setAttribute("aria-pressed",v);b.textContent=v?"Show the logo":"Show what is hidden";say.textContent=v?say.dataset.said:"";};b.onclick=()=>show(b.getAttribute("aria-pressed")!="true");show(false);});
 </script></html>

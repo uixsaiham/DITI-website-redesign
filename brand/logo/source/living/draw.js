@@ -1,4 +1,4 @@
-// Shapes for the four living logos. Each returns {w,h,s:[[role,path]]}; roles: a ink, b crimson, c mid tone
+// Shapes for the living logos. Each returns {w,h,s:[[role,path]]}; roles: a ink, b crimson, c mid tone
 const n=v=>+v.toFixed(3),R=(x,y,w,h=w)=>`M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
 const sq=(x,y,s)=>R(x+(1-s)/2,y+(1-s)/2,s);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -38,13 +38,24 @@ function grow(L=9,fill=.66,word=true){
  if(fill>=1&&true){b=`M${n(x0)} ${n(t+g)}h${n(L-x0)}a${n(r-g)} ${n(r-g)} 0 0 1 0 ${n(2*(r-g))}h${n(x0-L)}z`;}
  const s=[["a",ring],["b",b]];if(!word)return{w:W,h:12,s};
  const x=W+1.7;s.push(["a",R(x,0,2.7,12)],["a",T(x+4.2)],["a",R(x+15.7,0,2.7,12)]);return{w:n(x+18.4),h:12,s};}
-// ---- 14 DITI in code: every column is one letter in 7-bit ASCII, big square 1, small square 0
-function code(word="DITI",p=null){
- let a="",b="";[...word].forEach((ch,x)=>{[...ch.charCodeAt(0).toString(2).padStart(7,"0").slice(-7)].forEach((v,y)=>{
-  let s=v=="1"?.9:.3; if(p!=null){const k=clamp(p-(x*1.2+y*.45),0,1);s=.3+(s-.3)*k;}
-  x==word.length-1?b+=sq(x,y,s):a+=sq(x,y,s);});});
- return {w:word.length,h:7,s:[["a",a],["b",b]]};}
-const wCode=()=>({w:31.6,h:12,s:[["a",capD],["a",R(12,0,2.7,12)],["a",T(16.4)],["b",R(28.1,0,2.7,12)]]});
+// ==== Second set, G and I ====
+const word=(last,w=30.8)=>({w,h:12,s:[["a",capD],["a",R(12,0,2.7,12)],["a",T(16.4)],...last]});
+// ---- G Turning D: a step, an arch and a door. Upright it is the letter, turned left a gateway, turned right a shield
+const turning=()=>({w:11.4,h:12,s:[["a","M0 0h1.9v12h-1.9zM2.6 0h2.8a6 6 0 0 1 0 12h-2.8v-2.1h2.8a3.9 3.9 0 0 0 0-7.8h-2.8z"],["b","M2.6 3h2.8a3 3 0 0 1 0 6h-2.8z"]]});
+const wTurning=()=>word([["b","M28.1 12V1.35a1.35 1.35 0 0 1 2.7 0V12z"]]);
+// ---- I Hidden name: I, T and I fit together to make the D. hi picks the letter to light up (0 is the whole D)
+function hidden(hi=3){const P=["M0 0h2.5v12h-2.5z","M3 0H6A6 6 0 0 1 8.7 .642V2.6H7.1V12H4.6V2.6H3z","M9.2 .925A6 6 0 0 1 9.2 11.075z"];
+ return{w:12,h:12,s:P.map((d,i)=>[hi==0||i==hi-1?"b":"a",d])};}
+const wPlain=()=>word([["b",R(28.1,0,2.7,12)]]);
+// ==== Third set, N: solid blocks with something hidden, like I. show=true lights up the hidden shape
+const flat=(w,a,b,hid)=>(show=false)=>({w,h:12,s:show?[["a",a+b],["b",hid]]:[["a",a],["b",b]]});
+// N: a doorway with the door standing open
+const openDoor=flat(12.4,"M0 0H6.4A6 6 0 0 1 8.4 11.656V2.6H3V12H0z","M3.6 2.6L6.2 4.2V10.6L3.6 12z","M3.6 2.6H7.8V12H3.6z");
+// ==== Fourth set, S ====
+// S: a paper kite on a string that starts at the foot of the letter
+const kiteCut="M7.4 1.3L3.9 4.8L7.4 8.3L10.9 4.8z",kiteLine="M5.4 6.3L0 11.55V12H.45L5.9 6.8z",kite=flat(12.4,"M0 0H6.4A6 6 0 0 1 6.4 12H0z"+kiteCut+kiteLine,"M7.1 2.35V7.25L4.65 4.8zM7.7 2.35V7.25L10.15 4.8z",kiteCut+kiteLine);
+// ==== Fifth set, V: the power symbol, a line and a ring (shape made by cut.py) ====
+const powerOn=flat(11.2,"M0 1.2H3.55V3.4H2.2V9.8H5.8C7.567 9.8 9 8.367 9 6.6C9 5.479 8.423 4.492 7.55 3.92V1.49C9.673 2.217 11.2 4.23 11.2 6.6C11.2 9.582 8.782 12 5.8 12H0Z","M4.45 0H6.65V6.6H4.45Z","M0 1.2H3.55V3.4H2.2V9.8H5.8C7.567 9.8 9 8.367 9 6.6C9 5.479 8.423 4.492 7.55 3.92V1.49C9.673 2.217 11.2 4.23 11.2 6.6C11.2 9.582 8.782 12 5.8 12H0ZM4.45 0H6.65V6.6H4.45Z");
 const PAL={light:{a:"#1B1517",b:"#B0122E",c:"#8A0D23"},dark:{a:"#FFFFFF",b:"#FF8088",c:"#B0122E"},black:{a:"#1B1517",b:"#1B1517",c:"#1B1517"},white:{a:"#FFFFFF",b:"#FFFFFF",c:"#FFFFFF"}};
 const inner=(g,p)=>g.s.filter(q=>q[1]).map(([r,d,t])=>`<path fill="${PAL[p][r]}" d="${d}"${t?` transform="translate(${n(t[0])} ${n(t[1])}) scale(${+t[2].toFixed(5)})"`:""}/>`).join("");
 const svg=(g,p="light",bg="")=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(g.w)} ${n(g.h)}" role="img"><title>DITI – Dhaka Institute of Technology &amp; Innovation</title>${bg?`<path fill="${bg}" d="M0 0h${n(g.w)}v${n(g.h)}H0z"/>`:""}${inner(g,p)}</svg>`;

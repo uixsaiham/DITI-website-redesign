@@ -6,10 +6,10 @@ import { fees, pathwaySteps } from "@/data/content";
 import HeroCanvas from "./HeroCanvas";
 import PixelWindow, { type WindowPhoto } from "./PixelWindow";
 
-/** One background photo per year of the journey. */
+/** One background photo per year of the journey. `place` is where students study that year, not where the photo was taken. `focus` keeps the subject in view on narrow screens. */
 const chapterPhotos = [
-  { src: "/images/hero-dhaka-avenue.jpg", alt: "Dhaka avenue with office towers and traffic", place: "Dhaka" },
-  { src: "/images/hero-dhaka-city-lights.jpg", alt: "Busy Dhaka road between buildings at night", place: "Dhaka" },
+  { src: "/images/hero-sriti-shoudho-flag.jpg", alt: "National Martyrs' Memorial in Savar with the flag of Bangladesh flying", place: "Dhaka", focus: "93% 50%" },
+  { src: "/images/hero-padma-bridge-horizon.jpg", alt: "Padma Bridge stretching across the river to the horizon", place: "Dhaka" },
   { src: "/images/hero-london-skyline.jpg", alt: "City of London skyline from the Thames", place: "UK" },
 ];
 /** The city seen through the pixel mark each year */
@@ -68,7 +68,7 @@ export default function HeroStory({ children }: { children: ReactNode }) {
       <div className="hs-photos" aria-hidden="true">
         {chapterPhotos.map((p, i) => (
           <div key={p.src} className={`hs-photo ${i === active ? "on" : ""}`}>
-            <Image src={p.src} alt="" fill priority={i === 0} sizes="100vw" />
+            <Image src={p.src} alt="" fill priority={i === 0} sizes="100vw" style={{ objectPosition: p.focus }} />
           </div>
         ))}
       </div>

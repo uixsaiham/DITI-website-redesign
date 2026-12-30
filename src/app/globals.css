@@ -409,6 +409,8 @@ body.search-open { overflow: hidden; }
 }
 @media (max-width: 1000px) {
   .hs-layout { grid-template-columns: 1fr; gap: 64px; padding-bottom: 48px; }
+  /* text runs the full width here, so the shade is even from side to side */
+  .hs-shade { background: linear-gradient(0deg, rgba(11,13,16,.96) 0%, rgba(11,13,16,.3) 26%, rgba(11,13,16,.78) 44%, rgba(11,13,16,.8) 100%); }
   .hs-visual { justify-self: center; }
 }
 @media (max-width: 640px) {

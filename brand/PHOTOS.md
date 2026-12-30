@@ -1,6 +1,6 @@
 # Photo credits
 
-Stock photos added on 29 December 2026. All are from Unsplash and free for commercial use under the [Unsplash licence](https://unsplash.com/license). Credit is not required, but this list keeps the source of each file. Replace them with real DITI photos when they are available.
+Stock photos added on 29 December 2026. All except the memorial and Padma Bridge hero photos are from Unsplash and free for commercial use under the [Unsplash licence](https://unsplash.com/license). Credit is not required, but this list keeps the source of each file. Replace them with real DITI photos when they are available.
 
 | File in `public/images/` | Shows | Used for | Photographer | Source |
 |---|---|---|---|---|
@@ -38,9 +38,10 @@ Stock photos added on 29 December 2026. All are from Unsplash and free for comme
 | `who-international.jpg` | International students around a laptop | Who it's for | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/-X4Qx4_4iMU) |
 | `student-campus-bench.jpg` | Student with a laptop and backpack on a campus bench | Ways to meet us | Sanket Mishra | [Unsplash](https://unsplash.com/photos/5DDXd9V71Fk) |
 | `campus-open-floor.jpg` | Bright open floor with people working at a shared table | Campus | LYCS Architecture | [Unsplash](https://unsplash.com/photos/U2BI3GMnSSE) |
-| `hero-dhaka-avenue.jpg` | Dhaka avenue with office towers and traffic | Hero | Khalid Bin Siraj | [Unsplash](https://unsplash.com/photos/ydiM5njpJ4o) |
+| `hero-dhaka-avenue.jpg` | Dhaka avenue with office towers and traffic | Not in use (was in the hero) | Khalid Bin Siraj | [Unsplash](https://unsplash.com/photos/ydiM5njpJ4o) |
 | `hero-dhaka-footbridge.jpg` | Dhaka road, blue footbridge and modern tower | Hero | Khalid Bin Siraj | [Unsplash](https://unsplash.com/photos/afUxtNZxS4Q) |
-| `hero-dhaka-city-lights.jpg` | Busy Dhaka road between buildings at night | Hero | Ahnaf Tahsin | [Unsplash](https://unsplash.com/photos/1S-_ciO_0d0) |
+| `hero-sriti-shoudho-flag.jpg` | National Martyrs' Memorial (Jatiyo Smriti Soudho), Savar, with the national flag | Hero, Year 1 background | Azim Khan Ronnie | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:National_Martyrs%E2%80%99_Memorial_08.jpg), **CC BY-SA 4.0: credit required**, shown in the footer; cropped and brightened |
+| `hero-padma-bridge-horizon.jpg` | Padma Bridge across the river to the horizon | Hero, Year 2 background | Nahian Bin Shafiq | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Padma_Bridge,_November2021%282%29.jpg), **CC BY-SA 4.0: credit required**, shown in the footer; cropped |
 | `hero-dhaka-golden-hour.jpg` | Dhaka high-rises above a busy avenue at golden hour | Hero | Khalid Bin Siraj | [Unsplash](https://unsplash.com/photos/5XEzPHBr8m4) |
 | `hero-london-skyline.jpg` | City of London skyline from the Thames | Hero | Howard Walsh | [Unsplash](https://unsplash.com/photos/hZRsmbOxy-c) |
 | `students-park.jpg` | Four students in a park | Find your programme | Iqbal Hussain Topu | [Unsplash](https://unsplash.com/photos/iN8XC1HX3sM) |

@@ -14,8 +14,8 @@ const chapterPhotos = [
 ];
 /** The city seen through the pixel mark each year */
 const windowPhotos: WindowPhoto[] = [
-  { src: "/images/hero-dhaka-footbridge.jpg", x: 0.5, y: 0.3, zoom: 1 },
-  { src: "/images/hero-dhaka-golden-hour.jpg", x: 0.5, y: 0.5, zoom: 1 },
+  { src: "/images/hero-dhaka-towers.jpg", x: 0.5, y: 0.5, zoom: 1 },
+  { src: "/images/hero-dhaka-banani.jpg", x: 0.5, y: 0.5, zoom: 1 },
   { src: "/images/uk-westminster.jpg", x: 0.5, y: 0.5, zoom: 1 },
 ];
 

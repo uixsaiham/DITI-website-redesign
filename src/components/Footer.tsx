@@ -61,7 +61,7 @@ export default function Footer() {
         <p>UK top-up degree awards are subject to partner university approval.</p>
         {/* The licence of these photos asks for a credit; see brand/PHOTOS.md */}
         <p>
-          Hero photos: National Martyrs&rsquo; Memorial by <a href="https://commons.wikimedia.org/wiki/File:National_Martyrs%E2%80%99_Memorial_08.jpg">Azim Khan Ronnie</a>; Padma Bridge by <a href="https://commons.wikimedia.org/wiki/File:Padma_Bridge,_November2021%282%29.jpg">Nahian Bin Shafiq</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped; memorial photo brightened.
+          Hero photos: National Martyrs&rsquo; Memorial by <a href="https://commons.wikimedia.org/wiki/File:National_Martyrs%E2%80%99_Memorial_08.jpg">Azim Khan Ronnie</a>; Banani by <a href="https://commons.wikimedia.org/wiki/File:Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg">Sifat777</a>; Padma Bridge by <a href="https://commons.wikimedia.org/wiki/File:Padma_Bridge,_November2021%282%29.jpg">Nahian Bin Shafiq</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped; memorial photo brightened.
         </p>
         <CookieSettingsButton />
       </div>
